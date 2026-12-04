@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="800" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDFA"/>
+      <stop offset="50%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#F5F3FF"/>
+    </linearGradient>
+    <linearGradient id="primary2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <filter id="shadow2" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1E1B4B" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+  <rect width="800" height="640" rx="44" fill="url(#bg2)"/>
+  <circle cx="140" cy="130" r="85" fill="#A5F3FC" opacity="0.5"/>
+  <circle cx="680" cy="500" r="105" fill="#C7D2FE" opacity="0.55"/>
+  <!-- Tutor & Student Interactive Board -->
+  <g filter="url(#shadow2)">
+    <rect x="90" y="80" width="620" height="460" rx="30" fill="#FFFFFF"/>
+    <rect x="125" y="115" width="330" height="230" rx="22" fill="#EEF2FF"/>
+    <!-- Mentor illustration -->
+    <circle cx="235" cy="195" r="38" fill="#4F46E5"/>
+    <circle cx="235" cy="182" r="15" fill="#FFFFFF"/>
+    <path d="M210 218 C210 203 260 203 260 218" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+    <!-- Whiteboard bars -->
+    <rect x="295" y="155" width="130" height="16" rx="8" fill="#4F46E5"/>
+    <rect x="295" y="185" width="105" height="12" rx="6" fill="#818CF8"/>
+    <rect x="295" y="210" width="118" height="12" rx="6" fill="#A5B4FC"/>
+    <rect x="155" y="265" width="270" height="54" rx="14" fill="#FFFFFF"/>
+    <text x="178" y="298" fill="#1E1B4B" font-family="Inter, sans-serif" font-size="16" font-weight="700">1-on-1 &amp; Group Mentoring</text>
+
+    <!-- Right side Course Filter Preview -->
+    <rect x="480" y="115" width="195" height="390" rx="22" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="505" y="155" fill="#4F46E5" font-family="Inter, sans-serif" font-size="14" font-weight="700">STREAM FILTER</text>
+    <rect x="500" y="175" width="155" height="46" rx="12" fill="url(#primary2)"/>
+    <text x="525" y="203" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="600">Tuition</text>
+    <rect x="500" y="233" width="155" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="525" y="261" fill="#334155" font-family="Inter, sans-serif" font-size="15" font-weight="600">Course</text>
+    <rect x="500" y="291" width="155" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="525" y="319" fill="#334155" font-family="Inter, sans-serif" font-size="15" font-weight="600">Event</text>
+    <rect x="500" y="349" width="155" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="525" y="377" fill="#334155" font-family="Inter, sans-serif" font-size="15" font-weight="600">Institution</text>
+    <rect x="500" y="407" width="155" height="46" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="525" y="435" fill="#334155" font-family="Inter, sans-serif" font-size="15" font-weight="600">Other</text>
+
+    <!-- Bottom Parent/Student Benefit Strip -->
+    <rect x="125" y="365" width="330" height="140" rx="22" fill="url(#primary2)"/>
+    <text x="155" y="408" fill="#E0E7FF" font-family="Inter, sans-serif" font-size="13" font-weight="700">FOR STUDENTS &amp; PARENTS</text>
+    <text x="155" y="440" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="20" font-weight="700">Compare Local Offerings</text>
+    <text x="155" y="470" fill="#C7D2FE" font-family="Inter, sans-serif" font-size="14">Search by Ahmedabad locality &amp; stream</text>
+  </g>
+</svg>
