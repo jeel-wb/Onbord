@@ -4,6 +4,10 @@ const { get, run } = require('../db/database');
 const SESSION_COOKIE = 'onbords_sid';
 const CSRF_COOKIE = 'onbords_csrf';
 
+function nowUtcString() {
+  return new Date().toISOString().replace('T', ' ').slice(0, 19);
+}
+
 async function attachSession(req, _res, next) {
   try {
     const sid = req.cookies?.[SESSION_COOKIE];
@@ -12,14 +16,15 @@ async function attachSession(req, _res, next) {
       req.session = null;
       return next();
     }
+    const nowStr = nowUtcString();
     const row = await get(
       `SELECT s.id AS sid, s.csrf_token, s.expires_at,
               u.id, u.name, u.email, u.phone, u.is_active, u.email_verified, r.name AS role
        FROM sessions s
        JOIN users u ON u.id = s.user_id
        JOIN roles r ON r.id = u.role_id
-       WHERE s.id = ? AND s.expires_at > datetime('now')`,
-      [sid]
+       WHERE s.id = ? AND CAST(s.expires_at AS TEXT) > ?`,
+      [sid, nowStr]
     );
     if (!row || !row.is_active) {
       req.user = null;
