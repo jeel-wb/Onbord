@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute Partner Dashboard — ONBORDS Ahmedabad</title>
+<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="bms-header">
+  <div class="wrap bms-header__top">
+    <a class="bms-brand" href="index.html">
+      <img src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="36">
+      <span class="wordmark">ONBORDS</span>
+    </a>
+    <div class="bms-header__right" style="margin-left:auto;">
+      <a href="index.html" class="btn btn-sm btn-ghost">Public Site</a>
+      <button type="button" class="btn btn-sm" id="inst-logout-btn">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-page">
+  <div class="wrap" style="padding-block:36px 72px;">
+    <div id="inst-auth-gate" hidden class="admin-login-card">
+      <p class="label">Institute / Partner Portal</p>
+      <h1 class="wide" style="margin-top:6px;">Institute Sign In Required</h1>
+      <p style="color:var(--text-secondary);margin-top:8px;">Sign in as an Institute Partner to submit new listings, manage batches &amp; schedules, and confirm bookings.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+        <a href="institute-login.html" class="btn">Institute Login</a>
+        <a href="institute-register.html" class="btn btn-ghost">Register Institute</a>
+      </div>
+    </div>
+
+    <div id="inst-dash-content" hidden>
+      <div class="admin-dash-head">
+        <div>
+          <p class="label">Institute Management Portal</p>
+          <h1 class="wide" id="inst-welcome">Institute Dashboard</h1>
+        </div>
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="btn btn-sm" data-inst-tab="listings">Listings &amp; Batches</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-inst-tab="bookings">Bookings</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-inst-tab="enquiries">Enquiries</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-inst-tab="reviews">Reviews</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-inst-tab="security">Security &amp; OTP</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LISTINGS & BATCHES -->
+      <div class="admin-tab-pane" id="inst-tab-listings">
+        <div class="admin-grid">
+          <div class="admin-panel-box">
+            <h2 style="font:700 1.15rem/1.3 var(--display);">Submit New Listing (Admin Approval Required)</h2>
+            <form id="inst-add-form" class="admin-form" style="margin-top:14px;">
+              <label><span>Program / Course Name</span><input type="text" id="il-name" required placeholder="e.g., Navrangpura JEE Physics Foundation"></label>
+              <div class="admin-form-row">
+                <label><span>Category</span>
+                  <select id="il-cat">
+                    <option value="tuition">Tuition</option>
+                    <option value="course">Course</option>
+                    <option value="event">Event</option>
+                    <option value="institution">Institution</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label><span>Locality</span><select id="il-loc"></select></label>
+              </div>
+              <div class="admin-form-row">
+                <label><span>Fee (INR)</span><input type="number" id="il-price" value="2500" min="0" required></label>
+                <label><span>Mode</span>
+                  <select id="il-mode">
+                    <option value="offline">Offline</option>
+                    <option value="online">Online</option>
+                    <option value="hybrid">Hybrid</option>
+                  </select>
+                </label>
+              </div>
+              <div class="admin-form-row">
+                <label><span>Duration</span><input type="text" id="il-duration" value="12 Weeks"></label>
+                <label><span>Initial Batch Seats</span><input type="number" id="il-seats" value="30" min="1"></label>
+              </div>
+              <label><span>Schedule Summary</span><input type="text" id="il-sched" value="Mon–Sat • Morning &amp; Evening Batches" required></label>
+              <label><span>Curriculum / Syllabus (use | between modules)</span><input type="text" id="il-syllabus" placeholder="Module 1: Foundations | Module 2: Practice | Module 3: Mock Tests"></label>
+              <label><span>Short Description</span><textarea id="il-desc" rows="2" required placeholder="Describe curriculum, faculty, and outcomes..."></textarea></label>
+              <label><span>Upload Cover Image (Optional)</span><input type="file" id="il-image" accept="image/*"></label>
+              <button type="submit" class="btn btn-sm">Submit for Admin Approval</button>
+              <p id="il-msg" class="form-feedback-box" role="status"></p>
+            </form>
+          </div>
+
+          <div class="admin-panel-box">
+            <h2 style="font:700 1.15rem/1.3 var(--display);">My Submitted Listings</h2>
+            <div id="inst-listings-list" class="admin-list" style="margin-top:14px;"></div>
+
+            <hr style="border:0;border-top:1px solid var(--line);margin:20px 0;">
+            <h3 style="font:700 1rem/1.3 var(--display);">Add Extra Batch to Listing</h3>
+            <form id="inst-batch-form" class="admin-form" style="margin-top:10px;">
+              <label><span>Select Listing</span><select id="ib-listing"></select></label>
+              <div class="admin-form-row">
+                <label><span>Batch Name</span><input type="text" id="ib-name" placeholder="Weekend Batch C" required></label>
+                <label><span>Time Slot</span><input type="text" id="ib-slot" placeholder="10:00 AM – 01:00 PM" required></label>
+              </div>
+              <div class="admin-form-row">
+                <label><span>Days</span><input type="text" id="ib-days" value="Sat – Sun"></label>
+                <label><span>Seats</span><input type="number" id="ib-seats" value="25" min="1"></label>
+              </div>
+              <button type="submit" class="btn btn-sm btn-ghost">Add Batch</button>
+              <p id="ib-msg" class="form-feedback-box" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BOOKINGS -->
+      <div class="admin-tab-pane" id="inst-tab-bookings" hidden>
+        <div class="admin-panel-box">
+          <h2 style="font:700 1.15rem/1.3 var(--display);">Incoming Booking Requests</h2>
+          <div id="inst-bookings-list" class="admin-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ENQUIRIES -->
+      <div class="admin-tab-pane" id="inst-tab-enquiries" hidden>
+        <div class="admin-panel-box">
+          <h2 style="font:700 1.15rem/1.3 var(--display);">Incoming Enquiries</h2>
+          <div id="inst-enquiries-list" class="admin-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: REVIEWS -->
+      <div class="admin-tab-pane" id="inst-tab-reviews" hidden>
+        <div class="admin-panel-box">
+          <h2 style="font:700 1.15rem/1.3 var(--display);">Student Reviews</h2>
+          <div id="inst-reviews-list" class="admin-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: SECURITY & OTP -->
+      <div class="admin-tab-pane" id="inst-tab-security" hidden>
+        <div class="admin-panel-box" style="max-width:560px;">
+          <h2 style="font:700 1.15rem/1.3 var(--display);">Email Verification &amp; Password</h2>
+          <div style="margin:12px 0 18px;padding:12px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--line);">
+            <p style="font-size:.88rem;margin:0 0 8px;">Email Status: <strong id="inst-email-status">Checking...</strong></p>
+            <div id="inst-otp-box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" hidden>
+              <button type="button" class="btn btn-sm btn-ghost" id="inst-send-otp-btn">Send Verification OTP</button>
+              <input type="text" id="inst-otp-input" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;">
+              <button type="button" class="btn btn-sm" id="inst-verify-otp-btn">Verify Email</button>
+            </div>
+            <p id="inst-otp-msg" class="form-feedback-box" role="status" style="margin-top:8px;"></p>
+          </div>
+
+          <form id="inst-change-pw-form" class="admin-form">
+            <label><span>Current Password</span><input type="password" id="inst-cur-pw" required></label>
+            <label><span>New Password (min 8 chars)</span><input type="password" id="inst-new-pw" minlength="8" required></label>
+            <label><span>Confirm New Password</span><input type="password" id="inst-conf-pw" minlength="8" required></label>
+            <button type="submit" class="btn btn-sm">Update Password</button>
+            <p id="inst-pw-msg" class="form-feedback-box" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script defer src="js/api.js"></script>
+<script defer src="js/password-toggle.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  try {
+    const me = await window.ONBORDS_API.get('/api/auth/me');
+    if (!me.user || (me.user.role !== 'institute' && me.user.role !== 'admin')) {
+      document.getElementById('inst-auth-gate').hidden = false;
+      return;
+    }
+    document.getElementById('inst-dash-content').hidden = false;
+    document.getElementById('inst-welcome').textContent = me.profile?.institute_name || me.user.name;
+
+    if (window.ONBORDS_PW_TOGGLE) window.ONBORDS_PW_TOGGLE.enhance(document);
+    const instEmailStatus = document.getElementById('inst-email-status');
+    const instOtpBox = document.getElementById('inst-otp-box');
+    const instOtpMsg = document.getElementById('inst-otp-msg');
+    if (me.user.emailVerified) {
+      instEmailStatus.textContent = 'Verified (' + me.user.email + ')';
+      instEmailStatus.style.color = '#065F46';
+    } else {
+      instEmailStatus.textContent = 'Not Verified (' + me.user.email + ')';
+      instEmailStatus.style.color = '#991B1B';
+      instOtpBox.hidden = false;
+    }
+
+    document.getElementById('inst-send-otp-btn').addEventListener('click', async function () {
+      try {
+        const r = await window.ONBORDS_API.post('/api/auth/send-otp', { purpose: 'verify_email' });
+        instOtpMsg.textContent = r.message;
+        instOtpMsg.className = 'form-feedback-box form-feedback-box--success is-visible';
+      } catch (err) {
+        instOtpMsg.textContent = err.message;
+        instOtpMsg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    document.getElementById('inst-verify-otp-btn').addEventListener('click', async function () {
+      try {
+        const otp = document.getElementById('inst-otp-input').value.trim();
+        await window.ONBORDS_API.post('/api/auth/verify-otp', { purpose: 'verify_email', otp });
+        instEmailStatus.textContent = 'Verified (' + me.user.email + ')';
+        instEmailStatus.style.color = '#065F46';
+        instOtpBox.hidden = true;
+        instOtpMsg.textContent = 'Email verified successfully!';
+        instOtpMsg.className = 'form-feedback-box form-feedback-box--success is-visible';
+      } catch (err) {
+        instOtpMsg.textContent = err.message;
+        instOtpMsg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    document.getElementById('inst-change-pw-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('inst-pw-msg');
+      const cur = document.getElementById('inst-cur-pw').value;
+      const nw = document.getElementById('inst-new-pw').value;
+      const cf = document.getElementById('inst-conf-pw').value;
+      if (nw !== cf) {
+        msg.textContent = 'New passwords do not match.';
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+        return;
+      }
+      try {
+        const r = await window.ONBORDS_API.post('/api/auth/change-password', { currentPassword: cur, newPassword: nw });
+        msg.textContent = r.message;
+        msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+        e.target.reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    document.querySelectorAll('[data-inst-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-inst-tab');
+        document.querySelectorAll('[data-inst-tab]').forEach(b => b.classList.toggle('btn-ghost', b !== btn));
+        document.querySelectorAll('.admin-tab-pane').forEach(p => { p.hidden = p.id !== 'inst-tab-' + target; });
+      });
+    });
+
+    const locRes = await window.ONBORDS_API.get('/api/localities');
+    const locSel = document.getElementById('il-loc');
+    (locRes.localities || []).forEach(l => {
+      const o = document.createElement('option');
+      o.value = l.id;
+      o.textContent = l.name + ' (' + l.zone + ')';
+      locSel.appendChild(o);
+    });
+
+    async function loadInstData() {
+      const [lRes, bRes, eRes, rRes] = await Promise.all([
+        window.ONBORDS_API.get('/api/institute/listings'),
+        window.ONBORDS_API.get('/api/institute/bookings'),
+        window.ONBORDS_API.get('/api/institute/enquiries'),
+        window.ONBORDS_API.get('/api/institute/reviews').catch(() => ({ reviews: [] }))
+      ]);
+
+      const listings = lRes.listings || [];
+      document.getElementById('inst-listings-list').innerHTML = listings.length
+        ? listings.map(l => '<div class="admin-list-item"><strong>' + esc(l.name) + '</strong><span>' + esc(l.category_name) + ' • ' + esc(l.locality_name) + ' • ' + (l.seats_available || 0) + ' seats • Status: <b>' + esc(l.status.toUpperCase()) + '</b></span></div>').join('')
+        : '<p style="color:var(--text-secondary);">No listings submitted yet.</p>';
+
+      const ibSel = document.getElementById('ib-listing');
+      ibSel.innerHTML = listings.map(l => '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>').join('');
+
+      document.getElementById('inst-bookings-list').innerHTML = (bRes.bookings || []).length
+        ? bRes.bookings.map(b =>
+            '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+              '<div><strong>' + esc(b.participant_name) + ' (' + esc(b.reference_code) + ')</strong><br><span>' + esc(b.listing_name) + (b.batch_name ? ' • ' + esc(b.batch_name) : '') + ' • Status: <b>' + esc(b.status.toUpperCase()) + '</b></span></div>' +
+              (b.status === 'pending'
+                ? '<div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" data-bk-act="confirmed" data-bk-id="' + b.id + '">Confirm</button><button type="button" class="btn btn-sm btn-ghost" data-bk-act="rejected" data-bk-id="' + b.id + '">Reject</button></div>'
+                : '') +
+            '</div>'
+          ).join('')
+        : '<p style="color:var(--text-secondary);">No booking requests yet.</p>';
+
+      document.getElementById('inst-enquiries-list').innerHTML = (eRes.enquiries || []).length
+        ? eRes.enquiries.map(e =>
+            '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+              '<div><strong>' + esc(e.name) + ' • ' + esc(e.phone) + '</strong><br><span>' + esc(e.listing_name) + ': ' + esc(e.message) + ' (' + esc(e.status) + ')</span></div>' +
+              (e.status === 'new' ? '<button type="button" class="btn btn-sm btn-ghost" data-enq-done="' + e.id + '">Mark Contacted</button>' : '') +
+            '</div>'
+          ).join('')
+        : '<p style="color:var(--text-secondary);">No enquiries yet.</p>';
+
+      document.getElementById('inst-reviews-list').innerHTML = (rRes.reviews || []).length
+        ? rRes.reviews.map(r => '<div class="admin-list-item"><strong>' + esc(r.listing_name) + ' • ★ ' + r.rating + '/5</strong><span>' + esc(r.author_name) + ': ' + esc(r.comment) + '</span></div>').join('')
+        : '<p style="color:var(--text-secondary);">No reviews yet.</p>';
+    }
+
+    await loadInstData();
+
+    document.getElementById('inst-add-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('il-msg');
+      try {
+        let imageUrl = null;
+        const fileEl = document.getElementById('il-image');
+        if (fileEl && fileEl.files && fileEl.files[0]) {
+          const fd = new FormData();
+          fd.append('image', fileEl.files[0]);
+          const up = await window.ONBORDS_API.post('/api/institute/upload', fd);
+          imageUrl = up.imageUrl;
+        }
+        const res = await window.ONBORDS_API.post('/api/institute/listings', {
+          name: document.getElementById('il-name').value.trim(),
+          categoryId: document.getElementById('il-cat').value,
+          localityId: document.getElementById('il-loc').value,
+          priceInr: Number(document.getElementById('il-price').value),
+          mode: document.getElementById('il-mode').value,
+          duration: document.getElementById('il-duration').value.trim(),
+          seatsTotal: Number(document.getElementById('il-seats').value),
+          scheduleSummary: document.getElementById('il-sched').value.trim(),
+          syllabus: document.getElementById('il-syllabus').value.trim(),
+          shortDescription: document.getElementById('il-desc').value.trim(),
+          imageUrl
+        });
+        msg.textContent = res.message;
+        msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+        e.target.reset();
+        await loadInstData();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    document.getElementById('inst-batch-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('ib-msg');
+      const lid = document.getElementById('ib-listing').value;
+      if (!lid) return;
+      try {
+        await window.ONBORDS_API.post('/api/institute/listings/' + encodeURIComponent(lid) + '/batches', {
+          batchName: document.getElementById('ib-name').value.trim(),
+          timeSlot: document.getElementById('ib-slot').value.trim(),
+          daysLabel: document.getElementById('ib-days').value.trim(),
+          seatsTotal: Number(document.getElementById('ib-seats').value)
+        });
+        msg.textContent = 'Batch added successfully.';
+        msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+        e.target.reset();
+        await loadInstData();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    document.getElementById('inst-bookings-list').addEventListener('click', async function (e) {
+      const btn = e.target.closest('[data-bk-act]');
+      if (!btn) return;
+      await window.ONBORDS_API.patch('/api/institute/bookings/' + btn.getAttribute('data-bk-id'), { status: btn.getAttribute('data-bk-act') });
+      await loadInstData();
+    });
+
+    document.getElementById('inst-enquiries-list').addEventListener('click', async function (e) {
+      const btn = e.target.closest('[data-enq-done]');
+      if (!btn) return;
+      await window.ONBORDS_API.patch('/api/institute/enquiries/' + btn.getAttribute('data-enq-done'), { status: 'contacted' });
+      await loadInstData();
+    });
+
+    document.getElementById('inst-logout-btn').addEventListener('click', async function () {
+      await window.ONBORDS_API.post('/api/auth/logout', {});
+      window.location.href = 'index.html';
+    });
+  } catch (err) {
+    document.getElementById('inst-auth-gate').hidden = false;
+  }
+});
+</script>
+</body>
+</html>

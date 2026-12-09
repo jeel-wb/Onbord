@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Console — ONBORDS 2.0</title>
+<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="bms-header">
+  <div class="wrap bms-header__top">
+    <a class="bms-brand" href="index.html">
+      <img src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="36">
+      <span class="wordmark">ONBORDS ADMIN</span>
+    </a>
+    <div class="bms-header__right" style="margin-left:auto;">
+      <a href="index.html" class="btn btn-sm btn-ghost">Public Site</a>
+      <button type="button" class="btn btn-sm" id="admin-logout-btn" hidden>Sign Out</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-page">
+  <div class="wrap" style="padding-block:36px 72px;">
+    <section id="admin-login-section" class="admin-login-card">
+      <p class="label">Protected Admin Console</p>
+      <h1 class="wide" style="margin-top:6px;">Administrator Sign In</h1>
+      <p style="color:var(--text-secondary);margin-top:8px;font-size:.9rem;">Sign in with an administrator account created via <code>npm run create-admin</code>.</p>
+      <form id="admin-login-form" class="admin-form" style="margin-top:16px;">
+        <label><span>Admin Email</span><input type="email" id="admin-email" placeholder="admin@yourdomain.com" required></label>
+        <label><span>Password</span>
+          <div class="password-wrap">
+            <input type="password" id="admin-pass" placeholder="Enter admin password" required>
+            <button type="button" class="password-toggle" data-toggle-password="admin-pass" aria-pressed="false"></button>
+          </div>
+        </label>
+        <label id="admin-mfa-row" hidden><span>Admin Email OTP</span><input type="text" id="admin-mfa-otp" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit code sent to email"></label>
+        <p id="admin-login-error" class="field-error" role="alert"></p>
+        <button type="submit" class="btn">Sign In</button>
+      </form>
+    </section>
+
+    <section id="admin-dashboard-section" hidden>
+      <div class="admin-dash-head">
+        <div>
+          <p class="label">ONBORDS 2.0 Control Center</p>
+          <h1 class="wide">Platform Administration</h1>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <span id="admin-health-pill" class="badge-pill" style="font-size:.76rem;padding:4px 10px;">System Checking...</span>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:.82rem;cursor:pointer;"><input type="checkbox" id="admin-live-sync"> Live Sync (15s)</label>
+          <button type="button" class="btn btn-sm btn-ghost" id="admin-refresh-btn">Refresh</button>
+          <a href="/api/admin/export/summary?format=pdf" class="btn btn-sm" target="_blank" rel="noopener">Summary PDF</a>
+          <a href="/api/admin/export/summary?format=csv" class="btn btn-sm btn-ghost" target="_blank" rel="noopener">Summary CSV</a>
+        </div>
+        <div class="admin-tabs" role="tablist" style="width:100%;margin-top:8px;">
+          <button type="button" class="btn btn-sm" data-admin-tab="listings">Listings</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="students">Students</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="institutes">Institutes</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="bookings">Bookings</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="enquiries">Enquiries</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="users">All Users</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="content">Banners &amp; Shelves</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="reviews">Reviews</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="logs">Activity &amp; Exports</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-admin-tab="notify">Broadcast</button>
+        </div>
+      </div>
+
+      <div class="admin-kpis" id="admin-kpis"></div>
+
+      <!-- TAB 1: LISTINGS -->
+      <div class="admin-tab-pane" id="tab-listings">
+        <div class="admin-grid">
+          <div class="admin-panel-box">
+            <h2>Add / Publish Listing</h2>
+            <form id="admin-add-listing-form" class="admin-form" style="margin-top:12px;">
+              <label><span>Listing Name</span><input type="text" id="al-name" required placeholder="e.g., Navrangpura Physics Academy"></label>
+              <div class="admin-form-row">
+                <label><span>Category</span>
+                  <select id="al-cat">
+                    <option value="tuition">Tuition</option>
+                    <option value="course">Course</option>
+                    <option value="event">Event</option>
+                    <option value="institution">Institution</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+                <label><span>Locality</span><select id="al-loc"></select></label>
+              </div>
+              <div class="admin-form-row">
+                <label><span>Fee (INR)</span><input type="number" id="al-price" value="2500" min="0"></label>
+                <label><span>Mode</span>
+                  <select id="al-mode">
+                    <option value="offline">Offline</option>
+                    <option value="online">Online</option>
+                    <option value="hybrid">Hybrid</option>
+                  </select>
+                </label>
+              </div>
+              <label><span>Schedule Summary</span><input type="text" id="al-sched" value="Mon–Sat • Morning &amp; Evening Batches"></label>
+              <label><span>Short Description</span><textarea id="al-desc" rows="2" required></textarea></label>
+              <label><span>Upload Photo (Optional)</span><input type="file" id="al-image" accept="image/*"></label>
+              <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="al-verified" style="width:auto;"> <span>Mark as Verified Partner</span></label>
+              <button type="submit" class="btn btn-sm">Publish Listing</button>
+              <p id="al-msg" class="form-feedback-box" role="status"></p>
+            </form>
+          </div>
+
+          <div class="admin-panel-box">
+            <h2>Recent Activity Logs</h2>
+            <div id="admin-logs-list" class="admin-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+
+        <div class="admin-panel-box" style="margin-top:20px;">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2>Manage Listings &amp; Institute Approvals</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="al-filter-status"><option value="">All Statuses</option><option value="pending">Pending Approval</option><option value="published">Published</option><option value="unpublished">Unpublished</option><option value="rejected">Rejected</option></select>
+              <input type="search" id="al-search" placeholder="Search listings...">
+            </div>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Category</th><th>Locality</th><th>Fee</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="admin-listings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BOOKINGS -->
+      <div class="admin-tab-pane" id="tab-bookings" hidden>
+        <div class="admin-panel-box">
+          <h2>Manage Bookings</h2>
+          <div class="admin-table-wrap" style="margin-top:12px;">
+            <table class="admin-table">
+              <thead><tr><th>Ref</th><th>Participant</th><th>Listing</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="admin-bookings-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ENQUIRIES -->
+      <div class="admin-tab-pane" id="tab-enquiries" hidden>
+        <div class="admin-panel-box">
+          <h2>Manage Enquiries</h2>
+          <div id="admin-enquiries-list" class="admin-list" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: USERS -->
+      <div class="admin-tab-pane" id="tab-users" hidden>
+        <div class="admin-panel-box">
+          <h2>User Management</h2>
+          <div class="admin-table-wrap" style="margin-top:12px;">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Action</th></tr></thead>
+              <tbody id="admin-users-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: BANNERS, SHELVES & LOCALITIES -->
+      <div class="admin-tab-pane" id="tab-content" hidden>
+        <div class="admin-grid">
+          <div class="admin-panel-box">
+            <h2>Hero Carousel Banners</h2>
+            <form id="admin-add-banner-form" class="admin-form" style="margin-top:12px;">
+              <label><span>Headline</span><input type="text" id="ab-title" required placeholder="Featured Ahmedabad Learning Event"></label>
+              <label><span>Subtitle</span><input type="text" id="ab-sub" placeholder="Short description..."></label>
+              <div class="admin-form-row">
+                <label><span>CTA Label</span><input type="text" id="ab-cta" value="Explore Now"></label>
+                <label><span>CTA URL</span><input type="text" id="ab-url" value="category.html"></label>
+              </div>
+              <button type="submit" class="btn btn-sm">Add Hero Banner</button>
+              <p id="ab-msg" class="form-feedback-box" role="status"></p>
+            </form>
+            <div id="admin-banners-list" class="admin-list" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="admin-panel-box">
+            <h2>Homepage Recommendation Shelves</h2>
+            <div id="admin-shelves-list" class="admin-list" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: REVIEWS MODERATION -->
+      <div class="admin-tab-pane" id="tab-reviews" hidden>
+        <div class="admin-panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><h2>Reviews Moderation</h2><div style="display:flex;gap:8px;"><a href="/api/admin/export/reviews?format=pdf" class="btn btn-sm" target="_blank">Export PDF</a><a href="/api/admin/export/reviews?format=csv" class="btn btn-sm btn-ghost" target="_blank">Export CSV</a></div></div>
+          <div id="admin-reviews-list" class="admin-list" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 7: BROADCAST NOTIFICATIONS -->
+      <div class="admin-tab-pane" id="tab-notify" hidden>
+        <div class="admin-panel-box" style="max-width:560px;">
+          <h2>Broadcast Platform Notification</h2>
+          <form id="admin-notify-form" class="admin-form" style="margin-top:12px;">
+            <label><span>Target Audience</span>
+              <select id="an-role">
+                <option value="all">All Active Users</option>
+                <option value="student">Students &amp; Parents</option>
+                <option value="institute">Institute Partners</option>
+              </select>
+            </label>
+            <label><span>Title</span><input type="text" id="an-title" required placeholder="New Weekend Workshops Live in Ahmedabad"></label>
+            <label><span>Message</span><textarea id="an-body" rows="3" required></textarea></label>
+            <button type="submit" class="btn btn-sm">Send Notification</button>
+            <p id="an-msg" class="form-feedback-box" role="status"></p>
+          </form>
+        </div>
+      </div>
+
+      <!-- TAB: STUDENTS -->
+      <div class="admin-tab-pane" id="tab-students" hidden>
+        <div class="admin-panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2>Students &amp; Parents Directory</h2>
+            <div style="display:flex;gap:8px;">
+              <a href="/api/admin/export/students?format=pdf" class="btn btn-sm" target="_blank">Export PDF</a>
+              <a href="/api/admin/export/students?format=csv" class="btn btn-sm btn-ghost" target="_blank">Export CSV</a>
+            </div>
+          </div>
+          <div class="admin-table-wrap" style="margin-top:12px;">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Locality</th><th>Stage</th><th>Email Verified</th><th>Bookings</th></tr></thead>
+              <tbody id="admin-students-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: INSTITUTES -->
+      <div class="admin-tab-pane" id="tab-institutes" hidden>
+        <div class="admin-panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2>Institutes &amp; Partners</h2>
+            <div style="display:flex;gap:8px;">
+              <a href="/api/admin/export/institutes?format=pdf" class="btn btn-sm" target="_blank">Export PDF</a>
+              <a href="/api/admin/export/institutes?format=csv" class="btn btn-sm btn-ghost" target="_blank">Export CSV</a>
+            </div>
+          </div>
+          <div class="admin-table-wrap" style="margin-top:12px;">
+            <table class="admin-table">
+              <thead><tr><th>Institute</th><th>Contact</th><th>Email</th><th>Locality</th><th>Listings</th><th>Status</th><th>Verify</th></tr></thead>
+              <tbody id="admin-institutes-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: ACTIVITY LOGS & FULL EXPORTS -->
+      <div class="admin-tab-pane" id="tab-logs" hidden>
+        <div class="admin-grid">
+          <div class="admin-panel-box">
+            <h2>Complete Reports &amp; Exports Center</h2>
+            <p style="font-size:.86rem;color:var(--text-secondary);margin:6px 0 14px;">Download ONBORDS-branded PDF reports or CSV spreadsheets for any platform module.</p>
+            <div style="display:grid;gap:10px;">
+              <div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;"><strong>Categories / Streams</strong><span><a href="/api/admin/export/categories?format=pdf" class="btn btn-sm" target="_blank">PDF</a> <a href="/api/admin/export/categories?format=csv" class="btn btn-sm btn-ghost" target="_blank">CSV</a></span></div>
+              <div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;"><strong>Ahmedabad Localities (65 Areas)</strong><span><a href="/api/admin/export/localities?format=pdf" class="btn btn-sm" target="_blank">PDF</a> <a href="/api/admin/export/localities?format=csv" class="btn btn-sm btn-ghost" target="_blank">CSV</a></span></div>
+              <div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;"><strong>Admin Activity Logs</strong><span><a href="/api/admin/export/logs?format=pdf" class="btn btn-sm" target="_blank">PDF</a> <a href="/api/admin/export/logs?format=csv" class="btn btn-sm btn-ghost" target="_blank">CSV</a></span></div>
+            </div>
+
+            <hr style="border:0;border-top:1px solid var(--line);margin:20px 0;">
+            <h3 style="font:700 1rem/1.3 var(--display);">Change Admin Password</h3>
+            <form id="admin-change-pw-form" class="admin-form" style="margin-top:10px;">
+              <label><span>Current Password</span><input type="password" id="adm-cur-pw" required></label>
+              <label><span>New Password (min 8 chars)</span><input type="password" id="adm-new-pw" minlength="8" required></label>
+              <label><span>Confirm New Password</span><input type="password" id="adm-conf-pw" minlength="8" required></label>
+              <button type="submit" class="btn btn-sm">Update Admin Password</button>
+              <p id="adm-pw-msg" class="form-feedback-box" role="status"></p>
+            </form>
+          </div>
+          <div class="admin-panel-box">
+            <h2>Full Admin Audit Trail</h2>
+            <div id="admin-full-logs-list" class="admin-list" style="margin-top:12px;max-height:520px;overflow:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script defer src="js/api.js"></script>
+<script defer src="js/password-toggle.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+  const loginSec = document.getElementById('admin-login-section');
+  const dashSec = document.getElementById('admin-dashboard-section');
+  const logoutBtn = document.getElementById('admin-logout-btn');
+
+  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  async function checkSession() {
+    try {
+      const me = await window.ONBORDS_API.get('/api/auth/me');
+      if (me.user && me.user.role === 'admin') {
+        loginSec.hidden = true;
+        dashSec.hidden = false;
+        logoutBtn.hidden = false;
+        await initDashboard();
+        return;
+      }
+    } catch (_e) {}
+    loginSec.hidden = false;
+    dashSec.hidden = true;
+    logoutBtn.hidden = true;
+  }
+
+  document.getElementById('admin-login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const errEl = document.getElementById('admin-login-error');
+    try {
+      const otpInput = document.getElementById('admin-mfa-otp');
+      const res = await window.ONBORDS_API.post('/api/auth/login', {
+        email: document.getElementById('admin-email').value.trim(),
+        password: document.getElementById('admin-pass').value,
+        otp: otpInput && !document.getElementById('admin-mfa-row').hidden ? otpInput.value.trim() : undefined,
+        expectedRole: 'admin'
+      });
+      if (res.mfaRequired) {
+        document.getElementById('admin-mfa-row').hidden = false;
+        errEl.textContent = res.message || 'Enter the 6-digit OTP sent to your admin email.';
+        return;
+      }
+      errEl.textContent = '';
+      await checkSession();
+    } catch (err) {
+      errEl.textContent = err.message;
+    }
+  });
+
+  logoutBtn.addEventListener('click', async function () {
+    await window.ONBORDS_API.post('/api/auth/logout', {});
+    await checkSession();
+  });
+
+  document.querySelectorAll('[data-admin-tab]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const t = btn.getAttribute('data-admin-tab');
+      document.querySelectorAll('[data-admin-tab]').forEach(b => b.classList.toggle('btn-ghost', b !== btn));
+      document.querySelectorAll('.admin-tab-pane').forEach(p => { p.hidden = p.id !== ('tab-' + t); });
+    });
+  });
+
+  async function initDashboard() {
+    const locRes = await window.ONBORDS_API.get('/api/localities');
+    const locSel = document.getElementById('al-loc');
+    locSel.innerHTML = '';
+    (locRes.localities || []).forEach(l => {
+      const o = document.createElement('option');
+      o.value = l.id;
+      o.textContent = l.name + ' (' + l.zone + ')';
+      locSel.appendChild(o);
+    });
+    await refreshAll();
+
+    if (window.ONBORDS_PW_TOGGLE) window.ONBORDS_PW_TOGGLE.enhance(document);
+    document.getElementById('admin-institutes-tbody').addEventListener('click', async function (e) {
+      const btn = e.target.closest('[data-verify-inst]');
+      if (!btn) return;
+      await window.ONBORDS_API.patch('/api/admin/institutes/' + btn.getAttribute('data-verify-inst') + '/verify', {
+        isVerified: btn.getAttribute('data-next-v') === '1'
+      });
+      await refreshAll();
+    });
+    document.getElementById('admin-refresh-btn').addEventListener('click', refreshAll);
+    let syncTimer = null;
+    document.getElementById('admin-live-sync').addEventListener('change', function (e) {
+      if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+      if (e.target.checked) { syncTimer = setInterval(refreshAll, 15000); }
+    });
+    document.getElementById('admin-change-pw-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('adm-pw-msg');
+      const cur = document.getElementById('adm-cur-pw').value;
+      const nw = document.getElementById('adm-new-pw').value;
+      const cf = document.getElementById('adm-conf-pw').value;
+      if (nw !== cf) {
+        msg.textContent = 'New passwords do not match.';
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+        return;
+      }
+      try {
+        const r = await window.ONBORDS_API.post('/api/auth/change-password', { currentPassword: cur, newPassword: nw });
+        msg.textContent = r.message;
+        msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+        e.target.reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+  }
+
+  async function refreshAll() {
+    const [ov, lRes, bRes, eRes, uRes, sRes, banRes, revRes, stRes, instRes, logRes] = await Promise.all([
+      window.ONBORDS_API.get('/api/admin/overview'),
+      window.ONBORDS_API.get('/api/admin/listings?status=' + encodeURIComponent(document.getElementById('al-filter-status').value) + '&q=' + encodeURIComponent(document.getElementById('al-search').value)),
+      window.ONBORDS_API.get('/api/admin/bookings'),
+      window.ONBORDS_API.get('/api/admin/enquiries'),
+      window.ONBORDS_API.get('/api/admin/users'),
+      window.ONBORDS_API.get('/api/admin/homepage-sections'),
+      window.ONBORDS_API.get('/api/admin/banners'),
+      window.ONBORDS_API.get('/api/admin/reviews'),
+      window.ONBORDS_API.get('/api/admin/students'),
+      window.ONBORDS_API.get('/api/admin/institutes'),
+      window.ONBORDS_API.get('/api/admin/logs')
+    ]);
+    const healthEl = document.getElementById('admin-health-pill');
+    if (healthEl && ov.systemHealth) {
+      healthEl.textContent =
+        'MiniRedis: ' + (ov.systemHealth.miniredisOnline ? 'Online' : 'Fallback DB') +
+        ' • SMTP: ' + (ov.systemHealth.smtpConfigured ? 'Configured' : 'Not Set');
+    }
+    document.getElementById('admin-students-tbody').innerHTML = (stRes.students || []).map(s =>
+      '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.email) + '</td><td>' + esc(s.phone || '—') + '</td><td>' + esc(s.preferred_locality || '—') + '</td><td>' + esc(s.grade_or_stage || '—') + '</td><td>' + (s.email_verified ? 'Verified' : 'Unverified') + '</td><td>' + esc(s.booking_count) + '</td></tr>'
+    ).join('') || '<tr><td colspan="7">No students registered yet.</td></tr>';
+    document.getElementById('admin-institutes-tbody').innerHTML = (instRes.institutes || []).map(i =>
+      '<tr><td><strong>' + esc(i.institute_name || i.name) + '</strong></td><td>' + esc(i.name) + '</td><td>' + esc(i.email) + '</td><td>' + esc(i.locality || '—') + '</td><td>' + esc(i.listing_count) + '</td><td>' + (i.is_verified ? 'Verified' : 'Pending') + '</td><td><button type="button" class="btn btn-sm btn-ghost" data-verify-inst="' + i.id + '" data-next-v="' + (i.is_verified ? 0 : 1) + '">' + (i.is_verified ? 'Unverify' : 'Verify') + '</button></td></tr>'
+    ).join('') || '<tr><td colspan="7">No institutes registered yet.</td></tr>';
+    document.getElementById('admin-full-logs-list').innerHTML = (logRes.logs || []).map(lg =>
+      '<div class="admin-list-item"><strong>' + esc(lg.action) + '</strong><span>' + esc(lg.admin_name || 'System') + ' • ' + esc(lg.target_type || '') + ' ' + esc(lg.target_id || '') + ' • ' + esc(lg.details || '') + ' • ' + esc(lg.created_at) + '</span></div>'
+    ).join('') || '<p>No logs yet.</p>';
+
+    const c = ov.counts;
+    document.getElementById('admin-kpis').innerHTML =
+      '<div class="admin-kpi"><strong>' + c.totalListings + '</strong><span>Listings (' + c.pendingApprovals + ' Pending)</span></div>' +
+      '<div class="admin-kpi"><strong>' + c.totalBookings + '</strong><span>Bookings (' + c.pendingBookings + ' Pending)</span></div>' +
+      '<div class="admin-kpi"><strong>' + c.totalUsers + '</strong><span>Users (' + c.totalStudents + ' St / ' + c.totalInstitutes + ' Inst)</span></div>' +
+      '<div class="admin-kpi"><strong>' + c.totalEnquiries + '</strong><span>Enquiries • ' + c.totalReviews + ' Reviews</span></div>';
+
+    document.getElementById('admin-logs-list').innerHTML = (ov.recentLogs || []).map(l =>
+      '<div class="admin-list-item"><strong>' + esc(l.action) + ' • ' + esc(l.target_id) + '</strong><span>' + esc(l.details) + ' (' + esc(l.created_at) + ')</span></div>'
+    ).join('') || '<p>No admin activity yet.</p>';
+
+    document.getElementById('admin-listings-tbody').innerHTML = (lRes.listings || []).map(l =>
+      '<tr>' +
+        '<td><strong>' + esc(l.name) + '</strong></td>' +
+        '<td>' + esc(l.category_name) + '</td>' +
+        '<td>' + esc(l.locality_name) + '</td>' +
+        '<td>' + esc(l.price_label) + '</td>' +
+        '<td><b>' + esc(l.status.toUpperCase()) + '</b></td>' +
+        '<td style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          (l.status !== 'published' ? '<button class="btn btn-sm" data-lst-status="' + esc(l.id) + '" data-val="published">Approve</button>' : '<button class="btn btn-sm btn-ghost" data-lst-status="' + esc(l.id) + '" data-val="unpublished">Unpublish</button>') +
+          '<button class="btn btn-sm btn-ghost" data-lst-del="' + esc(l.id) + '">Delete</button>' +
+        '</td>' +
+      '</tr>'
+    ).join('');
+
+    document.getElementById('admin-bookings-tbody').innerHTML = (bRes.bookings || []).map(b =>
+      '<tr>' +
+        '<td><code>' + esc(b.reference_code) + '</code></td>' +
+        '<td>' + esc(b.participant_name) + '<br><small>' + esc(b.participant_phone) + '</small></td>' +
+        '<td>' + esc(b.listing_name) + '</td>' +
+        '<td>' + esc(b.preferred_date || '-') + '</td>' +
+        '<td><b>' + esc(b.status.toUpperCase()) + '</b></td>' +
+        '<td style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<button class="btn btn-sm" data-bk-status="' + b.id + '" data-val="confirmed">Confirm</button>' +
+          '<button class="btn btn-sm btn-ghost" data-bk-status="' + b.id + '" data-val="rejected">Reject</button>' +
+        '</td>' +
+      '</tr>'
+    ).join('');
+
+    document.getElementById('admin-enquiries-list').innerHTML = (eRes.enquiries || []).map(e =>
+      '<div class="admin-list-item">' +
+        '<strong>' + esc(e.name) + ' (' + esc(e.phone) + ') — ' + esc(e.listing_name || 'General') + '</strong>' +
+        '<p style="margin:4px 0;">' + esc(e.message) + '</p>' +
+        '<div style="display:flex;gap:8px;align-items:center;margin-top:6px;">' +
+          '<span>Status: <b>' + esc(e.status) + '</b></span>' +
+          '<button class="btn btn-sm btn-ghost" data-enq-resolve="' + e.id + '">Mark Resolved</button>' +
+        '</div>' +
+      '</div>'
+    ).join('') || '<p>No enquiries yet.</p>';
+
+    document.getElementById('admin-users-tbody').innerHTML = (uRes.users || []).map(u =>
+      '<tr>' +
+        '<td>' + esc(u.name) + '</td>' +
+        '<td>' + esc(u.email) + '</td>' +
+        '<td>' + esc(u.role) + '</td>' +
+        '<td>' + (u.is_active ? 'Active' : 'Inactive') + '</td>' +
+        '<td><button class="btn btn-sm btn-ghost" data-usr-toggle="' + u.id + '" data-active="' + u.is_active + '">' + (u.is_active ? 'Deactivate' : 'Activate') + '</button></td>' +
+      '</tr>'
+    ).join('');
+
+    document.getElementById('admin-banners-list').innerHTML = (banRes.banners || []).map(b =>
+      '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+        '<div><strong>' + esc(b.title) + '</strong><span>' + esc(b.cta_url) + ' • Active: ' + (b.is_active ? 'Yes' : 'No') + '</span></div>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-ban-del="' + esc(b.id) + '">Remove</button>' +
+      '</div>'
+    ).join('');
+
+    document.getElementById('admin-shelves-list').innerHTML = (sRes.sections || []).map(s =>
+      '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+        '<div><strong>' + esc(s.title) + '</strong><span>' + esc(s.subtitle) + ' • Active: ' + (s.is_active ? 'Yes' : 'No') + '</span></div>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-sec-toggle="' + esc(s.id) + '" data-active="' + s.is_active + '">' + (s.is_active ? 'Hide' : 'Show') + '</button>' +
+      '</div>'
+    ).join('');
+
+    document.getElementById('admin-reviews-list').innerHTML = (revRes.reviews || []).map(r =>
+      '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+        '<div><strong>' + esc(r.listing_name) + ' • ★ ' + r.rating + '/5</strong><span>' + esc(r.author_name) + ': ' + esc(r.comment) + ' (' + esc(r.status) + ')</span></div>' +
+        '<button type="button" class="btn btn-sm btn-ghost" data-rev-mod="' + r.id + '" data-val="' + (r.status === 'published' ? 'hidden' : 'published') + '">' + (r.status === 'published' ? 'Hide' : 'Publish') + '</button>' +
+      '</div>'
+    ).join('') || '<p>No reviews yet.</p>';
+  }
+
+  document.getElementById('al-filter-status').addEventListener('change', refreshAll);
+  document.getElementById('al-search').addEventListener('input', refreshAll);
+
+  document.getElementById('admin-add-listing-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const msg = document.getElementById('al-msg');
+    try {
+      let imageUrl = '';
+      const fileInp = document.getElementById('al-image');
+      if (fileInp.files && fileInp.files[0]) {
+        const fd = new FormData();
+        fd.append('image', fileInp.files[0]);
+        const up = await window.ONBORDS_API.post('/api/admin/upload', fd);
+        imageUrl = up.imageUrl;
+      }
+      await window.ONBORDS_API.post('/api/admin/listings', {
+        name: document.getElementById('al-name').value.trim(),
+        categoryId: document.getElementById('al-cat').value,
+        localityId: document.getElementById('al-loc').value,
+        priceInr: Number(document.getElementById('al-price').value),
+        mode: document.getElementById('al-mode').value,
+        scheduleSummary: document.getElementById('al-sched').value.trim(),
+        shortDescription: document.getElementById('al-desc').value.trim(),
+        isVerified: document.getElementById('al-verified').checked,
+        imageUrl
+      });
+      msg.textContent = 'Listing published to database.';
+      msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+      e.target.reset();
+      await refreshAll();
+
+    if (window.ONBORDS_PW_TOGGLE) window.ONBORDS_PW_TOGGLE.enhance(document);
+    document.getElementById('admin-institutes-tbody').addEventListener('click', async function (e) {
+      const btn = e.target.closest('[data-verify-inst]');
+      if (!btn) return;
+      await window.ONBORDS_API.patch('/api/admin/institutes/' + btn.getAttribute('data-verify-inst') + '/verify', {
+        isVerified: btn.getAttribute('data-next-v') === '1'
+      });
+      await refreshAll();
+    });
+    document.getElementById('admin-refresh-btn').addEventListener('click', refreshAll);
+    let syncTimer = null;
+    document.getElementById('admin-live-sync').addEventListener('change', function (e) {
+      if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+      if (e.target.checked) { syncTimer = setInterval(refreshAll, 15000); }
+    });
+    document.getElementById('admin-change-pw-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('adm-pw-msg');
+      const cur = document.getElementById('adm-cur-pw').value;
+      const nw = document.getElementById('adm-new-pw').value;
+      const cf = document.getElementById('adm-conf-pw').value;
+      if (nw !== cf) {
+        msg.textContent = 'New passwords do not match.';
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+        return;
+      }
+      try {
+        const r = await window.ONBORDS_API.post('/api/auth/change-password', { currentPassword: cur, newPassword: nw });
+        msg.textContent = r.message;
+        msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+        e.target.reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    } catch (err) {
+      msg.textContent = err.message;
+      msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+    }
+  });
+
+  document.getElementById('admin-add-banner-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const msg = document.getElementById('ab-msg');
+    await window.ONBORDS_API.post('/api/admin/banners', {
+      title: document.getElementById('ab-title').value.trim(),
+      subtitle: document.getElementById('ab-sub').value.trim(),
+      ctaText: document.getElementById('ab-cta').value.trim(),
+      ctaUrl: document.getElementById('ab-url').value.trim()
+    });
+    msg.textContent = 'Hero banner added.';
+    msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+    e.target.reset();
+    await refreshAll();
+
+    if (window.ONBORDS_PW_TOGGLE) window.ONBORDS_PW_TOGGLE.enhance(document);
+    document.getElementById('admin-institutes-tbody').addEventListener('click', async function (e) {
+      const btn = e.target.closest('[data-verify-inst]');
+      if (!btn) return;
+      await window.ONBORDS_API.patch('/api/admin/institutes/' + btn.getAttribute('data-verify-inst') + '/verify', {
+        isVerified: btn.getAttribute('data-next-v') === '1'
+      });
+      await refreshAll();
+    });
+    document.getElementById('admin-refresh-btn').addEventListener('click', refreshAll);
+    let syncTimer = null;
+    document.getElementById('admin-live-sync').addEventListener('change', function (e) {
+      if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+      if (e.target.checked) { syncTimer = setInterval(refreshAll, 15000); }
+    });
+    document.getElementById('admin-change-pw-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('adm-pw-msg');
+      const cur = document.getElementById('adm-cur-pw').value;
+      const nw = document.getElementById('adm-new-pw').value;
+      const cf = document.getElementById('adm-conf-pw').value;
+      if (nw !== cf) {
+        msg.textContent = 'New passwords do not match.';
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+        return;
+      }
+      try {
+        const r = await window.ONBORDS_API.post('/api/auth/change-password', { currentPassword: cur, newPassword: nw });
+        msg.textContent = r.message;
+        msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+        e.target.reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+  });
+
+  document.getElementById('admin-notify-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const msg = document.getElementById('an-msg');
+    const res = await window.ONBORDS_API.post('/api/admin/notifications', {
+      role: document.getElementById('an-role').value,
+      title: document.getElementById('an-title').value.trim(),
+      body: document.getElementById('an-body').value.trim()
+    });
+    msg.textContent = 'Notification sent to ' + res.sent + ' user(s).';
+    msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+    e.target.reset();
+  });
+
+  dashSec.addEventListener('click', async function (e) {
+    const stBtn = e.target.closest('[data-lst-status]');
+    if (stBtn) {
+      await window.ONBORDS_API.patch('/api/admin/listings/' + encodeURIComponent(stBtn.getAttribute('data-lst-status')) + '/status', { status: stBtn.getAttribute('data-val') });
+      return refreshAll();
+    }
+    const delBtn = e.target.closest('[data-lst-del]');
+    if (delBtn) {
+      await window.ONBORDS_API.del('/api/admin/listings/' + encodeURIComponent(delBtn.getAttribute('data-lst-del')));
+      return refreshAll();
+    }
+    const bkBtn = e.target.closest('[data-bk-status]');
+    if (bkBtn) {
+      await window.ONBORDS_API.patch('/api/admin/bookings/' + encodeURIComponent(bkBtn.getAttribute('data-bk-status')), { status: bkBtn.getAttribute('data-val') });
+      return refreshAll();
+    }
+    const enqBtn = e.target.closest('[data-enq-resolve]');
+    if (enqBtn) {
+      await window.ONBORDS_API.patch('/api/admin/enquiries/' + encodeURIComponent(enqBtn.getAttribute('data-enq-resolve')), { status: 'resolved' });
+      return refreshAll();
+    }
+    const usrBtn = e.target.closest('[data-usr-toggle]');
+    if (usrBtn) {
+      const cur = usrBtn.getAttribute('data-active') === '1';
+      await window.ONBORDS_API.patch('/api/admin/users/' + encodeURIComponent(usrBtn.getAttribute('data-usr-toggle')), { isActive: !cur });
+      return refreshAll();
+    }
+    const banDel = e.target.closest('[data-ban-del]');
+    if (banDel) {
+      await window.ONBORDS_API.del('/api/admin/banners/' + encodeURIComponent(banDel.getAttribute('data-ban-del')));
+      return refreshAll();
+    }
+    const secTog = e.target.closest('[data-sec-toggle]');
+    if (secTog) {
+      const cur = secTog.getAttribute('data-active') === '1';
+      await window.ONBORDS_API.put('/api/admin/homepage-sections/' + encodeURIComponent(secTog.getAttribute('data-sec-toggle')), { isActive: !cur });
+      return refreshAll();
+    }
+    const revMod = e.target.closest('[data-rev-mod]');
+    if (revMod) {
+      await window.ONBORDS_API.patch('/api/admin/reviews/' + encodeURIComponent(revMod.getAttribute('data-rev-mod')), { status: revMod.getAttribute('data-val') });
+      return refreshAll();
+    }
+  });
+
+  await checkSession();
+});
+</script>
+</body>
+</html>

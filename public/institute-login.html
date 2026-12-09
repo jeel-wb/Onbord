@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College / Institute Login — ONBORDS Prototype</title>
+<meta name="description" content="Institutional partner & organizer sign-in for ONBORDS Ahmedabad.">
+<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to main content</a>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-brand">
+      <img class="loader-logo" src="assets/icons/onbord-logo.png" alt="" width="114" height="76">
+      <div class="loader-text-group">
+        <div class="loader-stamp"><span class="wordmark">ONBORDS <i>•</i> AHM</span></div>
+        <p class="loader-sub">Hyper-Local Education Discovery • Ahmedabad, Gujarat</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="pill" data-header>
+  <a class="pill-book" href="index.html#discovery-section">
+    <span class="pb-l">Find Listings</span>
+    <span class="pb-s">Explore</span>
+  </a>
+  <a class="pill-logo" href="index.html" aria-label="ONBORDS Home">
+    <span class="brand-logo-zone">
+      <img class="brand-logo-zone__img" src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="35">
+      <span class="brand-logo-zone__text wordmark">ONBORDS</span>
+    </span>
+  </a>
+  <button class="pill-menu" type="button" aria-expanded="false" aria-controls="overlay" aria-label="Open navigation menu">
+    <span class="pill-menu-label">Menu</span>
+    <span class="burger" aria-hidden="true"><i></i><i></i></span>
+  </button>
+</header>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay-inner">
+    <nav class="overlay-nav" aria-label="Primary Navigation">
+      <a href="index.html" style="--i:0" data-img="assets/images/hero-campus.webp">
+        <small>01</small><span>Discover</span><em>65 Ahmedabad Areas</em>
+      </a>
+      <a href="index.html#discovery-section" style="--i:1" data-img="assets/images/learning-studio.webp">
+        <small>02</small><span>Streams &amp; Listings</span><em>30 Demo Listings</em>
+      </a>
+      <a href="about.html" style="--i:2" data-img="assets/images/hero-campus.webp">
+        <small>03</small><span>About ONBORDS</span><em>Area-First Mission</em>
+      </a>
+      <a href="account-type.html" style="--i:3" data-img="assets/images/hero-campus.webp">
+        <small>04</small><span>Profile / Account</span><em>Student or Institute</em>
+      </a>
+      <a href="student-login.html" style="--i:4" data-img="assets/images/learning-studio.webp">
+        <small>05</small><span>Student / Parent</span><em>Demo Login</em>
+      </a>
+      <a href="institute-login.html" style="--i:5" data-img="assets/images/hero-campus.webp" aria-current="page">
+        <small>06</small><span>College / Institute</span><em>Partner Portal</em>
+      </a>
+      <a href="contact.html" style="--i:6" data-img="assets/images/event-library.webp">
+        <small>07</small><span>Contact Us</span><em>Ahmedabad Support</em>
+      </a>
+</nav>
+    <div class="overlay-side">
+      <div class="overlay-img">
+        <img src="assets/images/hero-campus.webp" onerror="this.onerror=null;this.src='assets/images/hero-campus.webp';" alt="ONBORDS Ahmedabad Education Discovery Preview">
+      </div>
+      <div class="overlay-info">
+        <span>Ahmedabad, Gujarat • 5 Streams • 65 Localities</span>
+        <button class="motion-btn" id="reduce-motion-btn" type="button" role="switch" aria-checked="false">Reduce Motion: Off</button>
+      </div>
+    </div>
+  </div>
+</div>
+<main id="main-content">
+  <section class="phead">
+    <div class="wrap phead-inner">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a><span>/</span><a href="account-type.html">Account Type</a><span>/</span><span aria-current="page">Institute Login</span>
+      </nav>
+      <p class="label">Partner Portal</p>
+      <h1 class="mega mega--sm" data-split>Institutional Partner &amp; Organizer Portal</h1>
+      <p class="phead-lead">Sign in to preview your College, Coaching Centre, or Event Organizer dashboard.</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="wrap auth-shell">
+      <div class="auth-card">
+        <h2 style="margin-bottom:16px">Institutional Sign In</h2>
+        <form class="form-stack" id="institute-login-form" novalidate>
+          <div class="form-group">
+            <label for="institute-login-identifier">Official Email or Mobile</label>
+            <input class="form-control" id="institute-login-identifier" type="text" placeholder="e.g., admissions@institute.edu.in or 9876543210" required>
+            <span class="field-error" id="institute-login-identifier-error" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="institute-login-password">Password</label>
+            <div class="password-wrap">
+              <input class="form-control" id="institute-login-password" type="password" placeholder="Enter your password (min 6 characters)" required>
+              <button type="button" class="password-toggle" data-toggle-password="institute-login-password" aria-pressed="false">Show</button>
+            </div>
+            <span class="field-error" id="institute-login-password-error" aria-live="polite"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:.9rem">
+              <input id="institute-login-remember" type="checkbox"> Remember identifier (demo)
+            </label>
+            <button type="button" class="linklike" data-open-forgot-modal>Forgot Password?</button>
+          </div>
+          <div id="institute-login-feedback" role="status" aria-live="polite"></div>
+          <button type="submit" class="btn">Sign In <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        </form>
+        <div class="auth-links">
+          <a href="institute-register.html">New Institute? Onboard Here &rarr;</a>
+          <a href="student-login.html">Student / Parent Login &rarr;</a>
+        </div>
+      </div>
+
+      <div class="form-stack">
+        <div class="demo-credentials-box">
+          <p class="label">Partner Prototype</p>
+          <p>Enter any valid email or 10-digit mobile and a 6+ character password to preview the coordinator session.</p>
+        </div>
+        <div class="auth-session-preview" id="institute-demo-dashboard" hidden>
+          <p class="label">Coordinator Session</p>
+          <h3>Coordinator Session Preview: <span data-demo-inst-display>Institute</span></h3>
+          <a class="btn btn-sm" href="index.html#discovery-section" data-demo-inst-preview-link>View Live Directory <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="forgot-password-modal" hidden role="dialog" aria-modal="true" aria-labelledby="forgot-modal-close">
+  <div class="modal-dialog">
+    <button type="button" class="modal-close" id="forgot-modal-close" aria-label="Close password reset modal">&times;</button>
+    <p class="label">Account Recovery</p>
+    <h2 style="margin:8px 0 12px">Reset Your Password</h2>
+    <p style="color:var(--text-secondary);margin-bottom:16px">Enter your registered email address to receive a 6-digit verification code.</p>
+    <form class="form-stack" id="forgot-password-demo-form" data-role="institute" novalidate>
+      <div class="form-group">
+        <label for="forgot-demo-identifier">Registered Email</label>
+        <input class="form-control" id="forgot-demo-identifier" type="email" placeholder="you@example.com" required>
+      </div>
+      <div id="forgot-demo-feedback" role="status" aria-live="polite"></div>
+      <button type="submit" class="btn btn-sm">Send 6-Digit Reset Code</button>
+    </form>
+    <form class="form-stack" id="reset-password-otp-form" data-role="institute" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+      <input type="hidden" id="reset-otp-email">
+      <div class="form-group">
+        <label for="reset-otp-code">6-Digit Verification Code</label>
+        <input class="form-control" id="reset-otp-code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required>
+      </div>
+      <div class="form-group">
+        <label for="reset-new-password">New Password (min 8 characters)</label>
+        <div class="password-wrap">
+          <input class="form-control" id="reset-new-password" type="password" placeholder="Enter new password" minlength="8" required>
+          <button type="button" class="password-toggle" data-toggle-password="reset-new-password" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="reset-confirm-password">Confirm New Password</label>
+        <div class="password-wrap">
+          <input class="form-control" id="reset-confirm-password" type="password" placeholder="Re-enter new password" minlength="8" required>
+          <button type="button" class="password-toggle" data-toggle-password="reset-confirm-password" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div id="reset-otp-feedback" role="status" aria-live="polite"></div>
+      <button type="submit" class="btn btn-sm">Verify &amp; Reset Password</button>
+    </form>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="ticker ticker--foot" aria-hidden="true">
+    <div class="ticker-track">
+      <span>ONBORDS • AHMEDABAD, GUJARAT</span><i>•</i>
+      <span>TUITION</span><i>•</i>
+      <span>COURSE</span><i>•</i>
+      <span>EVENT</span><i>•</i>
+      <span>INSTITUTION</span><i>•</i>
+      <span>OTHER</span><i>•</i>
+      <span>NAVRANGPURA • SATELLITE • BOPAL • VASTRAPUR • MANINAGAR</span><i>•</i>
+      <span>ONBORDS • AHMEDABAD, GUJARAT</span><i>•</i>
+      <span>TUITION</span><i>•</i>
+      <span>COURSE</span><i>•</i>
+      <span>EVENT</span><i>•</i>
+      <span>INSTITUTION</span><i>•</i>
+      <span>OTHER</span><i>•</i>
+      <span>NAVRANGPURA • SATELLITE • BOPAL • VASTRAPUR • MANINAGAR</span><i>•</i>
+    </div>
+  </div>
+
+  <div class="foot-frame">
+    <div class="foot-stamps" data-stamps title="Click anywhere to stamp">
+      <span class="foot-stamp is-main" style="--x:50%;--y:44%;--r:-3deg"><span class="wordmark">ONBORDS <i>•</i> AHMEDABAD</span></span>
+      <span class="foot-stamp" style="--x:20%;--y:28%;--r:-11deg"><span class="wordmark">TUITION</span></span>
+      <span class="foot-stamp" style="--x:80%;--y:32%;--r:9deg"><span class="wordmark">INSTITUTION</span></span>
+      <span class="foot-clic" aria-hidden="true">Click</span>
+      <div class="foot-cta">
+        <a class="btn btn-sm" href="index.html#discovery-section">Explore 65 Localities <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-sm btn-ghost" href="account-type.html">Select Account Category</a>
+      </div>
+    </div>
+
+    <div class="foot-grid">
+      <div>
+        <h3>Platform Scope</h3>
+        <p>Hyper-local education discovery prototype for Ahmedabad, Gujarat across Tuition, Course, Event, Institution, and Other streams.</p>
+      </div>
+      <div>
+        <h3>Official Contact</h3>
+        <p>[Client Official Email — To Be Supplied]<br>[Client Official Phone — To Be Supplied]<br>[Client Registered Office Address — Ahmedabad, Gujarat]</p>
+      </div>
+      <div>
+        <h3>Prototype Notice</h3>
+        <p>All 30 listings carry a Sample Demo Listing badge. Passwords are never stored in browser storage.</p>
+      </div>
+      <div>
+        <h3>Prototype Updates</h3>
+        <form class="newsletter" data-form novalidate>
+          <label class="sr" for="foot-newsletter-email">Email address</label>
+          <input id="foot-newsletter-email" type="email" placeholder="you@example.com" required>
+          <button type="submit">Notify &rarr;</button>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="foot-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="account-type.html">Account Type</a>
+      <a href="student-login.html">Student Login</a>
+      <a href="institute-login.html">Institute Login</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="foot-legal">
+      <span>&copy; ONBORDS • Hyper-Local Education Discovery Prototype (Ahmedabad, Gujarat)</span>
+      <span>
+        <button class="linklike" type="button" data-cookie-open>Cookie Preferences</button>
+        <a href="about.html">Prototype Scope</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<aside class="cookie" data-cookie hidden aria-label="Cookie Preferences">
+  <p class="cookie-title">Local Preferences</p>
+  <p>ONBORDS prototype stores only local UI preferences (motion &amp; consent). No credentials or passwords are ever saved.</p>
+  <div class="cookie-prefs" data-cookie-prefs hidden>
+    <label class="switch">
+      <input type="checkbox" name="analytics">
+      <span></span>
+      <strong>Discovery Analytics</strong>
+      <small>Local stream and locality filter preferences</small>
+    </label>
+    <label class="switch">
+      <input type="checkbox" name="marketing">
+      <span></span>
+      <strong>Prototype Alerts</strong>
+      <small>Optional local notification preferences</small>
+    </label>
+  </div>
+  <div class="cookie-actions">
+    <button class="cookie-yes" type="button" data-cookie-accept>Accept</button>
+    <button type="button" data-cookie-reject>Essential Only</button>
+    <button type="button" data-cookie-custom>Preferences</button>
+    <button type="button" data-cookie-save hidden>Save</button>
+  </div>
+</aside>
+
+<script src="assets/js/lenis.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/auth-demo.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations/motion-core.js"></script>
+<script src="js/animations/scroll-animations.js"></script>
+<script src="js/animations/card-effects.js"></script>
+<script src="js/animations/interaction-effects.js"></script>
+<script src="js/onbord-3d.js"></script>
+<script src="assets/js/site.js"></script>
+<script defer src="js/chatbot.js"></script>
+<script defer src="js/api.js"></script>
+<script defer src="js/password-toggle.js"></script>
+<script defer src="js/auth-demo.js"></script>
+</body>
+</html>

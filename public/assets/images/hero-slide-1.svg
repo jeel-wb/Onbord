@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="800" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="50%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#EDE9FE"/>
+    </linearGradient>
+    <linearGradient id="primary1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="accent1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <filter id="shadow1" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#312E81" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="800" height="640" rx="44" fill="url(#bg1)"/>
+  <circle cx="670" cy="120" r="95" fill="#C7D2FE" opacity="0.55"/>
+  <circle cx="130" cy="520" r="110" fill="#DDD6FE" opacity="0.6"/>
+  <path d="M590 480 C680 430 730 510 690 580 C650 650 530 610 540 530 Z" fill="#A5F3FC" opacity="0.5"/>
+  <!-- Main Discovery Workspace Card -->
+  <g filter="url(#shadow1)">
+    <rect x="85" y="75" width="630" height="440" rx="28" fill="#FFFFFF"/>
+    <rect x="85" y="75" width="630" height="64" rx="28" fill="url(#primary1)"/>
+    <circle cx="125" cy="107" r="8" fill="#FCA5A5"/>
+    <circle cx="150" cy="107" r="8" fill="#FDE68A"/>
+    <circle cx="175" cy="107" r="8" fill="#A7F3D0"/>
+    <rect x="220" y="95" width="260" height="24" rx="12" fill="#FFFFFF" opacity="0.22"/>
+    <text x="530" y="113" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="15" font-weight="700">NAVRANGPURA HUB</text>
+  </g>
+  <!-- Interactive Map & Cards Illustration -->
+  <rect x="120" y="170" width="270" height="310" rx="20" fill="#F5F7FF" stroke="#E0E7FF" stroke-width="2"/>
+  <!-- Stylized Ahmedabad Sabarmati River & Navrangpura Pin -->
+  <path d="M245 170 C230 240 265 310 235 480" stroke="#93C5FD" stroke-width="18" stroke-linecap="round" fill="none" opacity="0.65"/>
+  <circle cx="215" cy="285" r="42" fill="#4F46E5" opacity="0.14"/>
+  <circle cx="215" cy="285" r="22" fill="#4F46E5" opacity="0.28"/>
+  <path d="M215 245 C197 245 183 259 183 277 C183 301 215 327 215 327 C215 327 247 301 247 277 C247 259 233 245 215 245 Z" fill="url(#primary1)"/>
+  <circle cx="215" cy="276" r="10" fill="#FFFFFF"/>
+  <rect x="145" y="355" width="220" height="46" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <text x="165" y="383" fill="#1E1B4B" font-family="Inter, sans-serif" font-size="15" font-weight="700">Area: Navrangpura</text>
+  <rect x="145" y="415" width="220" height="44" rx="12" fill="#EEF2FF"/>
+  <text x="165" y="442" fill="#4338CA" font-family="Inter, sans-serif" font-size="14" font-weight="600">5 Discovery Streams Ready</text>
+
+  <!-- Right Column Stream Cards -->
+  <g filter="url(#shadow1)">
+    <rect x="415" y="170" width="265" height="88" rx="18" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="1.5"/>
+    <rect x="433" y="188" width="52" height="52" rx="14" fill="#EEF2FF"/>
+    <path d="M447 210 L459 203 L471 210 L459 217 Z M451 215 V224 C451 227 467 227 467 224 V215" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="500" y="208" fill="#1E1B4B" font-family="Inter, sans-serif" font-size="16" font-weight="700">Tuition &amp; Coaching</text>
+    <text x="500" y="231" fill="#64748B" font-family="Inter, sans-serif" font-size="13">Small-batch local mentors</text>
+
+    <rect x="415" y="276" width="265" height="88" rx="18" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="1.5"/>
+    <rect x="433" y="294" width="52" height="52" rx="14" fill="#ECFEFF"/>
+    <rect x="446" y="307" width="26" height="22" rx="4" stroke="#0891B2" stroke-width="2.5"/>
+    <path d="M453 335 H465" stroke="#0891B2" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="500" y="314" fill="#1E1B4B" font-family="Inter, sans-serif" font-size="16" font-weight="700">Skill Courses</text>
+    <text x="500" y="337" fill="#64748B" font-family="Inter, sans-serif" font-size="13">Coding, language &amp; design</text>
+
+    <rect x="415" y="382" width="265" height="98" rx="18" fill="url(#primary1)"/>
+    <text x="440" y="418" fill="#E0E7FF" font-family="Inter, sans-serif" font-size="13" font-weight="600">LOCAL DISCOVERY</text>
+    <text x="440" y="444" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">Events &amp; Institutions</text>
+    <text x="440" y="466" fill="#C7D2FE" font-family="Inter, sans-serif" font-size="13">Filter by neighbourhood</text>
+  </g>
+</svg>

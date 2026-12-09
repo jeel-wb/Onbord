@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institute Profile — ONBORDS Ahmedabad</title>
+<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="bms-header" id="bms-header">
+  <div class="wrap bms-header__top">
+    <a class="bms-brand" href="index.html">
+      <img src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="36">
+      <span class="wordmark">ONBORDS</span>
+    </a>
+    <form class="bms-search" id="bms-search-form" role="search">
+      <svg class="bms-search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="bms-search-input" placeholder="Search Tuitions, Courses, Institutes, or Localities..." autocomplete="off">
+      <div class="bms-suggestions" id="bms-search-suggestions" hidden></div>
+    </form>
+    <div class="bms-header__right">
+      <button type="button" class="bms-loc-btn" id="bms-locality-btn" aria-label="Select Ahmedabad locality">
+        <span id="bms-locality-label">Ahmedabad (All 66)</span> &#9662;
+      </button>
+      <div id="bms-header-auth" class="bms-header__auth"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <div class="wrap" style="padding-block:36px 72px;">
+    <div id="inst-profile-root"><p style="color:var(--text-secondary);">Loading institute profile...</p></div>
+  </div>
+</main>
+
+<script defer src="js/api.js"></script>
+<script defer src="js/components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+  const esc = (s) => window.ONBORDS_UI.esc(s);
+  const id = new URLSearchParams(window.location.search).get('id');
+  const root = document.getElementById('inst-profile-root');
+  if (!id) {
+    window.location.href = 'institutes.html';
+    return;
+  }
+  try {
+    const res = await window.ONBORDS_API.get('/api/institutes/' + encodeURIComponent(id));
+    if (res.type === 'partner') {
+      const p = res.profile;
+      document.title = p.institute_name + ' — ONBORDS Ahmedabad';
+      root.innerHTML =
+        '<div class="details-info-card" style="margin-bottom:28px;">' +
+          '<p class="label">' + esc(p.locality || 'Ahmedabad') + ' • ' + (p.is_verified ? 'Verified Partner' : 'Registered Institute') + '</p>' +
+          '<h1 class="wide" style="margin-top:6px;">' + esc(p.institute_name) + '</h1>' +
+          '<p style="color:var(--text-secondary);margin-top:10px;">' + esc(p.address || 'Ahmedabad, Gujarat') + '</p>' +
+          (p.website ? '<p style="margin-top:8px;"><a href="' + esc(p.website) + '" target="_blank" rel="noopener" class="linklike">Visit Official Website &#8599;</a></p>' : '') +
+        '</div>' +
+        '<h2 style="font:700 1.35rem/1.3 var(--display);margin-bottom:16px;">Programs Offered</h2>' +
+        '<div class="listings-grid">' + ((res.listings || []).length ? res.listings.map((l) => window.ONBORDS_UI.renderListingCard(l)).join('') : '<p style="color:var(--text-secondary);">No published programs yet.</p>') + '</div>';
+    } else {
+      const inst = res.institute;
+      document.title = inst.name + ' — ONBORDS Ahmedabad';
+      root.innerHTML =
+        '<div class="details-info-card" style="margin-bottom:28px;">' +
+          '<p class="label">' + esc(inst.locality_name) + ', Ahmedabad • ' + esc(inst.zone) + '</p>' +
+          '<h1 class="wide" style="margin-top:6px;">' + esc(inst.name) + '</h1>' +
+          '<p style="color:var(--text-secondary);margin-top:10px;">' + esc(inst.full_description) + '</p>' +
+          '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">' +
+            '<a href="listing-details.html?id=' + encodeURIComponent(inst.id) + '" class="btn btn-sm">View Full Details &amp; Book &rarr;</a>' +
+          '</div>' +
+        '</div>' +
+        '<h2 style="font:700 1.35rem/1.3 var(--display);margin-bottom:16px;">More Learning in ' + esc(inst.locality_name) + '</h2>' +
+        '<div class="listings-grid">' + (res.listings || []).map((l) => window.ONBORDS_UI.renderListingCard(l)).join('') + '</div>';
+    }
+  } catch (err) {
+    root.innerHTML = '<p style="color:#DC2626;">Institute profile not found.</p>';
+  }
+});
+</script>
+<script defer src="js/chatbot.js"></script>
+</body>
+</html>

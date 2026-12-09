@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Institutes Directory — ONBORDS Ahmedabad</title>
+<meta name="description" content="Explore verified partner institutes, colleges, schools, and academies across Ahmedabad.">
+<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main-content">Skip to main content</a>
+
+<header class="bms-header" id="bms-header">
+  <div class="wrap bms-header__top">
+    <a class="bms-brand" href="index.html">
+      <img src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="36">
+      <span class="wordmark">ONBORDS</span>
+    </a>
+    <form class="bms-search" id="bms-search-form" role="search">
+      <svg class="bms-search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="bms-search-input" placeholder="Search Tuitions, Courses, Institutes, or Localities..." autocomplete="off">
+      <div class="bms-suggestions" id="bms-search-suggestions" hidden></div>
+    </form>
+    <div class="bms-header__right">
+      <button type="button" class="bms-loc-btn" id="bms-locality-btn" aria-label="Select Ahmedabad locality">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="bms-locality-label">Ahmedabad (All 66)</span>
+        <span aria-hidden="true">&#9662;</span>
+      </button>
+      <div id="bms-header-auth" class="bms-header__auth"></div>
+    </div>
+  </div>
+  <nav class="bms-subnav" aria-label="Categories">
+    <div class="wrap bms-subnav__inner">
+      <div class="bms-subnav__links">
+        <a href="index.html">Home</a>
+        <a href="category.html?id=tuition">Tuition</a>
+        <a href="category.html?id=course">Courses</a>
+        <a href="category.html?id=event">Events</a>
+        <a href="category.html?id=institution">Institutions</a>
+        <a href="institutes.html" aria-current="page">Institutes Directory</a>
+      </div>
+      <div class="bms-subnav__links bms-subnav__links--meta">
+        <a href="institute-register.html">List Your Institute</a>
+</div>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+  <div class="wrap" style="padding-block:36px 72px;">
+    <div class="cat-banner">
+      <div>
+        <p class="label">Ahmedabad Partner &amp; Campus Network</p>
+        <h1 class="wide">Institutes &amp; Campuses Directory</h1>
+        <p style="color:var(--text-secondary);margin-top:6px;">Browse registered partner institutes and academic campuses across Ahmedabad.</p>
+      </div>
+      <a href="institute-register.html" class="btn btn-sm">Register Your Institute &rarr;</a>
+    </div>
+
+    <div class="cat-filters-bar" style="margin-bottom:24px;">
+      <input type="search" id="inst-dir-q" placeholder="Filter institutes by name or area..." style="min-width:240px;flex:1;">
+      <select id="inst-dir-loc"><option value="">All Ahmedabad Localities</option></select>
+    </div>
+
+    <section id="inst-partners-section" style="margin-bottom:36px;" hidden>
+      <h2 style="font:700 1.25rem/1.3 var(--display);margin-bottom:14px;">Registered Partner Institutes</h2>
+      <div class="listings-grid" id="inst-partners-grid"></div>
+    </section>
+
+    <section>
+      <h2 style="font:700 1.25rem/1.3 var(--display);margin-bottom:14px;">Academic Campuses &amp; Institutions</h2>
+      <div class="listings-grid" id="inst-campuses-grid"></div>
+    </section>
+  </div>
+</main>
+
+<script defer src="js/api.js"></script>
+<script defer src="js/components.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+  const esc = (s) => window.ONBORDS_UI.esc(s);
+  const qEl = document.getElementById('inst-dir-q');
+  const locEl = document.getElementById('inst-dir-loc');
+
+  const locRes = await window.ONBORDS_API.get('/api/localities');
+  (locRes.localities || []).forEach((l) => {
+    const o = document.createElement('option');
+    o.value = l.id;
+    o.textContent = l.name;
+    locEl.appendChild(o);
+  });
+
+  async function load() {
+    const qs = new URLSearchParams();
+    if (qEl.value.trim()) qs.set('q', qEl.value.trim());
+    if (locEl.value) qs.set('locality', locEl.value);
+    const res = await window.ONBORDS_API.get('/api/institutes?' + qs.toString());
+
+    const partners = res.partnerProfiles || [];
+    const pSec = document.getElementById('inst-partners-section');
+    const pGrid = document.getElementById('inst-partners-grid');
+    if (partners.length) {
+      pSec.hidden = false;
+      pGrid.innerHTML = partners.map((p) =>
+        '<article class="listing-card"><div class="bms-card__body">' +
+          '<div class="bms-card__topmeta"><span class="bms-card__loc">' + esc(p.locality || 'Ahmedabad') + '</span>' +
+          '<span class="listing-badge--demo ' + (p.is_verified ? 'is-verified' : '') + '">' + (p.is_verified ? 'Verified Partner' : 'Registered Partner') + '</span></div>' +
+          '<h3 class="bms-card__title">' + esc(p.institute_name) + '</h3>' +
+          '<p class="bms-card__desc">' + esc(p.address || 'Ahmedabad, Gujarat') + '</p>' +
+          '<div class="bms-card__foot"><span class="bms-card__price">' + (p.listing_count || 0) + ' Active Program(s)</span>' +
+          '<a class="btn btn-sm bms-card__cta" href="institute-details.html?id=partner-' + encodeURIComponent(p.user_id) + '">View Profile &rarr;</a></div>' +
+        '</div></article>'
+      ).join('');
+    } else {
+      pSec.hidden = true;
+    }
+
+    const campuses = res.institutes || [];
+    document.getElementById('inst-campuses-grid').innerHTML = campuses.length
+      ? campuses.map((c) => window.ONBORDS_UI.renderListingCard(c)).join('')
+      : '<p style="color:var(--text-secondary);">No matching campuses found.</p>';
+  }
+
+  qEl.addEventListener('input', load);
+  locEl.addEventListener('change', load);
+  load();
+});
+</script>
+<script defer src="js/chatbot.js"></script>
+</body>
+</html>

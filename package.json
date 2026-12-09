@@ -1,0 +1,32 @@
+{
+  "name": "onbords-platform",
+  "version": "2.0.0",
+  "description": "ONBORDS 2.0 — BookMyShow-Style Hyper-Local Education Discovery & Booking Platform for Ahmedabad, Gujarat",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "db:init": "node src/db/seed.js",
+    "create-admin": "node src/db/create-admin.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^6.9.16",
+    "pdfkit": "^0.15.2",
+    "pg": "^8.23.1",
+    "sql.js": "^1.17.0",
+    "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

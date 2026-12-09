@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student / Parent Dashboard — ONBORDS Ahmedabad</title>
+<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="bms-header">
+  <div class="wrap bms-header__top">
+    <a class="bms-brand" href="index.html">
+      <img src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="36">
+      <span class="wordmark">ONBORDS</span>
+    </a>
+    <div class="bms-header__right" style="margin-left:auto;">
+      <a href="category.html" class="btn btn-sm btn-ghost">Explore Learning</a>
+      <button type="button" class="btn btn-sm" id="st-logout-btn">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main class="admin-page">
+  <div class="wrap" style="padding-block:36px 72px;">
+    <div id="st-auth-gate" hidden class="admin-login-card">
+      <p class="label">Student / Parent Portal</p>
+      <h1 class="wide" style="margin-top:6px;">Sign In Required</h1>
+      <p style="color:var(--text-secondary);margin-top:8px;">Please sign in to view your saved listings, booking status, notifications, and profile.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+        <a href="student-login.html" class="btn">Student Login</a>
+        <a href="student-register.html" class="btn btn-ghost">Register</a>
+      </div>
+    </div>
+
+    <div id="st-dash-content" hidden>
+      <div class="admin-dash-head">
+        <div>
+          <p class="label">Student / Parent Dashboard</p>
+          <h1 class="wide" id="st-welcome">Welcome</h1>
+        </div>
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="btn btn-sm" data-st-tab="bookings">My Bookings</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="saved">Saved</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="enquiries">Enquiries</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="notifications">Notifications</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="profile">Profile</button>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="st-tab-bookings">
+        <div class="admin-panel-box">
+          <h2 style="font:700 1.15rem/1.3 var(--display);">My Bookings &amp; Seat Reservations</h2>
+          <div id="st-bookings-list" class="admin-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="st-tab-saved" hidden>
+        <div class="admin-panel-box">
+          <h2 style="font:700 1.15rem/1.3 var(--display);">Saved Listings</h2>
+          <div id="st-favs-list" class="admin-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="st-tab-enquiries" hidden>
+        <div class="admin-panel-box">
+          <h2 style="font:700 1.15rem/1.3 var(--display);">My Enquiries</h2>
+          <div id="st-enquiries-list" class="admin-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="st-tab-notifications" hidden>
+        <div class="admin-panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="font:700 1.15rem/1.3 var(--display);">Notifications</h2>
+            <button type="button" class="btn btn-sm btn-ghost" id="st-read-all-btn">Mark All Read</button>
+          </div>
+          <div id="st-notifs-list" class="admin-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <div class="admin-tab-pane" id="st-tab-profile" hidden>
+        <div class="admin-grid" style="align-items:start;">
+          <div class="admin-panel-box">
+            <h2 style="font:700 1.15rem/1.3 var(--display);">My Profile</h2>
+            <form id="st-profile-form" class="admin-form" style="margin-top:14px;">
+              <label><span>Full Name</span><input type="text" id="st-name" required></label>
+              <label><span>Phone</span><input type="tel" id="st-phone"></label>
+              <label><span>Preferred Locality</span><input type="text" id="st-loc"></label>
+              <label><span>Grade / Stage</span><input type="text" id="st-grade"></label>
+              <button type="submit" class="btn btn-sm">Save Profile</button>
+              <p id="st-prof-msg" class="form-feedback-box" role="status"></p>
+            </form>
+          </div>
+
+          <div class="admin-panel-box">
+            <h2 style="font:700 1.15rem/1.3 var(--display);">Email Verification &amp; Password</h2>
+            <div style="margin:12px 0 18px;padding:12px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--line);">
+              <p style="font-size:.88rem;margin:0 0 8px;">Email Status: <strong id="st-email-status">Checking...</strong></p>
+              <div id="st-otp-box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" hidden>
+                <button type="button" class="btn btn-sm btn-ghost" id="st-send-otp-btn">Send Verification OTP</button>
+                <input type="text" id="st-otp-input" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;">
+                <button type="button" class="btn btn-sm" id="st-verify-otp-btn">Verify Email</button>
+              </div>
+              <p id="st-otp-msg" class="form-feedback-box" role="status" style="margin-top:8px;"></p>
+            </div>
+
+            <form id="st-change-pw-form" class="admin-form">
+              <label><span>Current Password</span><input type="password" id="st-cur-pw" required></label>
+              <label><span>New Password (min 8 chars)</span><input type="password" id="st-new-pw" minlength="8" required></label>
+              <label><span>Confirm New Password</span><input type="password" id="st-conf-pw" minlength="8" required></label>
+              <button type="submit" class="btn btn-sm">Update Password</button>
+              <p id="st-pw-msg" class="form-feedback-box" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script defer src="js/api.js"></script>
+<script defer src="js/password-toggle.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  try {
+    const me = await window.ONBORDS_API.get('/api/auth/me');
+    if (!me.user) {
+      document.getElementById('st-auth-gate').hidden = false;
+      return;
+    }
+    document.getElementById('st-dash-content').hidden = false;
+    document.getElementById('st-welcome').textContent = 'Welcome, ' + me.user.name;
+    document.getElementById('st-name').value = me.user.name || '';
+    document.getElementById('st-phone').value = me.user.phone || '';
+    document.getElementById('st-loc').value = me.profile?.preferred_locality || '';
+    document.getElementById('st-grade').value = me.profile?.grade_or_stage || '';
+
+    document.querySelectorAll('[data-st-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-st-tab');
+        document.querySelectorAll('[data-st-tab]').forEach(b => b.classList.toggle('btn-ghost', b !== btn));
+        document.querySelectorAll('.admin-tab-pane').forEach(p => { p.hidden = p.id !== 'st-tab-' + target; });
+      });
+    });
+
+    async function loadDashboardData() {
+      const [bkRes, enqRes, notifRes] = await Promise.all([
+        window.ONBORDS_API.get('/api/bookings/my'),
+        window.ONBORDS_API.get('/api/enquiries/my'),
+        window.ONBORDS_API.get('/api/notifications').catch(() => ({ notifications: [] }))
+      ]);
+
+      const favs = bkRes.favourites || [];
+      document.getElementById('st-favs-list').innerHTML = favs.length
+        ? favs.map(f => '<div class="admin-list-item"><strong><a href="listing-details.html?id=' + encodeURIComponent(f.id) + '">' + esc(f.name) + '</a></strong><span>' + esc(f.category_name) + ' • ' + esc(f.locality_name) + '</span></div>').join('')
+        : '<p style="color:var(--text-secondary);">No saved listings yet.</p>';
+
+      const bks = bkRes.bookings || [];
+      document.getElementById('st-bookings-list').innerHTML = bks.length
+        ? bks.map(b => {
+            const canCancel = b.status === 'pending' || b.status === 'confirmed';
+            return '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
+              '<div><strong><a href="listing-details.html?id=' + encodeURIComponent(b.listing_id) + '">' + esc(b.listing_name) + '</a> (' + esc(b.reference_code) + ')</strong><br>' +
+              '<span>Status: <b>' + esc(b.status.toUpperCase()) + '</b> • ' + esc(b.locality_name) + (b.batch_name ? ' • ' + esc(b.batch_name) : '') + (b.preferred_date ? ' • Date: ' + esc(b.preferred_date) : '') + '</span></div>' +
+              (canCancel ? '<button type="button" class="btn btn-sm btn-ghost" data-cancel-bk="' + b.id + '">Cancel</button>' : '') +
+            '</div>';
+          }).join('')
+        : '<p style="color:var(--text-secondary);">No booking requests yet.</p>';
+
+      const enqs = enqRes.enquiries || [];
+      document.getElementById('st-enquiries-list').innerHTML = enqs.length
+        ? enqs.map(e => '<div class="admin-list-item"><strong>' + esc(e.listing_name || 'General Enquiry') + '</strong><span>Status: ' + esc(e.status) + ' • ' + esc(e.message) + '</span></div>').join('')
+        : '<p style="color:var(--text-secondary);">No enquiries submitted yet.</p>';
+
+      const notifs = notifRes.notifications || [];
+      document.getElementById('st-notifs-list').innerHTML = notifs.length
+        ? notifs.map(n => '<div class="admin-list-item"><strong>' + esc(n.title) + (n.is_read ? '' : ' (New)') + '</strong><span>' + esc(n.body) + '</span></div>').join('')
+        : '<p style="color:var(--text-secondary);">No notifications yet.</p>';
+    }
+
+    await loadDashboardData();
+
+    document.getElementById('st-bookings-list').addEventListener('click', async function (e) {
+      const btn = e.target.closest('[data-cancel-bk]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-cancel-bk');
+      await window.ONBORDS_API.post('/api/bookings/' + id + '/cancel', {});
+      await loadDashboardData();
+    });
+
+    document.getElementById('st-read-all-btn').addEventListener('click', async function () {
+      await window.ONBORDS_API.post('/api/notifications/read-all', {});
+      await loadDashboardData();
+    });
+
+    if (window.ONBORDS_PW_TOGGLE) window.ONBORDS_PW_TOGGLE.enhance(document);
+    const stEmailStatus = document.getElementById('st-email-status');
+    const stOtpBox = document.getElementById('st-otp-box');
+    const stOtpMsg = document.getElementById('st-otp-msg');
+    if (me.user.emailVerified) {
+      stEmailStatus.textContent = 'Verified (' + me.user.email + ')';
+      stEmailStatus.style.color = '#065F46';
+    } else {
+      stEmailStatus.textContent = 'Not Verified (' + me.user.email + ')';
+      stEmailStatus.style.color = '#991B1B';
+      stOtpBox.hidden = false;
+    }
+
+    document.getElementById('st-send-otp-btn').addEventListener('click', async function () {
+      try {
+        const r = await window.ONBORDS_API.post('/api/auth/send-otp', { purpose: 'verify_email' });
+        stOtpMsg.textContent = r.message;
+        stOtpMsg.className = 'form-feedback-box form-feedback-box--success is-visible';
+      } catch (err) {
+        stOtpMsg.textContent = err.message;
+        stOtpMsg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    document.getElementById('st-verify-otp-btn').addEventListener('click', async function () {
+      try {
+        const otp = document.getElementById('st-otp-input').value.trim();
+        await window.ONBORDS_API.post('/api/auth/verify-otp', { purpose: 'verify_email', otp });
+        stEmailStatus.textContent = 'Verified (' + me.user.email + ')';
+        stEmailStatus.style.color = '#065F46';
+        stOtpBox.hidden = true;
+        stOtpMsg.textContent = 'Email verified successfully!';
+        stOtpMsg.className = 'form-feedback-box form-feedback-box--success is-visible';
+      } catch (err) {
+        stOtpMsg.textContent = err.message;
+        stOtpMsg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    document.getElementById('st-change-pw-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('st-pw-msg');
+      const cur = document.getElementById('st-cur-pw').value;
+      const nw = document.getElementById('st-new-pw').value;
+      const cf = document.getElementById('st-conf-pw').value;
+      if (nw !== cf) {
+        msg.textContent = 'New passwords do not match.';
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+        return;
+      }
+      try {
+        const r = await window.ONBORDS_API.post('/api/auth/change-password', { currentPassword: cur, newPassword: nw });
+        msg.textContent = r.message;
+        msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+        e.target.reset();
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'form-feedback-box form-feedback-box--error is-visible';
+      }
+    });
+
+    document.getElementById('st-profile-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const msg = document.getElementById('st-prof-msg');
+      await window.ONBORDS_API.put('/api/auth/profile', {
+        name: document.getElementById('st-name').value.trim(),
+        phone: document.getElementById('st-phone').value.trim(),
+        preferredLocality: document.getElementById('st-loc').value.trim(),
+        gradeOrStage: document.getElementById('st-grade').value.trim()
+      });
+      msg.textContent = 'Profile updated.';
+      msg.className = 'form-feedback-box form-feedback-box--success is-visible';
+    });
+
+    document.getElementById('st-logout-btn').addEventListener('click', async function () {
+      await window.ONBORDS_API.post('/api/auth/logout', {});
+      window.location.href = 'index.html';
+    });
+  } catch (err) {
+    document.getElementById('st-auth-gate').hidden = false;
+  }
+});
+</script>
+</body>
+</html>
