@@ -28,15 +28,26 @@ router.post('/bookings', verifyCsrf, async (req, res) => {
       if (!listing) return { status: 404, error: 'Listing is not available for booking.' };
 
       // Prevent duplicate active booking for same listing + batch + user/email
-      const dup = await tx.get(
-        `SELECT id, reference_code FROM bookings
-         WHERE listing_id = ?
-           AND COALESCE(batch_id, -1) = COALESCE(?, -1)
-           AND (LOWER(participant_email) = ? OR (? IS NOT NULL AND user_id = ?))
-           AND status IN ('pending', 'confirmed')
-         LIMIT 1`,
-        [listingId, batchId, participantEmail, req.user?.id || null, req.user?.id || null]
-      );
+      const userId = req.user?.id || null;
+      const dupSql = userId
+        ? `SELECT id, reference_code FROM bookings
+           WHERE listing_id = ?
+             AND COALESCE(batch_id, -1) = COALESCE(?, -1)
+             AND (LOWER(participant_email) = ? OR user_id = ?)
+             AND status IN ('pending', 'confirmed')
+           LIMIT 1`
+        : `SELECT id, reference_code FROM bookings
+           WHERE listing_id = ?
+             AND COALESCE(batch_id, -1) = COALESCE(?, -1)
+             AND LOWER(participant_email) = ?
+             AND status IN ('pending', 'confirmed')
+           LIMIT 1`;
+
+      const dupParams = userId
+        ? [listingId, batchId, participantEmail, userId]
+        : [listingId, batchId, participantEmail];
+
+      const dup = await tx.get(dupSql, dupParams);
       if (dup) {
         return { status: 409, error: `An active booking (${dup.reference_code}) already exists for this batch.` };
       }
@@ -62,7 +73,7 @@ router.post('/bookings', verifyCsrf, async (req, res) => {
           participant_name, participant_email, participant_phone,
           preferred_date, notes, status
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
-        [referenceCode, listingId, batchId, req.user?.id || null, participantName, participantEmail, participantPhone, preferredDate, notes]
+        [referenceCode, listingId, batchId, userId, participantName, participantEmail, participantPhone, preferredDate, notes]
       );
 
       if (req.user) {
@@ -123,7 +134,7 @@ router.post('/bookings/:id/cancel', requireAuth, verifyCsrf, async (req, res) =>
       await tx.run("UPDATE bookings SET status = 'cancelled', updated_at = datetime('now') WHERE id = ?", [bk.id]);
       if (bk.batch_id) {
         await tx.run(
-          'UPDATE batches SET seats_available = MIN(seats_total, seats_available + 1) WHERE id = ?',
+          'UPDATE batches SET seats_available = CASE WHEN seats_available + 1 > seats_total THEN seats_total ELSE seats_available + 1 END WHERE id = ?',
           [bk.batch_id]
         );
       }
