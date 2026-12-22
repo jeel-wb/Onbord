@@ -4,6 +4,8 @@ const multer = require('multer');
 const { v4: uuidv4 } = require('uuid');
 const { all, get, run } = require('../db/database');
 const { requireRole, verifyCsrf } = require('../middleware/auth');
+const audit = require('../services/audit');
+const realtime = require('../services/realtime');
 
 const router = express.Router();
 router.use(requireRole('institute', 'admin'));
@@ -97,6 +99,17 @@ router.post('/listings', verifyCsrf, async (req, res) => {
       [id, String(req.body.batchName || 'Regular Batch'), String(req.body.daysLabel || 'Mon – Sat'), String(req.body.timeSlot || '08:00 AM – 10:00 AM'), seatsTotal, seatsTotal, priceInr]
     );
 
+    await audit.recordActivity({
+      actorId: req.user.id,
+      actorRole: req.user.role,
+      action: categoryId === 'event' ? 'EVENT_CREATED' : 'LISTING_CREATED',
+      targetType: 'listing',
+      targetId: id,
+      details: `${instName} submitted ${categoryId}: "${name}" (pending approval)`,
+      changedFields: { name, categoryId, localityId, priceInr, status: 'pending' }
+    });
+    realtime.emitToAdmins('listing_created', { id, name, categoryId, status: 'pending' });
+
     return res.status(201).json({
       id,
       status: 'pending',
@@ -142,6 +155,16 @@ router.put('/listings/:id', verifyCsrf, async (req, res) => {
       req.user.id
     ]
   );
+  await audit.recordActivity({
+    actorId: req.user.id,
+    actorRole: req.user.role,
+    action: 'LISTING_UPDATED',
+    targetType: 'listing',
+    targetId: req.params.id,
+    details: `${req.user.name} updated listing ${req.params.id}`,
+    changedFields: { name: req.body.name || undefined, priceInr: priceVal !== null ? priceVal : undefined }
+  });
+  realtime.emitToAdmins('listing_updated', { id: req.params.id });
   res.json({ ok: true });
 });
 
@@ -207,7 +230,7 @@ router.get('/bookings', async (req, res) => {
 
 router.patch('/bookings/:id', verifyCsrf, async (req, res) => {
   const status = String(req.body.status || '').trim();
-  if (!['confirmed', 'rejected'].includes(status)) {
+  if (!['confirmed', 'completed', 'rejected'].includes(status)) {
     return res.status(400).json({ error: 'Invalid status. Must be confirmed or rejected.' });
   }
   const bk = await get(
@@ -226,6 +249,17 @@ router.patch('/bookings/:id', verifyCsrf, async (req, res) => {
       [bk.user_id, `Booking ${status === 'confirmed' ? 'Confirmed' : 'Declined'}`, `Your booking (${bk.reference_code}) for ${bk.listing_name} was ${status}.`]
     );
   }
+  await audit.recordActivity({
+    actorId: req.user.id,
+    actorRole: req.user.role,
+    action: 'BOOKING_STATUS_CHANGED',
+    targetType: 'booking',
+    targetId: bk.id,
+    details: `Institute changed booking ${bk.reference_code} for "${bk.listing_name}" to ${status}`,
+    changedFields: { previousStatus: bk.status, status }
+  });
+  realtime.emitToUser(bk.user_id, 'booking_updated', { id: bk.id, referenceCode: bk.reference_code, status });
+  realtime.emitToAdmins('booking_updated', { id: bk.id, referenceCode: bk.reference_code, status });
   res.json({ ok: true, status });
 });
 

@@ -1,45 +1,48 @@
-# ONBORDS 2.0 — Secure Education Discovery & Booking Platform
+# ONBOARDS — Ahmedabad Education & Events Booking Platform
 
-Hyper-local education discovery and booking platform for **Ahmedabad, Gujarat** combining BookMyShow-style discovery with ONBORDS's original brand identity, 3D WebGL hero, **MiniRedis OTP caching**, **real SMTP Email OTP**, **hidden configurable Admin Control Center**, and **branded PDF/CSV exports**.
+ONBOARDS is an Ahmedabad-first marketplace for **Education** (courses, tuition, trial/demo classes, institutes, library/reading-room seats) and **Events** (workshops, seminars, campus activities). It preserves the complete Node.js/Express + SQLite/PostgreSQL backend, authentication, CSRF protection, 66 Ahmedabad localities, and section order while delivering a real Three.js WebGL 3D hero, an interactive 4-step 3D Mobile Demonstration, privacy-by-design age/guardian consent & opt-in analytics, and a redesigned CCC-friendly Admin Workspace.
 
-## Quick Start
+## Key Capabilities
+- **Public 3D & Editorial Experience**:
+  - Real WebGL Three.js 3D hero (`public/js/hero-3d-campus.js`) with pointer/touch/scroll camera arc, DPR clamp, offscreen pause, and `prefers-reduced-motion` static fallback.
+  - 4-scene 3D Mobile Demonstration (`DISCOVER -> SELECT -> BOOK -> CONFIRMED`, illustrative only) replacing the old dot-line SVG timeline in `#ob-fx-wave-section`.
+  - Differentiated Education & Events discovery navigation, 3D tilt cards, and zero Google Fonts dependencies (locally hosted `DM Sans` + `Instrument Serif` WOFF2 with Gujarati fallbacks).
+- **Security, Age/Guardian Consent & Privacy**:
+  - Guest booking rejected server-side (`401`).
+  - Mandatory calendar-validated DOB on student signup with `Asia/Kolkata` server-side age classification; under-18 minors are blocked from booking (`403 GUARDIAN_CONSENT_REQUIRED`) until a parent/legal guardian verifies a single-use expiring token (revocable at any time).
+  - Explicit unchecked Terms & Conditions + Privacy Policy consent on signup; independent unchecked Marketing Email opt-in with one-click opaque-token `/unsubscribe` requiring no sign-in.
+  - Deny-by-default, adult-only opt-in Session Replay Analytics (`src/routes/analytics.js`) limited to allowlisted public discovery routes with PII redaction and 30-day retention.
+- **Redesigned Admin Workspace (`src/views/admin.html`)**:
+  - Soft lavender-blue outer canvas, rounded white workspace, fixed white left sidebar, real DB-backed Chart.js KPI sparklines/area/donut/bar charts, photo-led Education & Events catalog, CSV formula-injection protection, confirmation dialogs, and EN / ગુજરાતી helper toggle for CCC-trained operators.
 
-1. **Install Node.js dependencies** (Node 18+):
-   ```bash
-   npm install
-   ```
-2. **Configure environment variables**:
-   ```bash
-   cp .env.example .env
-   ```
-   Edit `.env` to set:
-   - `ADMIN_SECRET_PATH` (e.g., `/control-center-<your-random-secret>`)
-   - `OTP_SECRET` (long random string)
-   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` (for real Email OTP delivery)
-3. **Initialize database & create an Admin user**:
-   ```bash
-   npm run db:init
-   npm run create-admin
-   ```
-4. **(Optional, Recommended) Start MiniRedis for OTP & rate-limit caching**:
-   ```bash
-   java -jar /path/to/MiniRedis/target/miniredis.jar
-   ```
-   MiniRedis listens on `127.0.0.1:6379`. If MiniRedis is offline, ONBORDS automatically falls back to the `otp_tokens` SQLite/PostgreSQL table without crashing.
-5. **Start ONBORDS**:
-   ```bash
-   npm start
-   ```
-   - Public Site: `http://localhost:3000`
-   - Hidden Admin Console: `http://localhost:3000<ADMIN_SECRET_PATH>` (direct `/admin` and `/admin.html` return `404`).
+## Fresh Installation
 
-## Key Features & Security Architecture
+```bash
+unzip ONBOARDS-FINAL-PREMIUM-3D-2026-12-22.zip
+cd ONBOARDS-FINAL-PREMIUM-3D-2026-12-22
+npm install
+cp .env.example .env
+npm run db:init
+npm run create-admin
+npm start
+```
 
-- **Universal Password Visibility Toggles** (`public/js/password-toggle.js`): Accessible eye / eye-off button on every password input (Student Login/Register, Institute Login/Register, Forgot/Reset Password, Change Password, and Admin Login/Change Password).
-- **Hidden Configurable Admin Portal**: Served strictly at `ADMIN_SECRET_PATH` from `.env`, excluded from public HTML/JS/navigation, rate-limited, role-guarded (`requireRole('admin')`), and audit-logged.
-- **Email OTP & Password Reset** (`src/services/otp.js`, `src/services/mailer.js`):
-  - Crypto-random 6-digit OTPs hashed with HMAC-SHA256.
-  - 10-minute expiry, 60-second resend cooldown, max 5 attempts, single-use invalidation.
-  - Stored in **MiniRedis** (`SETEX`, `INCR`, `TTL`, `DEL`) with automatic database fallback.
-- **Admin PDF & CSV Exports** (`src/services/pdfExport.js`): Branded ONBORDS PDF reports (logo, filters, repeating table headers, `Page X of Y` footers) and CSV downloads for Students, Institutes, Listings, Bookings, Enquiries, Reviews, Categories, Localities, Activity Logs, and Executive Summary.
-- **Real-World Photography**: Creative Commons / Public Domain educational photographs in `public/assets/images/` with full attribution in `public/assets/images/IMAGE_CREDITS.md`.
+- Public site: `http://localhost:3000`
+- Admin Control Center: `http://localhost:3000<ADMIN_SECRET_PATH>` (default `/control-center-9f4a8c2e`)
+- One-click Email Unsubscribe: `http://localhost:3000/unsubscribe`
+
+## Upgrading an Existing Installation
+Back up your existing `.env` and `data/` folder before extracting. Restore them into the new directory, then run `npm install` and `npm start` (additive SQLite/PostgreSQL migrations run automatically on startup without deleting existing users or bookings).
+
+## Automated Verification Suites
+
+```bash
+node tests/integration.test.js
+node tests/security-privacy.test.js
+```
+
+## Production Pre-Launch Checklist
+1. Replace `OTP_SECRET` and `ADMIN_SECRET_PATH` in `.env` with strong production values.
+2. Configure live SMTP credentials (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`) for OTP, password reset, guardian consent, and opt-in marketing emails.
+3. Have legal counsel review `public/terms.html` and `public/privacy.html` before public launch.
+4. Connect a verified payment gateway if collecting paid fees online (no real cards are charged in the default build).

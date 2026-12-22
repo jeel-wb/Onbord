@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
@@ -6,8 +7,58 @@ const { SESSION_COOKIE, CSRF_COOKIE, requireAuth, verifyCsrf, createSession } = 
 const otpService = require('../services/otp');
 const mailer = require('../services/mailer');
 const miniredis = require('../services/miniredis');
+const audit = require('../services/audit');
+const realtime = require('../services/realtime');
 
 const router = express.Router();
+
+
+const CURRENT_TERMS_VERSION = '2026-12-v1';
+
+function hashSecretToken(raw) {
+  const secret = process.env.OTP_SECRET || 'onboards_default_dev_secret_change_me';
+  return crypto.createHmac('sha256', secret).update(String(raw)).digest('hex');
+}
+
+function hashEmailForSuppression(email) {
+  return crypto.createHash('sha256').update(String(email || '').trim().toLowerCase()).digest('hex');
+}
+
+function getTodayInKolkata() {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === 'year')?.value;
+  const m = parts.find((p) => p.type === 'month')?.value;
+  const d = parts.find((p) => p.type === 'day')?.value;
+  return `${y}-${m}-${d}`;
+}
+
+function parseAndValidateDob(dobStr) {
+  const raw = String(dobStr || '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+    return { valid: false, error: 'Date of Birth must be a valid YYYY-MM-DD calendar date.' };
+  }
+  const [y, m, d] = raw.split('-').map(Number);
+  if (y < 1900 || m < 1 || m > 12 || d < 1 || d > 31) {
+    return { valid: false, error: 'Please enter a valid calendar Date of Birth.' };
+  }
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
+    return { valid: false, error: 'That calendar date does not exist. Please check Date of Birth.' };
+  }
+  const todayStr = getTodayInKolkata();
+  if (raw > todayStr) {
+    return { valid: false, error: 'Date of Birth cannot be in the future.' };
+  }
+  const [ty, tm, td] = todayStr.split('-').map(Number);
+  let age = ty - y;
+  if (tm < m || (tm === m && td < d)) age -= 1;
+  return { valid: true, dob: raw, age, isAdult: age >= 18 };
+}
 
 const LOGIN_FAIL_MAX = 8;
 const LOGIN_FAIL_WINDOW_SEC = 15 * 60;
@@ -71,10 +122,54 @@ router.post('/register', verifyCsrf, async (req, res) => {
     const email = String(req.body.email || '').trim().toLowerCase();
     const phone = String(req.body.phone || '').trim();
     const password = String(req.body.password || '');
+    const termsAccepted = req.body.termsAccepted === true || req.body.termsAccepted === 'true';
 
     if (!name || name.length < 2) return res.status(400).json({ error: 'Full name is required (min 2 characters).' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return res.status(400).json({ error: 'Valid email address is required.' });
     if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+    if (!termsAccepted) {
+      return res.status(400).json({ error: 'You must explicitly accept the ONBOARDS Terms & Conditions and Privacy Policy to create an account.' });
+    }
+
+    let dobVal = null;
+    let ageGroup = 'adult';
+    let guardianConsentStatus = 'not_required';
+    let guardianName = null;
+    let guardianEmail = null;
+    let guardianTokenHash = null;
+    let guardianExpiresAt = null;
+    let rawGuardianToken = null;
+
+    if (roleName === 'student') {
+      const dobCheck = parseAndValidateDob(req.body.dob);
+      if (!dobCheck.valid) {
+        return res.status(400).json({ error: dobCheck.error });
+      }
+      dobVal = dobCheck.dob;
+      if (!dobCheck.isAdult) {
+        ageGroup = 'minor';
+        guardianConsentStatus = 'pending';
+        guardianName = String(req.body.guardianName || req.body.parentName || '').trim();
+        guardianEmail = String(req.body.guardianEmail || '').trim().toLowerCase();
+        if (guardianName.length < 2) {
+          return res.status(400).json({ error: 'Parent or legal guardian full name is required for students under 18.' });
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(guardianEmail)) {
+          return res.status(400).json({ error: 'A valid parent or legal guardian email address is required for students under 18.' });
+        }
+        if (guardianEmail === email) {
+          return res.status(400).json({ error: 'Guardian email must be different from the student email address.' });
+        }
+        rawGuardianToken = 'grd_' + crypto.randomBytes(24).toString('hex');
+        guardianTokenHash = hashSecretToken(rawGuardianToken);
+        guardianExpiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().replace('T', ' ').slice(0, 19);
+      }
+    }
+
+    const marketingOptIn = req.body.marketingOptIn === true || req.body.marketingOptIn === 'true' ? 1 : 0;
+    const analyticsOptIn =
+      ageGroup === 'adult' && (req.body.analyticsOptIn === true || req.body.analyticsOptIn === 'true') ? 1 : 0;
+    const unsubToken = 'unsub_' + crypto.randomBytes(24).toString('hex');
 
     const existing = await get('SELECT id FROM users WHERE email = ?', [email]);
     if (existing) return res.status(409).json({ error: 'An account with this email already exists.' });
@@ -83,8 +178,29 @@ router.post('/register', verifyCsrf, async (req, res) => {
     const passwordHash = await bcrypt.hash(password, 12);
 
     const ins = await run(
-      'INSERT INTO users (role_id, name, email, phone, password_hash, email_verified) VALUES (?, ?, ?, ?, ?, 0)',
-      [roleRow.id, name, email, phone, passwordHash]
+      `INSERT INTO users (
+        role_id, name, email, phone, password_hash, email_verified,
+        dob, age_group, guardian_consent_status, guardian_name, guardian_email,
+        guardian_consent_token_hash, guardian_consent_expires_at, guardian_consent_version,
+        terms_version, terms_accepted_at,
+        marketing_opt_in, marketing_opt_in_at, marketing_unsubscribe_token,
+        analytics_opt_in, analytics_opt_in_at
+      ) VALUES (
+        ?, ?, ?, ?, ?, 0,
+        ?, ?, ?, ?, ?,
+        ?, ?, ?,
+        ?, datetime('now'),
+        ?, ?, ?,
+        ?, ?
+      )`,
+      [
+        roleRow.id, name, email, phone, passwordHash,
+        dobVal, ageGroup, guardianConsentStatus, guardianName, guardianEmail,
+        guardianTokenHash, guardianExpiresAt, ageGroup === 'minor' ? CURRENT_TERMS_VERSION : null,
+        CURRENT_TERMS_VERSION,
+        marketingOptIn, marketingOptIn ? new Date().toISOString().replace('T', ' ').slice(0, 19) : null, unsubToken,
+        analyticsOptIn, analyticsOptIn ? new Date().toISOString().replace('T', ' ').slice(0, 19) : null
+      ]
     );
     const userId = ins.lastID;
 
@@ -98,8 +214,20 @@ router.post('/register', verifyCsrf, async (req, res) => {
     } else {
       await run(
         'INSERT INTO student_profiles (user_id, preferred_locality, grade_or_stage, parent_name) VALUES (?, ?, ?, ?)',
-        [userId, String(req.body.preferredLocality || 'Navrangpura').trim(), String(req.body.gradeOrStage || '').trim(), String(req.body.parentName || '').trim()]
+        [userId, String(req.body.preferredLocality || 'Navrangpura').trim(), String(req.body.gradeOrStage || '').trim(), guardianName || String(req.body.parentName || '').trim()]
       );
+    }
+
+    let guardianEmailDispatch = null;
+    if (ageGroup === 'minor' && rawGuardianToken) {
+      const baseUrl = `${req.protocol}://${req.get('host')}`;
+      guardianEmailDispatch = await mailer.sendGuardianConsentEmail({
+        to: guardianEmail,
+        guardianName,
+        studentName: name,
+        token: rawGuardianToken,
+        baseUrl
+      });
     }
 
     let otpSent = false;
@@ -114,12 +242,37 @@ router.post('/register', verifyCsrf, async (req, res) => {
       }
     }
 
+    await audit.recordActivity({
+      actorId: userId,
+      actorRole: roleName,
+      action: roleName === 'institute' ? 'INSTITUTE_REGISTERED' : 'STUDENT_REGISTERED',
+      targetType: 'user',
+      targetId: userId,
+      details: `${name} (${email}) registered as ${roleName} [${ageGroup}]`,
+      changedFields: { name, email, role: roleName, ageGroup, guardianConsentStatus, termsVersion: CURRENT_TERMS_VERSION }
+    });
+    realtime.emitToAdmins('user_registered', { id: userId, name, email, role: roleName, ageGroup });
     const sess = await createSession(res, userId);
     return res.status(201).json({
-      user: { id: userId, name, email, phone, role: roleName, emailVerified: false },
+      user: {
+        id: userId,
+        name,
+        email,
+        phone,
+        role: roleName,
+        emailVerified: false,
+        ageGroup,
+        guardianConsentStatus,
+        termsVersion: CURRENT_TERMS_VERSION,
+        marketingOptIn: Boolean(marketingOptIn),
+        analyticsOptIn: Boolean(analyticsOptIn)
+      },
       csrfToken: sess.csrfToken,
       otpSent,
-      smtpConfigured
+      smtpConfigured,
+      guardianVerificationRequired: ageGroup === 'minor',
+      guardianEmailSent: Boolean(guardianEmailDispatch?.sent),
+      ...(mailer.isTestMode() && rawGuardianToken ? { testGuardianToken: rawGuardianToken } : {})
     });
   } catch (err) {
     console.error('Register error:', err);
@@ -183,12 +336,15 @@ router.post('/login', verifyCsrf, async (req, res) => {
     const ttlMs = user.role === 'admin' ? 8 * 60 * 60 * 1000 : 7 * 24 * 60 * 60 * 1000;
     const sess = await createSession(res, user.id, ttlMs);
 
-    if (user.role === 'admin') {
-      await run(
-        'INSERT INTO admin_activity_logs (admin_user_id, action, target_type, target_id, details) VALUES (?, ?, ?, ?, ?)',
-        [user.id, 'ADMIN_LOGIN', 'user', String(user.id), `IP: ${ip}`]
-      );
-    }
+    await audit.recordActivity({
+      actorId: user.id,
+      actorRole: user.role,
+      action: user.role === 'admin' ? 'ADMIN_LOGIN' : 'USER_LOGIN',
+      targetType: 'user',
+      targetId: user.id,
+      details: `${user.name} signed in (${user.role})`,
+      changedFields: { role: user.role }
+    });
 
     return res.json({
       user: {
@@ -407,6 +563,7 @@ router.post('/logout', verifyCsrf, async (req, res) => {
 });
 
 router.get('/me', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   if (!req.user) {
     return res.json({ user: null, smtpConfigured: mailer.isConfigured() });
   }
@@ -417,8 +574,19 @@ router.get('/me', async (req, res) => {
     profile = await get('SELECT institute_name, locality, address, website, is_verified FROM institute_profiles WHERE user_id = ?', [req.user.id]);
   }
   const favourites = await all('SELECT listing_id FROM favourites WHERE user_id = ?', [req.user.id]);
+  const privacyRow = await get(
+    'SELECT age_group, guardian_consent_status, terms_version, marketing_opt_in, analytics_opt_in, marketing_unsubscribe_token FROM users WHERE id = ?',
+    [req.user.id]
+  );
   return res.json({
-    user: req.user,
+    user: {
+      ...req.user,
+      ageGroup: privacyRow?.age_group || 'adult',
+      guardianConsentStatus: privacyRow?.guardian_consent_status || 'not_required',
+      termsVersion: privacyRow?.terms_version || null,
+      marketingOptIn: Boolean(privacyRow?.marketing_opt_in),
+      analyticsOptIn: Boolean(privacyRow?.analytics_opt_in)
+    },
     profile,
     favouriteIds: favourites.map((f) => f.listing_id),
     csrfToken: req.session.csrfToken,
@@ -451,10 +619,186 @@ router.put('/profile', requireAuth, verifyCsrf, async (req, res) => {
       );
     }
 
+    await audit.recordActivity({
+      actorId: req.user.id,
+      actorRole: req.user.role,
+      action: 'PROFILE_UPDATED',
+      targetType: 'user',
+      targetId: req.user.id,
+      details: `${req.user.role === 'institute' ? 'Institute' : 'Student'} ${name} updated profile`,
+      changedFields: {
+        previousName: req.user.name,
+        name,
+        previousPhone: req.user.phone || '',
+        phone
+      }
+    });
+    realtime.emitToUser(req.user.id, 'profile_updated', { name, phone });
     return res.json({ ok: true, user: { ...req.user, name, phone } });
   } catch (err) {
     return res.status(500).json({ error: 'Profile update failed.' });
   }
 });
+
+
+router.post('/guardian-consent/verify', verifyCsrf, async (req, res) => {
+  try {
+    const token = String(req.body.token || '').trim();
+    if (!token || token.length < 16) {
+      return res.status(400).json({ error: 'Valid guardian verification token is required.' });
+    }
+    const tokenHash = hashSecretToken(token);
+    const user = await get(
+      `SELECT id, name, email, age_group, guardian_consent_status, guardian_consent_expires_at
+       FROM users WHERE guardian_consent_token_hash = ?`,
+      [tokenHash]
+    );
+    if (!user) {
+      return res.status(400).json({ error: 'Invalid or already used guardian verification token.' });
+    }
+    const nowStr = new Date().toISOString().replace('T', ' ').slice(0, 19);
+    if (user.guardian_consent_expires_at && user.guardian_consent_expires_at < nowStr) {
+      return res.status(410).json({ error: 'This guardian verification link has expired. Please request a new one.' });
+    }
+    await run(
+      `UPDATE users
+       SET guardian_consent_status = 'verified',
+           guardian_consent_verified_at = datetime('now'),
+           guardian_consent_token_hash = NULL,
+           guardian_consent_expires_at = NULL,
+           updated_at = datetime('now')
+       WHERE id = ?`,
+      [user.id]
+    );
+    await audit.recordActivity({
+      actorId: user.id,
+      actorRole: 'guardian',
+      action: 'GUARDIAN_CONSENT_VERIFIED',
+      targetType: 'user',
+      targetId: user.id,
+      details: `Parent/legal guardian verified consent for minor account #${user.id}`
+    });
+    return res.json({ ok: true, guardianConsentStatus: 'verified' });
+  } catch (err) {
+    console.error('Guardian verify error:', err);
+    return res.status(500).json({ error: 'Could not verify guardian consent.' });
+  }
+});
+
+router.post('/guardian-consent/revoke', requireAuth, verifyCsrf, async (req, res) => {
+  try {
+    const targetUserId = req.user.role === 'admin' && req.body.userId ? Number(req.body.userId) : req.user.id;
+    const user = await get('SELECT id, age_group, guardian_consent_status FROM users WHERE id = ?', [targetUserId]);
+    if (!user) return res.status(404).json({ error: 'User not found.' });
+    await run(
+      `UPDATE users
+       SET guardian_consent_status = 'revoked',
+           guardian_consent_revoked_at = datetime('now'),
+           guardian_consent_token_hash = NULL,
+           updated_at = datetime('now')
+       WHERE id = ?`,
+      [targetUserId]
+    );
+    await audit.recordActivity({
+      actorId: req.user.id,
+      actorRole: req.user.role,
+      action: 'GUARDIAN_CONSENT_REVOKED',
+      targetType: 'user',
+      targetId: targetUserId,
+      details: `Guardian consent revoked for user #${targetUserId}`
+    });
+    return res.json({ ok: true, guardianConsentStatus: 'revoked' });
+  } catch (err) {
+    console.error('Guardian revoke error:', err);
+    return res.status(500).json({ error: 'Could not revoke guardian consent.' });
+  }
+});
+
+router.put('/preferences', requireAuth, verifyCsrf, async (req, res) => {
+  try {
+    const row = await get('SELECT id, email, age_group, marketing_opt_in, analytics_opt_in FROM users WHERE id = ?', [req.user.id]);
+    if (!row) return res.status(404).json({ error: 'Account not found.' });
+
+    const updates = [];
+    const params = [];
+
+    if (typeof req.body.marketingOptIn === 'boolean') {
+      const val = req.body.marketingOptIn ? 1 : 0;
+      updates.push('marketing_opt_in = ?');
+      params.push(val);
+      if (val === 1) {
+        updates.push("marketing_opt_in_at = datetime('now')");
+        await run('DELETE FROM email_suppression_list WHERE email_hash = ?', [hashEmailForSuppression(row.email)]);
+      } else {
+        updates.push("marketing_unsubscribed_at = datetime('now')");
+        await run(
+          'INSERT OR IGNORE INTO email_suppression_list (email_hash, reason) VALUES (?, ?)',
+          [hashEmailForSuppression(row.email), 'user_preference_opt_out']
+        );
+      }
+    }
+
+    if (typeof req.body.analyticsOptIn === 'boolean') {
+      if (req.body.analyticsOptIn && row.age_group !== 'adult') {
+        return res.status(403).json({ error: 'Session analytics opt-in is strictly restricted to verified 18+ adult accounts.' });
+      }
+      const val = req.body.analyticsOptIn ? 1 : 0;
+      updates.push('analytics_opt_in = ?');
+      params.push(val);
+      updates.push(val ? "analytics_opt_in_at = datetime('now')" : 'analytics_opt_in_at = NULL');
+    }
+
+    if (updates.length > 0) {
+      updates.push("updated_at = datetime('now')");
+      params.push(req.user.id);
+      await run(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`, params);
+    }
+
+    const updated = await get('SELECT marketing_opt_in, analytics_opt_in FROM users WHERE id = ?', [req.user.id]);
+    return res.json({
+      ok: true,
+      marketingOptIn: Boolean(updated.marketing_opt_in),
+      analyticsOptIn: Boolean(updated.analytics_opt_in)
+    });
+  } catch (err) {
+    console.error('Preferences error:', err);
+    return res.status(500).json({ error: 'Could not update privacy preferences.' });
+  }
+});
+
+async function handleUnsubscribe(req, res) {
+  try {
+    const token = String(req.body?.token || req.query?.token || '').trim();
+    if (!token || token.length < 16 || !token.startsWith('unsub_')) {
+      return res.status(400).json({ ok: false, error: 'Invalid or expired unsubscribe link.' });
+    }
+    const user = await get('SELECT id, email FROM users WHERE marketing_unsubscribe_token = ?', [token]);
+    if (user) {
+      await run(
+        `UPDATE users
+         SET marketing_opt_in = 0,
+             marketing_unsubscribed_at = datetime('now'),
+             updated_at = datetime('now')
+         WHERE id = ?`,
+        [user.id]
+      );
+      await run(
+        'INSERT OR IGNORE INTO email_suppression_list (email_hash, reason) VALUES (?, ?)',
+        [hashEmailForSuppression(user.email), 'one_click_unsubscribe']
+      );
+    }
+    // Always return generic idempotent success without leaking email or account existence
+    return res.json({
+      ok: true,
+      message: 'Your promotional email preference has been updated. Transactional booking and security notices remain active.'
+    });
+  } catch (err) {
+    console.error('Unsubscribe error:', err);
+    return res.status(500).json({ ok: false, error: 'Could not process unsubscribe request.' });
+  }
+}
+
+router.get('/email/unsubscribe', handleUnsubscribe);
+router.post('/email/unsubscribe', handleUnsubscribe);
 
 module.exports = router;

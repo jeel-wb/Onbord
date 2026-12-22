@@ -3,17 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student / Parent Dashboard — ONBORDS Ahmedabad</title>
+<title>Student / Parent Dashboard — ONBOARDS Ahmedabad</title>
 <link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/onboards-theme.css">
 <script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/framer-experience.css">
+<link rel="stylesheet" href="assets/css/premium-refresh.css">
+<link rel="stylesheet" href="assets/css/covilla-master.css">
+
+
+
+<link rel="stylesheet" href="/assets/css/editorial.css">
+<script defer src="/js/editorial.js"></script>
+<link rel="stylesheet" href="assets/css/onboards-2026.css">
+<link rel="stylesheet" href="assets/css/forest-master.css">
 </head>
 <body>
 <header class="bms-header">
   <div class="wrap bms-header__top">
     <a class="bms-brand" href="index.html">
-      <img src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="36">
-      <span class="wordmark">ONBORDS</span>
+      <img src="assets/icons/onbord-logo.png" alt="ONBOARDS Official Logo" width="52" height="36">
+      <span class="wordmark">ONBOARDS</span>
     </a>
     <div class="bms-header__right" style="margin-left:auto;">
       <a href="category.html" class="btn btn-sm btn-ghost">Explore Learning</a>
@@ -38,17 +49,20 @@
       <div class="admin-dash-head">
         <div>
           <p class="label">Student / Parent Dashboard</p>
-          <h1 class="wide" id="st-welcome">Welcome</h1>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><h1 class="wide" id="st-welcome">Welcome</h1><span id="st-sse-pill" class="ob-live-pill"><span class="ob-live-pill__dot"></span><span id="st-sse-text">Live Sync Active</span></span></div>
         </div>
         <div class="admin-tabs" role="tablist">
           <button type="button" class="btn btn-sm" data-st-tab="bookings">My Bookings</button>
           <button type="button" class="btn btn-sm btn-ghost" data-st-tab="saved">Saved</button>
           <button type="button" class="btn btn-sm btn-ghost" data-st-tab="enquiries">Enquiries</button>
           <button type="button" class="btn btn-sm btn-ghost" data-st-tab="notifications">Notifications</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="searches">Recently Searched</button>
           <button type="button" class="btn btn-sm btn-ghost" data-st-tab="profile">Profile</button>
         </div>
       </div>
 
+
+      <div class="ob-kpi-grid" id="st-kpis" style="margin-top:18px;"><div class="ob-kpi-card"><strong id="st-kpi-bookings">0</strong><span>Total Bookings</span></div><div class="ob-kpi-card"><strong id="st-kpi-confirmed">0</strong><span>Confirmed / Completed</span></div><div class="ob-kpi-card"><strong id="st-kpi-saved">0</strong><span>Saved Programs</span></div><div class="ob-kpi-card"><strong id="st-kpi-notifs">0</strong><span>Unread Alerts</span></div></div>
       <div class="admin-tab-pane" id="st-tab-bookings">
         <div class="admin-panel-box">
           <h2 style="font:700 1.15rem/1.3 var(--display);">My Bookings &amp; Seat Reservations</h2>
@@ -77,6 +91,17 @@
             <button type="button" class="btn btn-sm btn-ghost" id="st-read-all-btn">Mark All Read</button>
           </div>
           <div id="st-notifs-list" class="admin-list" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+
+      <div class="admin-tab-pane" id="st-tab-searches" hidden>
+        <div class="admin-panel-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="font:700 1.15rem/1.3 var(--display);">Recently Searched History</h2>
+            <button type="button" class="btn btn-sm btn-ghost" id="st-clear-searches-btn">Clear History</button>
+          </div>
+          <div id="st-searches-list" class="ob-activity-grid" style="margin-top:14px;"></div>
         </div>
       </div>
 
@@ -118,9 +143,72 @@
       </div>
     </div>
   </div>
+
+  <section class="wrap" id="student-privacy-preferences" style="margin:24px auto 48px;" hidden>
+    <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(11,21,48,.05);">
+      <p class="label" style="color:#165DFF;">Privacy &amp; Communication Controls</p>
+      <h2 style="margin:6px 0 8px;font-size:1.35rem;color:#0B1530;">Account Consent &amp; Email Preferences</h2>
+      <p id="pref-guardian-status" style="font-size:.9rem;color:#475569;margin-bottom:14px;"></p>
+      <div class="ob-consent-box">
+        <label class="ob-consent-check">
+          <input type="checkbox" id="pref-marketing-optin">
+          <span><strong>Promotional Updates:</strong> Receive Ahmedabad course &amp; workshop announcements by email (transactional booking notices stay active regardless).</span>
+        </label>
+        <label class="ob-consent-check" id="pref-analytics-row">
+          <input type="checkbox" id="pref-analytics-optin">
+          <span><strong>Optional Discovery Analytics (18+ Adults Only):</strong> Allow anonymized, PII-free click and scroll summaries on public discovery pages to improve usability (30-day retention).</span>
+        </label>
+      </div>
+      <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="pref-save-btn">Save Preferences</button>
+        <span id="pref-save-status" role="status" aria-live="polite" style="font-size:.86rem;color:#15803D;"></span>
+      </div>
+    </div>
+  </section>
+  <script>
+  document.addEventListener('DOMContentLoaded', async function () {
+    if (!window.ONBORDS_API) return;
+    try {
+      const me = await window.ONBORDS_API.get('/api/auth/me');
+      if (!me || !me.user) return;
+      const box = document.getElementById('student-privacy-preferences');
+      const gEl = document.getElementById('pref-guardian-status');
+      const mChk = document.getElementById('pref-marketing-optin');
+      const aChk = document.getElementById('pref-analytics-optin');
+      const aRow = document.getElementById('pref-analytics-row');
+      const btn = document.getElementById('pref-save-btn');
+      const st = document.getElementById('pref-save-status');
+      box.hidden = false;
+      mChk.checked = Boolean(me.user.marketingOptIn);
+      aChk.checked = Boolean(me.user.analyticsOptIn);
+      if (me.user.ageGroup === 'minor') {
+        gEl.textContent = 'Under-18 Account — Parent/Legal Guardian Consent Status: ' + String(me.user.guardianConsentStatus || 'pending').toUpperCase();
+        aChk.disabled = true;
+        aChk.checked = false;
+        aRow.style.opacity = '0.55';
+      } else {
+        gEl.textContent = '18+ Verified Adult Account • Policy Version: ' + (me.user.termsVersion || '2026-12-v1');
+      }
+      btn.addEventListener('click', async function () {
+        st.textContent = 'Saving...';
+        try {
+          await window.ONBORDS_API.put('/api/auth/preferences', {
+            marketingOptIn: mChk.checked,
+            ...(me.user.ageGroup === 'adult' ? { analyticsOptIn: aChk.checked } : {})
+          });
+          st.textContent = 'Preferences saved.';
+        } catch (err) {
+          st.style.color = '#B91C1C';
+          st.textContent = err.message || 'Could not save preferences.';
+        }
+      });
+    } catch (_e) {}
+  });
+  </script>
 </main>
 
 <script defer src="js/api.js"></script>
+<script defer src="js/realtime-client.js"></script>
 <script defer src="js/password-toggle.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async function () {
@@ -179,9 +267,38 @@ document.addEventListener('DOMContentLoaded', async function () {
       document.getElementById('st-notifs-list').innerHTML = notifs.length
         ? notifs.map(n => '<div class="admin-list-item"><strong>' + esc(n.title) + (n.is_read ? '' : ' (New)') + '</strong><span>' + esc(n.body) + '</span></div>').join('')
         : '<p style="color:var(--text-secondary);">No notifications yet.</p>';
+
+      document.getElementById('st-kpi-bookings').textContent = String(bks.length);
+      document.getElementById('st-kpi-confirmed').textContent = String(bks.filter(b => b.status === 'confirmed' || b.status === 'completed').length);
+      document.getElementById('st-kpi-saved').textContent = String(favs.length);
+      document.getElementById('st-kpi-notifs').textContent = String(notifs.filter(n => !n.is_read).length);
+
+      try {
+        const srRes = await window.ONBORDS_API.get('/api/search/history');
+        const sItems = srRes.items || [];
+        document.getElementById('st-searches-list').innerHTML = sItems.length
+          ? sItems.map(s => '<div class="ob-activity-card"><div class="ob-activity-card__info"><a class="ob-activity-card__title" href="category.html?q=' + encodeURIComponent(s.query_text) + '">' + esc(s.query_text) + '</a><div class="ob-activity-card__meta"><span>' + esc(s.locality || 'Ahmedabad') + '</span></div></div></div>').join('')
+          : '<p style="color:var(--text-secondary);">No recent searches recorded yet.</p>';
+      } catch (_e) {}
+
     }
 
     await loadDashboardData();
+
+    document.getElementById('st-clear-searches-btn')?.addEventListener('click', async () => {
+      await window.ONBORDS_API.del('/api/search/history').catch(() => {});
+      await loadDashboardData();
+    });
+
+    if (window.ONBOARDS_REALTIME) {
+      const sp = document.getElementById('st-sse-pill');
+      const sx = document.getElementById('st-sse-text');
+      window.ONBOARDS_REALTIME.connect({
+        onStatus(s) { if (sp && sx) { sp.classList.toggle('is-reconnecting', s !== 'connected'); sx.textContent = s === 'connected' ? 'Live Sync Active' : 'Reconnecting...'; } },
+        onEvent(evt) { if (evt && evt !== 'connected') loadDashboardData().catch(() => {}); },
+        fallbackPoll() { loadDashboardData().catch(() => {}); }
+      });
+    }
 
     document.getElementById('st-bookings-list').addEventListener('click', async function (e) {
       const btn = e.target.closest('[data-cancel-bk]');
@@ -279,5 +396,11 @@ document.addEventListener('DOMContentLoaded', async function () {
   }
 });
 </script>
+<script defer src="/vendor/gsap/gsap.min.js"></script>
+<script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script defer src="/js/motion-system.js"></script>
+<script defer src="js/framer-experience.js"></script>
+<script src="js/covilla-motion.js" defer></script>
+  <script src="js/smooth-transitions.js" defer></script>
 </body>
 </html>

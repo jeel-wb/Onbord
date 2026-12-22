@@ -1,10 +1,22 @@
 /**
- * ONBORDS 2.0 — Real Backend Auth Handler (public/js/auth-demo.js)
+ * ONBOARDS — Real Backend Auth Handler (public/js/auth-demo.js)
  * Connects student-login, student-register, institute-login, institute-register,
  * and OTP-based Forgot / Reset Password modals to /api/auth/* endpoints.
  */
 (function (global) {
   'use strict';
+  if (global.__ONBOARDS_AUTH_INIT__) return;
+  global.__ONBOARDS_AUTH_INIT__ = true;
+
+  function getSafeReturnTo(fallback) {
+    try {
+      const p = new URLSearchParams(global.location.search).get('returnTo');
+      if (p && !p.startsWith('//') && !/^https?:/i.test(p) && !/^javascript:/i.test(p)) {
+        return p;
+      }
+    } catch (_e) {}
+    return fallback;
+  }
 
   const doc = global.document;
 
@@ -101,6 +113,49 @@
     }
   }
 
+
+  function calcAgeClient(dobStr) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dobStr || '')) return null;
+    const [y, m, d] = dobStr.split('-').map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    const cm = now.getMonth() + 1;
+    const cd = now.getDate();
+    if (cm < m || (cm === m && cd < d)) age -= 1;
+    return age;
+  }
+
+  function initGuardianFlows() {
+    const dobInput = doc.getElementById('student-reg-dob');
+    const guardianBox = doc.getElementById('guardian-consent-fields');
+    if (dobInput && guardianBox) {
+      const updateDobState = function () {
+        const age = calcAgeClient(dobInput.value);
+        guardianBox.hidden = !(age !== null && age < 18);
+      };
+      dobInput.addEventListener('change', updateDobState);
+      dobInput.addEventListener('input', updateDobState);
+    }
+
+    const gToken = new URLSearchParams(global.location.search).get('guardianToken');
+    const gBox = doc.getElementById('guardian-token-verify-box');
+    const gBtn = doc.getElementById('guardian-token-confirm-btn');
+    const gFb = doc.getElementById('guardian-token-feedback');
+    if (gToken && gBox && gBtn) {
+      gBox.hidden = false;
+      gBtn.addEventListener('click', async function () {
+        gBtn.disabled = true;
+        try {
+          await global.ONBORDS_API.post('/api/auth/guardian-consent/verify', { token: gToken });
+          showFeedback(gFb, 'Guardian consent verified! The student account can now book classes and events.', false);
+        } catch (err) {
+          showFeedback(gFb, err.message, true);
+          gBtn.disabled = false;
+        }
+      });
+    }
+  }
+
   function initForms() {
     const stLogin = doc.getElementById('student-login-form');
     if (stLogin) {
@@ -115,7 +170,7 @@
           });
           showFeedback(fb, 'Signed in! Redirecting...', false);
           setTimeout(function () {
-            global.location.href = 'student-dashboard.html';
+            global.location.href = getSafeReturnTo('student-dashboard.html');
           }, 400);
         } catch (err) {
           showFeedback(fb, err.message, true);
@@ -133,10 +188,21 @@
         if (pw !== cf) return showFeedback(fb, 'Passwords do not match.', true);
 
         try {
+          const dobVal = doc.getElementById('student-reg-dob')?.value || '';
+          const termsChecked = Boolean(doc.getElementById('student-reg-terms')?.checked);
+          const marketingChecked = Boolean(doc.getElementById('student-reg-marketing')?.checked);
+          if (!dobVal) return showFeedback(fb, 'Please enter your Date of Birth.', true);
+          if (!termsChecked) return showFeedback(fb, 'Please accept the Terms & Conditions and Privacy Policy to continue.', true);
+
           const res = await global.ONBORDS_API.post('/api/auth/register', {
             role: 'student',
             name: doc.getElementById('student-reg-name').value.trim(),
             gradeOrStage: doc.getElementById('student-reg-role').value,
+            dob: dobVal,
+            guardianName: doc.getElementById('student-reg-guardian-name')?.value.trim() || '',
+            guardianEmail: doc.getElementById('student-reg-guardian-email')?.value.trim() || '',
+            termsAccepted: termsChecked,
+            marketingOptIn: marketingChecked,
             email: doc.getElementById('student-reg-email').value.trim(),
             phone: doc.getElementById('student-reg-mobile').value.trim(),
             preferredLocality: doc.getElementById('student-reg-area').value,
@@ -146,7 +212,7 @@
             ? 'Account created! A 6-digit verification code was sent to your email. Redirecting...'
             : 'Account created! Redirecting to Student Portal...';
           showFeedback(fb, msg, false);
-          setTimeout(function () { global.location.href = 'student-dashboard.html'; }, 600);
+          setTimeout(function () { global.location.href = getSafeReturnTo('student-dashboard.html'); }, 600);
         } catch (err) {
           showFeedback(fb, err.message, true);
         }
@@ -184,8 +250,11 @@
         if (pw !== cf) return showFeedback(fb, 'Passwords do not match.', true);
 
         try {
+          const termsChecked = Boolean(doc.getElementById('inst-reg-terms')?.checked);
+          if (!termsChecked) return showFeedback(fb, 'Please accept the Terms & Conditions and Privacy Policy to continue.', true);
           const res = await global.ONBORDS_API.post('/api/auth/register', {
             role: 'institute',
+            termsAccepted: termsChecked,
             name: doc.getElementById('inst-reg-contact-name').value.trim(),
             instituteName: doc.getElementById('inst-reg-institute-name').value.trim(),
             email: doc.getElementById('inst-reg-email').value.trim(),
@@ -208,6 +277,7 @@
   doc.addEventListener('DOMContentLoaded', function () {
     populateAreas();
     initForgotPasswordModal();
+    initGuardianFlows();
     initForms();
     if (global.ONBORDS_PW_TOGGLE) global.ONBORDS_PW_TOGGLE.enhance(doc);
   });

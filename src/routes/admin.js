@@ -7,6 +7,8 @@ const { requireRole, verifyCsrf } = require('../middleware/auth');
 const miniredis = require('../services/miniredis');
 const mailer = require('../services/mailer');
 const { buildCsvBuffer, buildPdfBuffer } = require('../services/pdfExport');
+const audit = require('../services/audit');
+const realtime = require('../services/realtime');
 
 const router = express.Router();
 router.use(requireRole('admin'));
@@ -27,11 +29,16 @@ const upload = multer({
   }
 });
 
-async function logAdmin(adminId, action, targetType, targetId, details = '') {
-  await run(
-    'INSERT INTO admin_activity_logs (admin_user_id, action, target_type, target_id, details) VALUES (?, ?, ?, ?, ?)',
-    [adminId, action, targetType, String(targetId || ''), details]
-  );
+async function logAdmin(adminId, action, targetType, targetId, details = '', changedFields = null) {
+  await audit.recordActivity({
+    actorId: adminId,
+    actorRole: 'admin',
+    action,
+    targetType,
+    targetId,
+    details,
+    changedFields
+  });
 }
 
 router.get('/overview', async (_req, res) => {
@@ -122,7 +129,7 @@ router.post('/listings', verifyCsrf, async (req, res) => {
         syllabus, duration, mode, price_inr, price_label, schedule_summary, target_audience, image_url,
         badge, is_sample, is_verified, status
       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, 'published')`,
-      [id, req.user.id, categoryId, localityId, name, name, shortDescription, fullDescription, syllabus, duration, mode, priceInr, priceLabel, scheduleSummary, targetAudience, req.body.imageUrl || imgMap[categoryId] || imgMap.tuition, isVerified ? 'Verified Partner' : 'ONBORDS Listing', isVerified]
+      [id, req.user.id, categoryId, localityId, name, name, shortDescription, fullDescription, syllabus, duration, mode, priceInr, priceLabel, scheduleSummary, targetAudience, req.body.imageUrl || imgMap[categoryId] || imgMap.tuition, isVerified ? 'Verified Partner' : 'ONBOARDS Listing', isVerified]
     );
     await run(
       'INSERT INTO batches (listing_id, batch_name, days_label, time_slot, seats_total, seats_available, fee_inr) VALUES (?, ?, ?, ?, ?, ?, ?)',
@@ -160,7 +167,7 @@ router.put('/listings/:id', verifyCsrf, async (req, res) => {
       req.body.priceInr !== undefined ? (Number(req.body.priceInr) === 0 ? 'Free / Contact' : `₹${Number(req.body.priceInr).toLocaleString('en-IN')}`) : null,
       req.body.scheduleSummary || null,
       req.body.isVerified !== undefined ? (req.body.isVerified ? 1 : 0) : null,
-      req.body.isVerified !== undefined ? (req.body.isVerified ? 'Verified Partner' : 'ONBORDS Listing') : null,
+      req.body.isVerified !== undefined ? (req.body.isVerified ? 'Verified Partner' : 'ONBOARDS Listing') : null,
       req.params.id
     ]
   );
@@ -200,7 +207,7 @@ router.get('/users', async (req, res) => {
   if (q) { where.push('(LOWER(u.name) LIKE ? OR LOWER(u.email) LIKE ?)'); params.push(`%${q}%`, `%${q}%`); }
 
   const users = await all(
-    `SELECT u.id, u.name, u.email, u.phone, u.is_active, u.email_verified, u.created_at, r.name AS role
+    `SELECT u.id, u.name, u.email, u.phone, u.is_active, u.email_verified, u.age_group, u.guardian_consent_status, u.marketing_opt_in, u.analytics_opt_in, u.created_at, r.name AS role
      FROM users u JOIN roles r ON r.id = u.role_id
      WHERE ${where.join(' AND ')}
      ORDER BY u.created_at DESC`,
@@ -210,14 +217,47 @@ router.get('/users', async (req, res) => {
 });
 
 router.patch('/users/:id', verifyCsrf, async (req, res) => {
+  const targetId = Number(req.params.id);
+  const target = await get(
+    `SELECT u.id, u.name, u.is_active, r.name AS role
+     FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = ?`,
+    [targetId]
+  );
+  if (!target) return res.status(404).json({ error: 'User not found.' });
+
+  const requestedActive = req.body.isActive !== undefined ? req.body.isActive : req.body.is_active;
+  if (requestedActive === false || requestedActive === 0 || requestedActive === '0') {
+    if (target.id === Number(req.user.id)) {
+      return res.status(400).json({ error: 'Administrators cannot deactivate their own account.' });
+    }
+    if (target.role === 'admin') {
+      const activeAdmins = await get(
+        "SELECT COUNT(*) AS c FROM users u JOIN roles r ON r.id = u.role_id WHERE r.name = 'admin' AND u.is_active = 1"
+      );
+      if (Number(activeAdmins?.c || 0) <= 1) {
+        return res.status(400).json({ error: 'Cannot deactivate the last active administrator.' });
+      }
+      return res.status(403).json({ error: 'Admin account deactivation is disabled in the control center.' });
+    }
+  }
+
+  if (req.body.role && target.role === 'admin' && req.body.role !== 'admin') {
+    const activeAdmins = await get(
+      "SELECT COUNT(*) AS c FROM users u JOIN roles r ON r.id = u.role_id WHERE r.name = 'admin' AND u.is_active = 1"
+    );
+    if (Number(activeAdmins?.c || 0) <= 1) {
+      return res.status(400).json({ error: 'Cannot remove admin role from the last active administrator.' });
+    }
+  }
+
   if (req.body.isActive !== undefined) {
-    await run("UPDATE users SET is_active = ?, updated_at = datetime('now') WHERE id = ?", [req.body.isActive ? 1 : 0, req.params.id]);
+    await run("UPDATE users SET is_active = ?, updated_at = datetime('now') WHERE id = ?", [req.body.isActive ? 1 : 0, targetId]);
   }
   if (req.body.role) {
     const r = await get('SELECT id FROM roles WHERE name = ?', [req.body.role]);
-    if (r) await run("UPDATE users SET role_id = ?, updated_at = datetime('now') WHERE id = ?", [r.id, req.params.id]);
+    if (r) await run("UPDATE users SET role_id = ?, updated_at = datetime('now') WHERE id = ?", [r.id, targetId]);
   }
-  await logAdmin(req.user.id, 'UPDATE_USER', 'user', req.params.id, JSON.stringify(req.body));
+  await logAdmin(req.user.id, 'UPDATE_USER', 'user', targetId, `Updated ${target.name}`, req.body);
   res.json({ ok: true });
 });
 
@@ -240,7 +280,7 @@ router.get('/bookings', async (req, res) => {
 
 router.patch('/bookings/:id', verifyCsrf, async (req, res) => {
   const status = String(req.body.status || '').trim();
-  if (!['pending', 'confirmed', 'rejected', 'cancelled'].includes(status)) {
+  if (!['pending', 'confirmed', 'completed', 'rejected', 'cancelled'].includes(status)) {
     return res.status(400).json({ error: 'Invalid booking status.' });
   }
   const bk = await get('SELECT * FROM bookings WHERE id = ?', [req.params.id]);
@@ -255,7 +295,8 @@ router.patch('/bookings/:id', verifyCsrf, async (req, res) => {
       [bk.user_id, 'Booking Status Updated', `Your booking (${bk.reference_code}) is now ${status.toUpperCase()}.`]
     );
   }
-  await logAdmin(req.user.id, 'UPDATE_BOOKING', 'booking', req.params.id, status);
+  await logAdmin(req.user.id, 'UPDATE_BOOKING', 'booking', req.params.id, `Booking ${bk.reference_code} -> ${status}`, { previousStatus: bk.status, status });
+  realtime.emitToUser(bk.user_id, 'booking_updated', { id: bk.id, referenceCode: bk.reference_code, status });
   res.json({ ok: true, status });
 });
 
@@ -463,22 +504,35 @@ router.patch('/institutes/:userId/verify', verifyCsrf, async (req, res) => {
   await run("UPDATE institute_profiles SET is_verified = ?, updated_at = datetime('now') WHERE user_id = ?", [verified, req.params.userId]);
   await run("UPDATE listings SET is_verified = ?, badge = ?, updated_at = datetime('now') WHERE owner_user_id = ?", [
     verified,
-    verified ? 'Verified Partner' : 'ONBORDS Listing',
+    verified ? 'Verified Partner' : 'ONBOARDS Listing',
     req.params.userId
   ]);
   await run(
     'INSERT INTO notifications (user_id, title, body) VALUES (?, ?, ?)',
-    [req.params.userId, 'Institute Verification Updated', verified ? 'Your institute profile is now Verified on ONBORDS.' : 'Your institute verification badge was removed by Admin.']
+    [req.params.userId, 'Institute Verification Updated', verified ? 'Your institute profile is now Verified on ONBOARDS.' : 'Your institute verification badge was removed by Admin.']
   );
   await logAdmin(req.user.id, 'VERIFY_INSTITUTE', 'institute', req.params.userId, verified ? 'verified' : 'unverified');
   res.json({ ok: true, isVerified: Boolean(verified) });
 });
 
-router.get('/logs', async (_req, res) => {
+router.get('/logs', async (req, res) => {
+  const role = String(req.query.role || '').trim().toLowerCase();
+  const action = String(req.query.action || '').trim().toUpperCase();
+  const q = String(req.query.q || '').trim().toLowerCase();
+  const where = ['1=1'];
+  const params = [];
+  if (role) { where.push('LOWER(COALESCE(l.actor_role, "admin")) = ?'); params.push(role); }
+  if (action) { where.push('UPPER(l.action) LIKE ?'); params.push(`%${action}%`); }
+  if (q) {
+    where.push('(LOWER(COALESCE(l.details,"")) LIKE ? OR LOWER(COALESCE(u.name,"")) LIKE ? OR LOWER(COALESCE(l.action,"")) LIKE ?)');
+    params.push(`%${q}%`, `%${q}%`, `%${q}%`);
+  }
   const logs = await all(
     `SELECT l.*, u.name AS admin_name, u.email AS admin_email
      FROM admin_activity_logs l LEFT JOIN users u ON u.id = l.admin_user_id
-     ORDER BY l.created_at DESC LIMIT 200`
+     WHERE ${where.join(' AND ')}
+     ORDER BY l.created_at DESC LIMIT 250`,
+    params
   );
   res.json({ logs });
 });
@@ -659,7 +713,7 @@ router.get('/export/:type', async (req, res) => {
          ORDER BY l.created_at DESC LIMIT 500`
       );
     } else if (type === 'summary') {
-      title = 'ONBORDS Platform Executive Summary';
+      title = 'ONBOARDS Platform Executive Summary';
       const totalUsers = Number((await get('SELECT COUNT(*) AS c FROM users'))?.c || 0);
       const totalStudents = Number((await get("SELECT COUNT(*) AS c FROM users u JOIN roles r ON r.id=u.role_id WHERE r.name='student'"))?.c || 0);
       const totalInstitutes = Number((await get("SELECT COUNT(*) AS c FROM users u JOIN roles r ON r.id=u.role_id WHERE r.name='institute'"))?.c || 0);
@@ -698,7 +752,7 @@ router.get('/export/:type', async (req, res) => {
     await logAdmin(req.user.id, `EXPORT_${format.toUpperCase()}`, type, '', filtersUsed);
 
     const dateTag = new Date().toISOString().slice(0, 10);
-    const filename = `onbords-${type}-${dateTag}.${format}`;
+    const filename = `onboards-${type}-${dateTag}.${format}`;
 
     if (format === 'csv') {
       const buf = buildCsvBuffer(columns, rows);
@@ -709,7 +763,7 @@ router.get('/export/:type', async (req, res) => {
 
     const pdfBuf = await buildPdfBuffer({
       title,
-      subtitle: 'ONBORDS 2.0 Admin Control Center',
+      subtitle: 'ONBOARDS Admin Control Center',
       filtersSummary: filtersUsed,
       columns,
       rows,
@@ -722,6 +776,103 @@ router.get('/export/:type', async (req, res) => {
     console.error('Export error:', err);
     return res.status(500).json({ error: 'Failed to generate export.' });
   }
+});
+
+
+router.get('/charts', async (req, res) => {
+  const days = Math.min(90, Math.max(7, Number(req.query.days || 30)));
+  const bookingsByStatus = await all(
+    'SELECT status, COUNT(*) AS count FROM bookings GROUP BY status ORDER BY count DESC'
+  );
+  const listingsByCategory = await all(
+    `SELECT c.id, c.name, COUNT(l.id) AS count
+     FROM categories c
+     LEFT JOIN listings l ON l.category_id = c.id
+     GROUP BY c.id, c.name
+     ORDER BY count DESC`
+  );
+  const listingsByLocality = await all(
+    `SELECT loc.name, COUNT(l.id) AS count
+     FROM listings l
+     JOIN localities loc ON loc.id = l.locality_id
+     GROUP BY loc.name
+     ORDER BY count DESC
+     LIMIT 8`
+  );
+  const bookingsTrend = await all(
+    `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS count
+     FROM bookings
+     GROUP BY substr(created_at, 1, 10)
+     ORDER BY day DESC
+     LIMIT ?`,
+    [days]
+  );
+  const usersTrend = await all(
+    `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS count
+     FROM users
+     GROUP BY substr(created_at, 1, 10)
+     ORDER BY day DESC
+     LIMIT ?`,
+    [days]
+  );
+  const financeRows = await all(
+    `SELECT b.status, COUNT(*) AS bookings_count, COALESCE(SUM(l.price_inr), 0) AS total_inr
+     FROM bookings b
+     JOIN listings l ON l.id = b.listing_id
+     GROUP BY b.status`
+  );
+  const freeVsPaid = await get(
+    `SELECT
+       SUM(CASE WHEN l.price_inr = 0 THEN 1 ELSE 0 END) AS free_count,
+       SUM(CASE WHEN l.price_inr > 0 THEN 1 ELSE 0 END) AS paid_count
+     FROM listings l`
+  );
+  const guardianSummary = await all(
+    `SELECT age_group, guardian_consent_status, COUNT(*) AS count
+     FROM users
+     GROUP BY age_group, guardian_consent_status`
+  );
+  return res.json({
+    days,
+    bookingsByStatus,
+    listingsByCategory,
+    listingsByLocality,
+    bookingsTrend: bookingsTrend.reverse(),
+    usersTrend: usersTrend.reverse(),
+    finance: {
+      byStatus: financeRows,
+      freeListings: Number(freeVsPaid?.free_count || 0),
+      paidListings: Number(freeVsPaid?.paid_count || 0),
+      paymentGatewayConfigured: Boolean(process.env.PAYMENT_GATEWAY_KEY && !/your_|test_placeholder/i.test(process.env.PAYMENT_GATEWAY_KEY))
+    },
+    guardianSummary
+  });
+});
+
+router.get('/email-preferences', async (_req, res) => {
+  const totalUsers = Number((await get('SELECT COUNT(*) AS c FROM users'))?.c || 0);
+  const marketingOptIn = Number((await get('SELECT COUNT(*) AS c FROM users WHERE marketing_opt_in = 1'))?.c || 0);
+  const marketingOptOut = Number((await get('SELECT COUNT(*) AS c FROM users WHERE marketing_opt_in = 0'))?.c || 0);
+  const suppressedCount = Number((await get('SELECT COUNT(*) AS c FROM email_suppression_list'))?.c || 0);
+  return res.json({
+    totalUsers,
+    marketingOptIn,
+    marketingOptOut,
+    suppressedCount,
+    smtpConfigured: mailer.isConfigured()
+  });
+});
+
+router.post('/users/:id/guardian-revoke', verifyCsrf, async (req, res) => {
+  const uid = Number(req.params.id);
+  const target = await get('SELECT id, name, age_group FROM users WHERE id = ?', [uid]);
+  if (!target) return res.status(404).json({ error: 'User not found.' });
+  await run(
+    "UPDATE users SET guardian_consent_status = 'revoked', guardian_consent_revoked_at = datetime('now'), guardian_consent_token_hash = NULL, updated_at = datetime('now') WHERE id = ?",
+    [uid]
+  );
+  await logAdmin(req.user.id, 'REVOKE_GUARDIAN_CONSENT', 'user', uid, `Revoked guardian consent for ${target.name}`);
+  return res.json({ ok: true, guardianConsentStatus: 'revoked' });
 });
 
 module.exports = router;

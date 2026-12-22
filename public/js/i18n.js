@@ -1,5 +1,5 @@
 /**
- * ONBORD — Trilingual i18n Engine (English / Hindi / Gujarati) (js/i18n.js)
+ * ONBOARDS — Trilingual i18n Engine (English / Hindi / Gujarati) (js/i18n.js)
  * Persists selected language in localStorage ('onbord-lang') and updates
  * [data-i18n] elements + dispatches language change listeners (used by js/chatbot.js).
  */
@@ -39,7 +39,7 @@
       bucket_parents: 'Parents & Families',
       partners_kicker: 'Partner Network • Ahmedabad',
       partners_title: 'Sample Partner Institutes & Campus Network',
-      partner_cta_kicker: 'Partner With ONBORD • Ahmedabad',
+      partner_cta_kicker: 'Partner With ONBOARDS • Ahmedabad',
       partner_cta_title: 'Ready to List Your Institute, Tuition, or Workshop?',
       partner_cta_sub: 'Manage your institute profile, batches, and locality presence across 66 Ahmedabad neighbourhoods and 5 structured learning streams.',
       partner_cta_btn1: 'Register Institute',
@@ -74,7 +74,7 @@
       bucket_parents: 'अभिभावक और परिवार',
       partners_kicker: 'पार्टनर नेटवर्क • अहमदाबाद',
       partners_title: 'सैंपल पार्टनर संस्थान और कैंपस नेटवर्क',
-      partner_cta_kicker: 'ONBORD से जुड़ें • अहमदाबाद',
+      partner_cta_kicker: 'ONBOARDS से जुड़ें • अहमदाबाद',
       partner_cta_title: 'क्या आप अपना संस्थान, ट्यूशन या वर्कशॉप जोड़ना चाहते हैं?',
       partner_cta_sub: '66 अहमदाबाद क्षेत्रों और 5 श्रेणियों में अपने संस्थान प्रबंधन, बैच और प्रोफ़ाइल को छात्रों तक पहुंचाएं।',
       partner_cta_btn1: 'संस्थान पंजीकरण',
@@ -109,7 +109,7 @@
       bucket_parents: 'વાલીઓ અને પરિવાર',
       partners_kicker: 'પાર્ટનર નેટવર્ક • અમદાવાદ',
       partners_title: 'સેમ્પલ પાર્ટનર સંસ્થાઓ અને કેમ્પસ નેટવર્ક',
-      partner_cta_kicker: 'ONBORD સાથે જોડાઓ • અમદાવાદ',
+      partner_cta_kicker: 'ONBOARDS સાથે જોડાઓ • અમદાવાદ',
       partner_cta_title: 'શું તમે તમારી સંસ્થા, ટ્યુશન અથવા વર્કશોપ ઉમેરવા માંગો છો?',
       partner_cta_sub: 'અમદાવાદના 66 વિસ્તારો અને 5 પ્રવાહોમાં તમારી સંસ્થા, બેચ મેનેજમેન્ટ અને માહિતી વિદ્યાર્થીઓ સુધી પહોંચાડો.',
       partner_cta_btn1: 'સંસ્થા નોંધણી',

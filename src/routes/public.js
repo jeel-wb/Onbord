@@ -1,6 +1,7 @@
 const express = require('express');
 const { all, get, run } = require('../db/database');
 const { requireAuth, verifyCsrf } = require('../middleware/auth');
+const realtime = require('../services/realtime');
 
 const router = express.Router();
 
@@ -110,8 +111,8 @@ router.get('/homepage', async (req, res) => {
        LIMIT 10`,
       params
     );
-    if (localityFilter && sec.items.length === 0) {
-      sec.items = await all(
+    if (localityFilter && sec.items.length < 4) {
+      const moreItems = await all(
         `SELECT l.id, l.name, l.institute_name, l.category_id, c.name AS category_name,
                 l.locality_id, loc.name AS locality_name, loc.zone,
                 l.short_description, l.price_inr, l.price_label, l.mode, l.duration, l.schedule_summary,
@@ -126,6 +127,14 @@ router.get('/homepage', async (req, res) => {
          LIMIT 10`,
         [sec.id]
       );
+      const seenIds = new Set(sec.items.map((x) => x.id));
+      for (const m of moreItems) {
+        if (!seenIds.has(m.id)) {
+          sec.items.push(m);
+          seenIds.add(m.id);
+        }
+        if (sec.items.length >= 6) break;
+      }
     }
   }
 
@@ -170,7 +179,25 @@ router.get('/listings', async (req, res) => {
     }
   }
   if (rawCategory) {
-    const cats = rawCategory.split(',').map((s) => s.trim()).filter(Boolean);
+    const rawCats = rawCategory.split(',').map((s) => s.trim()).filter(Boolean);
+    const expanded = new Set();
+    for (const c of rawCats) {
+      if (c === 'education' || c === 'courses') {
+        expanded.add('institution');
+        expanded.add('tuition');
+        expanded.add('course');
+      } else if (c === 'events' || c === 'event') {
+        expanded.add('event');
+        expanded.add('other');
+      } else if (c === 'workshop' || c === 'workshops' || c === 'hackathon' || c === 'seminar') {
+        expanded.add('event');
+      } else if (c === 'library' || c === 'libraries') {
+        expanded.add('other');
+      } else {
+        expanded.add(c);
+      }
+    }
+    const cats = Array.from(expanded);
     if (cats.length) {
       where.push(`l.category_id IN (${cats.map(() => '?').join(',')})`);
       params.push(...cats);
@@ -428,6 +455,71 @@ router.patch('/notifications/:id/read', requireAuth, verifyCsrf, async (req, res
 
 router.post('/notifications/read-all', requireAuth, verifyCsrf, async (req, res) => {
   await run('UPDATE notifications SET is_read = 1 WHERE user_id = ?', [req.user.id]);
+  res.json({ ok: true });
+});
+
+
+router.get('/events/stream', requireAuth, (req, res) => {
+  realtime.addClient(req, res);
+});
+
+function mapSearchRow(r) {
+  return {
+    ...r,
+    query_text: r.query,
+    category: r.category_id,
+    locality: r.locality_name
+  };
+}
+
+router.get('/search/history', requireAuth, async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const rows = (await all(
+    `SELECT id, query, category_id, locality_name, listing_id, thumbnail_url, searched_at
+     FROM search_history
+     WHERE user_id = ?
+     ORDER BY searched_at DESC
+     LIMIT 12`,
+    [req.user.id]
+  )).map(mapSearchRow);
+  res.json({ history: rows, items: rows });
+});
+
+router.post('/search/history', requireAuth, verifyCsrf, async (req, res) => {
+  try {
+    const items = Array.isArray(req.body.items) ? req.body.items : [req.body];
+    for (const item of items.slice(0, 10)) {
+      const query = String(item.query || item.queryText || '').trim();
+      if (!query || query.length < 2) continue;
+      const categoryId = (item.categoryId || item.category) ? String(item.categoryId || item.category).trim() : null;
+      const localityName = (item.localityName || item.locality) ? String(item.localityName || item.locality).trim() : 'Ahmedabad';
+      const listingId = item.listingId ? String(item.listingId).trim() : null;
+      const thumbnailUrl = item.thumbnailUrl ? String(item.thumbnailUrl).trim() : null;
+      await run('DELETE FROM search_history WHERE user_id = ? AND LOWER(query) = LOWER(?)', [req.user.id, query]);
+      await run(
+        `INSERT INTO search_history (user_id, query, category_id, locality_name, listing_id, thumbnail_url)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [req.user.id, query, categoryId, localityName, listingId, thumbnailUrl]
+      );
+    }
+    const rows = (await all(
+      `SELECT id, query, category_id, locality_name, listing_id, thumbnail_url, searched_at
+       FROM search_history WHERE user_id = ? ORDER BY searched_at DESC LIMIT 12`,
+      [req.user.id]
+    )).map(mapSearchRow);
+    res.status(201).json({ ok: true, history: rows, items: rows });
+  } catch (err) {
+    res.status(500).json({ error: 'Could not save search history.' });
+  }
+});
+
+router.delete('/search/history/:id', requireAuth, verifyCsrf, async (req, res) => {
+  await run('DELETE FROM search_history WHERE id = ? AND user_id = ?', [req.params.id, req.user.id]);
+  res.json({ ok: true });
+});
+
+router.delete('/search/history', requireAuth, verifyCsrf, async (req, res) => {
+  await run('DELETE FROM search_history WHERE user_id = ?', [req.user.id]);
   res.json({ ok: true });
 });
 

@@ -1,5 +1,5 @@
 /**
- * ONBORDS 2.0 — Shared UI Components & Global Header Controller (public/js/components.js)
+ * ONBOARDS — Shared UI Components & Global Header Controller (public/js/components.js)
  * Powers:
  * - Persistent Ahmedabad Locality Selector Modal (66 areas + popular shortcuts)
  * - Global Debounced Search with Categorized Suggestions, Recent Searches & Keyboard Navigation
@@ -112,30 +112,24 @@
       '<article class="' + compactClass.trim() + '" data-listing-id="' + esc(item.id) + '">' +
         '<div class="bms-card__media">' +
           '<a href="listing-details.html?id=' + encodeURIComponent(item.id) + '" class="bms-card__img-link">' +
-            '<img src="' + esc(item.image_url) + '" alt="' + esc(item.name) + '" loading="lazy" onerror="this.onerror=null;this.src=\'assets/images/stream-tuition.webp\';">' +
+            '<img src="' + esc(item.image_url) + '" alt="' + esc(item.name) + '" loading="lazy" data-fallback="assets/images/stream-tuition.webp">' +
           '</a>' +
           '<button type="button" class="bms-fav-btn ' + (isFav ? 'is-fav' : '') + '" data-fav-toggle="' + esc(item.id) + '" aria-label="' + (isFav ? 'Remove from saved' : 'Save listing') + '" title="' + (isFav ? 'Saved' : 'Save') + '">' +
             (isFav ? '♥' : '♡') +
           '</button>' +
           '<div class="bms-card__badges">' +
-            '<span class="listing-badge--stream">' + esc(item.category_name || item.category_id) + '</span>' +
-            '<span class="listing-badge--demo ' + (item.is_verified ? 'is-verified' : '') + '">' + esc(statusBadge) + '</span>' +
+            '<span class="listing-badge--demo ' + (item.is_verified ? 'is-verified' : '') + '">' + esc(item.is_verified ? 'Verified' : 'Sample') + '</span>' +
           '</div>' +
         '</div>' +
         '<a href="listing-details.html?id=' + encodeURIComponent(item.id) + '" class="bms-card__body">' +
           '<div class="bms-card__topmeta">' +
-            '<span class="bms-card__loc">' + esc(item.locality_name || '') + ' • ' + esc(modeLabel) + '</span>' +
+            '<span class="bms-card__loc">' + esc(item.category_id === 'event' ? ((item.schedule_summary || 'Upcoming') + ' • ' + (item.locality_name || 'Ahmedabad')) : (item.locality_name || 'Ahmedabad')) + '</span>' +
             ratingHtml +
           '</div>' +
           '<h3 class="bms-card__title">' + esc(item.name) + '</h3>' +
-          '<p class="bms-card__inst">' + esc(item.institute_name || item.zone || 'Ahmedabad') + (item.duration ? ' • ' + esc(item.duration) : '') + '</p>' +
-          '<p class="bms-card__desc">' + esc(item.short_description) + '</p>' +
           '<div class="bms-card__foot">' +
-            '<div>' +
-              '<span class="bms-card__price">' + esc(item.price_label || 'Contact for Fee') + '</span>' +
-              seatsHtml +
-            '</div>' +
-            '<span class="btn btn-sm bms-card__cta">Book / View &rarr;</span>' +
+            '<span class="bms-card__price">' + esc((item.price_label || 'View Details').replace(/\s*\(Sample\)/i, '')) + '</span>' +
+            '<span class="btn btn-sm bms-card__cta">' + (item.category_id === 'event' ? 'Register' : (item.category_id === 'institution' ? 'View Institute' : 'Book / View')) + ' &rarr;</span>' +
           '</div>' +
         '</a>' +
       '</article>'
@@ -302,8 +296,7 @@
       if (authSlot) {
         if (!state.user) {
           authSlot.innerHTML =
-            '<a href="student-login.html" class="btn btn-sm btn-ghost">Sign In</a>' +
-            '<a href="account-type.html" class="btn btn-sm">Sign Up</a>';
+            '<a href="account-type.html" class="ob-account-icon-btn" aria-label="Sign In or Register" title="Sign In / Register"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>';
         } else {
           const dashHref = state.user.role === 'institute' ? 'institute-dashboard.html' : 'student-dashboard.html';
           authSlot.innerHTML =
@@ -491,7 +484,7 @@
     });
   }
 
-  doc.addEventListener('DOMContentLoaded', initGlobalHeader);
+  doc.addEventListener('DOMContentLoaded', () => { global.ONBORDS_UI.ready = initGlobalHeader(); });
 
   global.ONBORDS_UI = {
     esc,

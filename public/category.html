@@ -3,20 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Browse &amp; Filter Learning — ONBORDS Ahmedabad</title>
+<title>Browse &amp; Filter Learning — ONBOARDS Ahmedabad</title>
 <meta name="description" content="Filter and book Tuition, Courses, Events, Institutions, and Study Spaces across Ahmedabad localities.">
 <link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
 <link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/onboards-theme.css">
 <script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/css/framer-experience.css">
+<link rel="stylesheet" href="assets/css/premium-refresh.css">
+<link rel="stylesheet" href="assets/css/covilla-master.css">
+
+
+
+<link rel="stylesheet" href="/assets/css/editorial.css">
+<script defer src="/js/editorial.js"></script>
+<link rel="stylesheet" href="assets/css/onboards-2026.css">
+<link rel="stylesheet" href="assets/css/forest-master.css">
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to main content</a>
 
 <header class="bms-header" id="bms-header">
   <div class="wrap bms-header__top">
-    <a class="bms-brand" href="index.html" aria-label="ONBORDS Home">
-      <img src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="36">
-      <span class="wordmark">ONBORDS</span>
+    <a class="bms-brand" href="index.html" aria-label="ONBOARDS Home">
+      <img src="assets/icons/onbord-logo.png" alt="ONBOARDS Official Logo" width="52" height="36">
+      <span class="wordmark">ONBOARDS</span>
     </a>
     <form class="bms-search" id="bms-search-form" role="search">
       <svg class="bms-search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -30,25 +41,23 @@
         <span aria-hidden="true">&#9662;</span>
       </button>
       <div id="bms-header-auth" class="bms-header__auth">
-        <a href="student-login.html" class="btn btn-sm btn-ghost">Sign In</a>
-        <a href="account-type.html" class="btn btn-sm">Sign Up</a>
+        <a href="account-type.html" class="ob-account-icon-btn" aria-label="Sign In or Register" title="Sign In / Register"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
       </div>
     </div>
   </div>
-  <nav class="bms-subnav" aria-label="Categories">
+  <nav class="bms-subnav" aria-label="Categories & Quick Links">
     <div class="wrap bms-subnav__inner">
       <div class="bms-subnav__links">
-        <a href="category.html">All</a>
-        <a href="category.html?id=tuition">Tuition</a>
-        <a href="category.html?id=course">Courses</a>
-        <a href="category.html?id=event">Events</a>
-        <a href="category.html?id=institution">Institutions</a>
-        <a href="category.html?id=other">Other</a>
-        <a href="institutes.html">Institutes Directory</a>
+        <a class="ob-subnav-pill" href="category.html?id=course"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg><span>Courses</span></a>
+        <a class="ob-subnav-pill" href="category.html?id=event"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Events</span></a>
+        <a class="ob-subnav-pill" href="institutes.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><span>Institutes Directory</span></a>
+        <a class="ob-subnav-pill" href="index.html#localities-section"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Localities</span></a>
       </div>
       <div class="bms-subnav__links bms-subnav__links--meta">
-        <a href="institute-register.html">List Your Institute</a>
-</div>
+        <a class="ob-subnav-pill ob-subnav-pill--cta" href="institute-register.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>List Your Institute</span></a>
+        <a class="ob-subnav-pill" href="about.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a>
+        <a class="ob-subnav-pill" href="contact.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Support</span></a>
+      </div>
     </div>
   </nav>
 </header>
@@ -57,7 +66,7 @@
   <div class="wrap" style="padding-block:32px 72px;">
     <div class="cat-banner">
       <div>
-        <p class="label" id="cat-kicker">ONBORDS Directory • Ahmedabad</p>
+        <p class="label" id="cat-kicker">ONBOARDS Directory • Ahmedabad</p>
         <h1 class="wide" id="cat-title">All Learning Opportunities</h1>
         <p id="cat-desc" style="color:var(--text-secondary);margin-top:6px;">Filter by Ahmedabad locality, learning mode, fee, duration, and batch availability.</p>
       </div>
@@ -171,5 +180,12 @@
 <script defer src="js/components.js"></script>
 <script defer src="js/category.js"></script>
 <script defer src="js/chatbot.js"></script>
+<script defer src="/vendor/gsap/gsap.min.js"></script>
+<script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script defer src="/js/motion-system.js"></script>
+<script defer src="js/framer-experience.js"></script>
+<script src="js/covilla-motion.js" defer></script>
+<script defer src="js/privacy-analytics.js"></script>
+  <script src="js/smooth-transitions.js" defer></script>
 </body>
 </html>

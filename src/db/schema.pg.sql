@@ -1,4 +1,4 @@
--- ONBORDS 2.0 Relational Schema (PostgreSQL / Supabase)
+-- ONBOARDS Relational Schema (PostgreSQL / Supabase)
 CREATE TABLE IF NOT EXISTS roles (
   id SERIAL PRIMARY KEY,
   name TEXT NOT NULL UNIQUE,
@@ -217,10 +217,12 @@ CREATE TABLE IF NOT EXISTS notifications (
 CREATE TABLE IF NOT EXISTS admin_activity_logs (
   id SERIAL PRIMARY KEY,
   admin_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  actor_role TEXT NOT NULL DEFAULT 'admin',
   action TEXT NOT NULL,
   target_type TEXT,
   target_id TEXT,
   details TEXT,
+  changed_fields TEXT,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -244,3 +246,34 @@ CREATE TABLE IF NOT EXISTS otp_tokens (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_otp_lookup ON otp_tokens(email, role, purpose, used_at);
+
+CREATE TABLE IF NOT EXISTS search_history (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  query TEXT NOT NULL,
+  category_id TEXT,
+  locality_name TEXT,
+  listing_id TEXT,
+  thumbnail_url TEXT,
+  searched_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_search_history_user ON search_history(user_id, searched_at DESC);
+
+CREATE TABLE IF NOT EXISTS analytics_sessions (
+  id TEXT PRIMARY KEY,
+  route_group TEXT NOT NULL,
+  device_class TEXT NOT NULL DEFAULT 'desktop',
+  duration_ms INTEGER NOT NULL DEFAULT 0,
+  event_count INTEGER NOT NULL DEFAULT 0,
+  funnel_stage TEXT,
+  events_json TEXT NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  expires_at TIMESTAMP NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_analytics_expires ON analytics_sessions(expires_at);
+
+CREATE TABLE IF NOT EXISTS email_suppression_list (
+  email_hash TEXT PRIMARY KEY,
+  reason TEXT NOT NULL DEFAULT 'user_unsubscribed',
+  suppressed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

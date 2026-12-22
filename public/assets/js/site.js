@@ -33,12 +33,12 @@
   const ready = () => d.body.classList.add('is-ready');
   if (root.classList.contains('intro')) {
     lenis?.stop();
-    setTimeout(() => { root.classList.add('intro-out'); setTimeout(ready, 160); }, 900);
+    setTimeout(() => { root.classList.add('intro-out'); setTimeout(ready, 160); }, reduce ? 0 : 270);
     setTimeout(() => {
       root.classList.remove('intro', 'intro-out');
       lenis?.start();
       try { sessionStorage.setItem('onbord-intro', '1'); } catch {}
-    }, 1800);
+    }, reduce ? 0 : 650);
   } else {
     requestAnimationFrame(() => requestAnimationFrame(ready));
   }

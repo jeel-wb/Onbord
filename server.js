@@ -14,6 +14,7 @@ const publicRoutes = require('./src/routes/public');
 const bookingRoutes = require('./src/routes/bookings');
 const instituteRoutes = require('./src/routes/institute');
 const adminRoutes = require('./src/routes/admin');
+const analyticsRoutes = require('./src/routes/analytics');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -27,10 +28,11 @@ app.use(
       directives: {
         defaultSrc: ["'self'"],
         scriptSrc: ["'self'", "'unsafe-inline'"],
-        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
-        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        fontSrc: ["'self'", 'data:'],
         imgSrc: ["'self'", 'data:', 'blob:'],
-        connectSrc: ["'self'"]
+        connectSrc: ["'self'"],
+        upgradeInsecureRequests: process.env.FORCE_HTTPS === '1' ? [] : null
       }
     }
   })
@@ -65,7 +67,7 @@ const writeLimiter = rateLimit({
 });
 
 app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'ONBORDS 2.0', timestamp: new Date().toISOString() });
+  res.json({ status: 'ok', service: 'ONBOARDS', timestamp: new Date().toISOString() });
 });
 
 app.use('/api/auth', authLimiter, authRoutes);
@@ -73,6 +75,7 @@ app.use('/api', publicRoutes);
 app.use('/api', writeLimiter, bookingRoutes);
 app.use('/api/institute', instituteRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/analytics', analyticsRoutes);
 
 // Block predictable /admin routes completely
 app.get(['/admin', '/admin/', '/admin.html'], (_req, res) => {
@@ -91,6 +94,7 @@ app.get('/category', (_req, res) => res.sendFile(path.join(__dirname, 'public', 
 app.get('/institutes', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'institutes.html')));
 app.get('/terms', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'terms.html')));
 app.get('/privacy', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'privacy.html')));
+app.get('/unsubscribe', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'unsubscribe.html')));
 
 app.use(
   express.static(path.join(__dirname, 'public'), {
@@ -112,13 +116,13 @@ async function startServer() {
     await seedDatabase();
   }
   return app.listen(PORT, () => {
-    console.log(`ONBORDS 2.0 server running at http://localhost:${PORT}`);
+    console.log(`ONBOARDS server running at http://localhost:${PORT}`);
   });
 }
 
 if (require.main === module) {
   startServer().catch((err) => {
-    console.error('Failed to start ONBORDS 2.0 server:', err);
+    console.error('Failed to start ONBOARDS server:', err);
     process.exit(1);
   });
 }

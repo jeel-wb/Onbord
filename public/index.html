@@ -1,388 +1,586 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONBORDS — Book &amp; Discover Learning Across Ahmedabad</title>
-<meta name="description" content="Discover and book Tuition, Skill Courses, Workshops, Educational Institutes, and Study Libraries across 66 Ahmedabad localities.">
-<meta property="og:title" content="ONBORDS — Hyper-Local Education Discovery & Booking in Ahmedabad">
-<meta property="og:description" content="Explore 5 curated learning streams and 66 Ahmedabad localities with instant booking and institute management.">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
-<link rel="stylesheet" href="assets/css/site.css">
-<script>document.documentElement.classList.add('js');</script>
-<script>
-  try{if(!sessionStorage.getItem('onbord-intro'))document.documentElement.classList.add('intro');}catch(e){}
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONBOARDS — Discover Education &amp; Events Across Ahmedabad</title>
+  <meta name="description" content="Find and book verified Institutions, Tuitions, Skill Courses, Workshops, Libraries, Hackathons, and Seminars across 66 Ahmedabad localities on ONBOARDS.">
+  <link rel="icon" type="image/png" href="assets/icons/onbord-logo.png">
+  <link rel="stylesheet" href="assets/css/janeb-onboards.css">
 </head>
-<body>
-<a class="skip" href="#main-content">Skip to main content</a>
+<body class="jb-body">
 
-<div class="loader" aria-hidden="true">
-  <div class="loader-inner">
-    <div class="loader-brand">
-      <img class="loader-logo" src="assets/icons/onbord-logo.png" alt="" width="114" height="76">
-      <div class="loader-text-group">
-        <div class="loader-stamp"><span class="wordmark">ONBORDS <i>•</i> AHM</span></div>
-        <p class="loader-sub">Where your story begins • Ahmedabad, Gujarat</p>
+  <!-- Minimal Sticky Utility Bar (Fast Access to Brand, Portals & Listing) -->
+  <header class="jb-topbar" id="bms-header">
+    <div class="jb-topbar__inner">
+      <a class="jb-brand" href="index.html" aria-label="ONBOARDS Home">
+        <img src="assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+        <span>ONBOARDS</span>
+      </a>
+      <div class="jb-topbar__actions">
+        <a class="jb-pill-link jb-hide-sm" href="category.html?category=education">Education</a>
+        <a class="jb-pill-link jb-hide-sm" href="category.html?category=events">Events</a>
+        <a class="jb-pill-link jb-hide-sm" href="institutes.html">Institutes</a>
+        <a class="jb-pill-link jb-hide-sm" href="institute-login.html">+ List Institute</a>
+        <a class="jb-pill-link jb-pill-link--primary" id="jb-account-btn" href="account-type.html">Sign In</a>
       </div>
     </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- 1. WIND-SWITCH HERO + WAVING HEADLINE + FLOATING PINWHEELS + DISCOVERY SEARCH -->
+    <section class="jb-hero" id="jb-hero" data-wind-state="off" aria-label="ONBOARDS Ahmedabad Discovery Hero">
+      <div class="jb-pinwheel-bg" aria-hidden="true">
+        <svg class="jb-pinwheel jb-pinwheel--1" viewBox="0 0 120 120" fill="none">
+          <g stroke="currentColor" stroke-width="1.5">
+            <path d="M60 12 C74 26, 74 46, 60 60 C46 46, 46 26, 60 12 Z"/>
+            <path d="M108 60 C94 74, 74 74, 60 60 C74 46, 94 46, 108 60 Z"/>
+            <path d="M60 108 C46 94, 46 74, 60 60 C74 74, 74 94, 60 108 Z"/>
+            <path d="M12 60 C26 46, 46 46, 60 60 C46 74, 26 74, 12 60 Z"/>
+            <circle cx="60" cy="60" r="6" fill="currentColor"/>
+          </g>
+        </svg>
+        <svg class="jb-pinwheel jb-pinwheel--2" viewBox="0 0 120 120" fill="none">
+          <g stroke="currentColor" stroke-width="1.4">
+            <path d="M60 8 C76 24, 76 44, 60 60 C44 44, 44 24, 60 8 Z"/>
+            <path d="M112 60 C96 76, 76 76, 60 60 C76 44, 96 44, 112 60 Z"/>
+            <path d="M60 112 C44 96, 44 76, 60 60 C76 76, 76 96, 60 112 Z"/>
+            <path d="M8 60 C24 44, 44 44, 60 60 C44 76, 24 76, 8 60 Z"/>
+            <circle cx="60" cy="60" r="5" fill="currentColor"/>
+          </g>
+        </svg>
+        <svg class="jb-pinwheel jb-pinwheel--3" viewBox="0 0 120 120" fill="none">
+          <g stroke="currentColor" stroke-width="1.5">
+            <path d="M60 16 C72 28, 72 48, 60 60 C48 48, 48 28, 60 16 Z"/>
+            <path d="M104 60 C92 72, 72 72, 60 60 C72 48, 92 48, 104 60 Z"/>
+            <path d="M60 104 C48 92, 48 72, 60 60 C72 72, 72 92, 60 104 Z"/>
+            <path d="M16 60 C28 48, 48 48, 60 60 C48 72, 28 72, 16 60 Z"/>
+          </g>
+        </svg>
+        <svg class="jb-pinwheel jb-pinwheel--4" viewBox="0 0 120 120" fill="none">
+          <g stroke="currentColor" stroke-width="1.5">
+            <path d="M60 16 C72 28, 72 48, 60 60 C48 48, 48 28, 60 16 Z"/>
+            <path d="M104 60 C92 72, 72 72, 60 60 C72 48, 92 48, 104 60 Z"/>
+            <path d="M60 104 C48 92, 48 72, 60 60 C72 72, 72 92, 60 104 Z"/>
+            <path d="M16 60 C28 48, 48 48, 60 60 C48 72, 28 72, 16 60 Z"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="jb-wrap jb-hero__inner">
+        <div class="jb-identity-pill">
+          <span class="jb-identity-pill__avatar">
+            <img src="assets/icons/onbord-logo.png" alt="ONBOARDS badge">
+          </span>
+          <div class="jb-identity-pill__meta">
+            <div class="jb-identity-pill__name">
+              <span class="jb-status-dot" aria-hidden="true"></span>
+              <span>ONBOARDS Ahmedabad</span>
+            </div>
+            <div class="jb-identity-pill__role">66 Localities &bull; Education &amp; Live Events</div>
+          </div>
+        </div>
+
+        <div class="jb-wind-cue">
+          <span class="jb-hand">flip it on &amp; let the wind in</span>
+          <svg width="26" height="22" viewBox="0 0 26 22" fill="none" aria-hidden="true">
+            <path d="M2 3 C11 3, 18 8, 19 18 M14 14 L19 19 L23 13" stroke="#235347" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1 class="jb-hero-title">
+          <span class="jb-hero-row">
+            <span class="jb-wave-word jb-wave-word--1">Discover</span>
+            <button type="button" class="jb-wind-switch" id="jb-wind-switch" role="switch" aria-checked="false" aria-label="Toggle wind motion in hero">
+              <span class="jb-wind-switch__knob"><span class="jb-wind-switch__dot"></span></span>
+            </button>
+            <span class="jb-wave-word jb-wave-word--2 jb-wave-word--bold">Local</span>
+          </span>
+          <span class="jb-hero-row">
+            <span class="jb-wave-word jb-wave-word--3">Pure</span>
+            <span class="jb-mascot" id="jb-mascot" aria-hidden="true">
+              <span class="jb-mascot__eye"><span class="jb-mascot__pupil"></span></span>
+              <span class="jb-mascot__eye"><span class="jb-mascot__pupil"></span></span>
+            </span>
+            <span class="jb-wave-word jb-wave-word--4 jb-wave-word--bold">Learning</span>
+          </span>
+        </h1>
+
+        <div class="jb-search-shell">
+          <form class="jb-search-form" id="jb-search-form" role="search" aria-label="Search Ahmedabad education and events">
+            <input type="search" id="jb-search-input" placeholder="Search Tuitions, Skill Courses, Institutes, Workshops, Libraries..." autocomplete="off">
+            <select id="jb-locality-select" aria-label="Filter by Ahmedabad locality">
+              <option value="">All 66 Localities</option>
+              <option value="Navrangpura">Navrangpura</option>
+              <option value="Satellite">Satellite</option>
+              <option value="Vastrapur">Vastrapur</option>
+              <option value="Bopal">Bopal</option>
+              <option value="Prahladnagar">Prahladnagar</option>
+              <option value="Maninagar">Maninagar</option>
+              <option value="CG Road">CG Road</option>
+              <option value="SG Highway">SG Highway</option>
+              <option value="Bodakdev">Bodakdev</option>
+              <option value="Thaltej">Thaltej</option>
+            </select>
+            <button type="submit" class="jb-search-btn">Explore &rarr;</button>
+          </form>
+        </div>
+
+        <p class="jb-hero-sub">Keep scrolling &mdash; every batch, seat count, and event across Ahmedabad is verified before you book.</p>
+
+        <div class="jb-hero-quick">
+          <a class="jb-pill-link" href="category.html?category=education">Education &bull; Institutes, Tuition &amp; Courses</a>
+          <a class="jb-pill-link" href="category.html?category=events">Events &bull; Workshops, Libraries &amp; Hackathons</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LOCALITY MARQUEE TICKER -->
+    <section class="jb-marquee-band" aria-label="Ahmedabad neighbourhoods covered">
+      <p class="jb-marquee-label">ACROSS 66 AHMEDABAD NEIGHBOURHOODS</p>
+      <div class="jb-marquee-viewport">
+        <div class="jb-marquee-track" id="jb-marquee-track">
+          <div class="jb-marquee-set" style="display:flex;align-items:center;gap:28px;flex-shrink:0;">
+            <a class="jb-marquee-item" href="category.html?locality=Navrangpura">Navrangpura <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=Satellite">Satellite <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=Vastrapur">Vastrapur <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=Bopal">Bopal <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=Prahladnagar">Prahladnagar <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=Maninagar">Maninagar <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=CG%20Road">CG Road <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=SG%20Highway">SG Highway <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=Bodakdev">Bodakdev <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+            <a class="jb-marquee-item" href="category.html?locality=Thaltej">Thaltej <span class="jb-marquee-sep" aria-hidden="true">*</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED LISTINGS (EDUCATION & EVENTS — 2-COLUMN WHITE-FRAMED CARDS) -->
+    <section class="jb-section" id="jb-work" aria-labelledby="jb-work-heading">
+      <div class="jb-wrap">
+        <div class="jb-section-head">
+          <div>
+            <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Selected Listings</span>
+            <h2 class="jb-h2" id="jb-work-heading">Education &amp; <strong>Events.</strong></h2>
+            <p class="jb-lead">Verified Ahmedabad batches, weekend workshops, study libraries, and seminars ready for instant seat booking.</p>
+          </div>
+          <div class="jb-filter-pills" role="tablist" aria-label="Filter selected listings">
+            <button type="button" class="jb-filter-btn is-active" data-jb-filter="all">All</button>
+            <button type="button" class="jb-filter-btn" data-jb-filter="education">Education</button>
+            <button type="button" class="jb-filter-btn" data-jb-filter="events">Events</button>
+          </div>
+        </div>
+
+        <div class="jb-work-grid" id="jb-work-grid">
+          <a class="jb-work-card" href="category.html?category=education">
+            <div class="jb-work-card__media">
+              <img src="assets/images/forest-education-studio.webp" alt="Verified Education Studio in Ahmedabad">
+              <span class="jb-glass-tag">Education &bull; Institution &amp; Courses</span>
+            </div>
+            <div class="jb-work-card__body">
+              <div>
+                <h3 class="jb-work-card__title">Verified Tuition &amp; Skill Courses</h3>
+                <p class="jb-work-card__meta">Navrangpura &bull; Satellite &bull; Bopal</p>
+              </div>
+              <span class="jb-arrow-btn" aria-hidden="true">&#8599;</span>
+            </div>
+          </a>
+          <a class="jb-work-card" href="category.html?category=events">
+            <div class="jb-work-card__media">
+              <img src="assets/images/forest-events-workshop.webp" alt="Ahmedabad Weekend Workshop & Hackathon">
+              <span class="jb-glass-tag">Events &bull; Workshop &amp; Seminar</span>
+            </div>
+            <div class="jb-work-card__body">
+              <div>
+                <h3 class="jb-work-card__title">Weekend Workshops &amp; Hackathons</h3>
+                <p class="jb-work-card__meta">Vastrapur &bull; SG Highway &bull; CG Road</p>
+              </div>
+              <span class="jb-arrow-btn" aria-hidden="true">&#8599;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROCESS — 5-STEP BOOKING JOURNEY (Discover → Availability → Select → Sign In → Confirm) -->
+    <section class="jb-section jb-section--soft" id="jb-process" aria-labelledby="jb-process-heading">
+      <div class="jb-wrap">
+        <div class="jb-process-grid">
+          <div class="jb-sticky-col">
+            <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Process</span>
+            <h2 class="jb-h2" id="jb-process-heading">Five steps from <strong>search to seat.</strong></h2>
+            <p class="jb-lead">Every reservation follows one transparent, age-safe booking flow synced live with institutes.</p>
+
+            <div class="jb-process-preview" aria-live="polite">
+              <div class="jb-process-preview__step" id="jb-proc-step">01 / 05 &bull; DISCOVER</div>
+              <h3 class="jb-process-preview__title" id="jb-proc-title">Filter 66 Ahmedabad Localities</h3>
+              <p class="jb-process-preview__desc" id="jb-proc-desc">Search verified Education programs and live Events near your neighbourhood.</p>
+              <div class="jb-process-bar"><div class="jb-process-bar__fill" id="jb-proc-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="jb-process-steps">
+            <button type="button" class="jb-step-card is-active" data-jb-step="0" aria-pressed="true">
+              <span class="jb-step-num">01</span>
+              <div>
+                <h3>Discover</h3>
+                <p>Explore verified Education (Institutes, Tuitions, Skill Courses) and Events (Workshops, Libraries, Hackathons, Seminars) by locality.</p>
+              </div>
+            </button>
+            <button type="button" class="jb-step-card" data-jb-step="1" aria-pressed="false">
+              <span class="jb-step-num">02</span>
+              <div>
+                <h3>Availability</h3>
+                <p>Check live batch dates, timings, fees, and real-time remaining seats before committing.</p>
+              </div>
+            </button>
+            <button type="button" class="jb-step-card" data-jb-step="2" aria-pressed="false">
+              <span class="jb-step-num">03</span>
+              <div>
+                <h3>Select</h3>
+                <p>Choose your preferred slot, demo class, or event pass with transparent fee breakdown.</p>
+              </div>
+            </button>
+            <button type="button" class="jb-step-card" data-jb-step="3" aria-pressed="false">
+              <span class="jb-step-num">04</span>
+              <div>
+                <h3>Sign In</h3>
+                <p>Authenticate via your Student account with built-in under-18 guardian verification when required.</p>
+              </div>
+            </button>
+            <button type="button" class="jb-step-card" data-jb-step="4" aria-pressed="false">
+              <span class="jb-step-num">05</span>
+              <div>
+                <h3>Confirm</h3>
+                <p>Lock your seat conflict-free and track live confirmation status inside your Student Portal.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SERVICES — SCROLL-STACKED STICKY CARDS (Education & Events) -->
+    <section class="jb-section" id="jb-services" aria-labelledby="jb-services-heading">
+      <div class="jb-wrap">
+        <div class="jb-services-grid">
+          <div class="jb-sticky-col">
+            <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Services</span>
+            <h2 class="jb-h2" id="jb-services-heading">What you can <strong>book.</strong></h2>
+            <p class="jb-lead">Two clear pillars organize every verified classroom, coaching batch, and live event across Ahmedabad.</p>
+            <p class="jb-hand" style="margin-top:16px;">keep scrolling, they stack &darr;</p>
+          </div>
+
+          <div class="jb-stack-col">
+            <article class="jb-stack-card" style="--stack-i:0;">
+              <img class="jb-stack-card__img" src="assets/images/forest-education-studio.webp" alt="Education — Institute, Tuition, and Skill Courses" loading="lazy">
+              <div class="jb-stack-card__head">
+                <h3>Education</h3>
+                <a class="jb-pill-link jb-pill-link--primary" href="category.html?category=education">Browse Education &rarr;</a>
+              </div>
+              <p>Structured academic and career learning with verified schedules, transparent fees, and demo-class booking.</p>
+              <div class="jb-chip-row">
+                <a class="jb-chip" href="category.html?id=institution">Institute</a>
+                <a class="jb-chip" href="category.html?id=tuition">Tuition</a>
+                <a class="jb-chip" href="category.html?id=course">Skill Courses</a>
+              </div>
+            </article>
+
+            <article class="jb-stack-card" style="--stack-i:1;">
+              <img class="jb-stack-card__img" src="assets/images/forest-events-workshop.webp" alt="Events — Workshop, Library, Hackathon, and Seminar" loading="lazy">
+              <div class="jb-stack-card__head">
+                <h3>Events</h3>
+                <a class="jb-pill-link jb-pill-link--primary" href="category.html?category=events">Browse Events &rarr;</a>
+              </div>
+              <p>Hands-on weekend labs, quiet reading-room passes, student hackathons, and campus seminars near you.</p>
+              <div class="jb-chip-row">
+                <a class="jb-chip" href="category.html?category=events&sub=workshop">Workshop</a>
+                <a class="jb-chip" href="category.html?category=events&sub=library">Library</a>
+                <a class="jb-chip" href="category.html?category=events&sub=hackathon">Hackathon</a>
+                <a class="jb-chip" href="category.html?category=events&sub=seminar">Seminar</a>
+              </div>
+            </article>
+
+            <article class="jb-stack-card" style="--stack-i:2;">
+              <img class="jb-stack-card__img" src="assets/images/forest-weekend-poster.webp" alt="Featured Weekend Robotics & STEM Workshop" loading="lazy">
+              <div class="jb-stack-card__head">
+                <h3>Featured Weekend Lab</h3>
+                <a class="jb-pill-link" href="institutes.html">Partner Institutes &rarr;</a>
+              </div>
+              <p>Every partner institute publishes verified seats directly from their portal with admin moderation and live status updates.</p>
+              <div class="jb-chip-row">
+                <span class="jb-chip">Live Seat Lock</span>
+                <span class="jb-chip">Guardian Consent Gate</span>
+                <span class="jb-chip">Instant Reference</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 3D FEATURE BENTO GRID (Platform Benefits) -->
+    <section class="jb-section jb-section--soft" id="jb-benefits" aria-labelledby="jb-benefits-heading">
+      <div class="jb-wrap">
+        <div class="jb-section-head">
+          <div>
+            <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Platform Benefits</span>
+            <h2 class="jb-h2" id="jb-benefits-heading">Why learners use <strong>ONBOARDS.</strong></h2>
+          </div>
+        </div>
+
+        <div class="jb-bento-grid">
+          <div class="jb-bento-card">
+            <img class="jb-bento-card__bg" src="assets/images/hero-campus.webp" alt="" loading="lazy">
+            <div class="jb-bento-card__content">
+              <span class="jb-bento-card__kicker">Hyper-Local</span>
+              <h3><strong>66 localities</strong> across Ahmedabad indexed.</h3>
+            </div>
+          </div>
+
+          <div class="jb-bento-card">
+            <img class="jb-bento-card__bg" src="assets/images/photo-coding-bootcamp.webp" alt="" loading="lazy">
+            <div class="jb-bento-card__content">
+              <span class="jb-bento-card__kicker">Direct Sync</span>
+              <h3><strong>Real-time</strong> seat lock &amp; instant status.</h3>
+            </div>
+          </div>
+
+          <div class="jb-bento-card jb-bento-card--tall">
+            <img class="jb-bento-card__bg" src="assets/images/forest-education-studio.webp" alt="" loading="lazy">
+            <div class="jb-bento-card__content">
+              <span class="jb-bento-card__kicker">Privacy &amp; Safety</span>
+              <h3><strong>Age-aware</strong> guardian consent built into checkout.</h3>
+            </div>
+          </div>
+
+          <div class="jb-bento-card">
+            <img class="jb-bento-card__bg" src="assets/images/photo-library-reading.webp" alt="" loading="lazy">
+            <div class="jb-bento-card__content">
+              <span class="jb-bento-card__kicker">Two Pillars</span>
+              <h3><strong>Education &amp; Events</strong> cleanly structured.</h3>
+            </div>
+          </div>
+
+          <div class="jb-bento-card">
+            <img class="jb-bento-card__bg" src="assets/images/photo-robotics-workshop.webp" alt="" loading="lazy">
+            <div class="jb-bento-card__content">
+              <span class="jb-bento-card__kicker">Portals</span>
+              <h3><strong>Student, Institute &amp; Admin</strong> synced live.</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ANIMATED FALLING-TILES TUNNEL (LOCALITY DISCOVERY) -->
+    <section class="jb-tunnel-section" id="jb-tunnel-section" aria-labelledby="jb-tunnel-heading">
+      <div class="jb-wrap">
+        <div style="text-align:center;">
+          <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Locality Tunnel</span>
+          <h2 class="jb-h2" id="jb-tunnel-heading">Start with <strong>your neighbourhood.</strong></h2>
+          <p class="jb-lead" style="margin:0 auto;">Pick your Ahmedabad zone to view verified Education batches and upcoming Events close to home.</p>
+        </div>
+
+        <div class="jb-tunnel-stage">
+          <div class="jb-tunnel-grid" id="jb-tunnel-grid">
+            <a class="jb-tunnel-tile" href="category.html?locality=Navrangpura"><span class="jb-tunnel-tile__zone">Central West</span><span class="jb-tunnel-tile__name">Navrangpura &rarr;</span></a>
+            <a class="jb-tunnel-tile" href="category.html?locality=Satellite"><span class="jb-tunnel-tile__zone">West Hub</span><span class="jb-tunnel-tile__name">Satellite &rarr;</span></a>
+            <a class="jb-tunnel-tile" href="category.html?locality=Vastrapur"><span class="jb-tunnel-tile__zone">Campus Belt</span><span class="jb-tunnel-tile__name">Vastrapur &rarr;</span></a>
+            <a class="jb-tunnel-tile" href="category.html?locality=Bopal"><span class="jb-tunnel-tile__zone">West Growth</span><span class="jb-tunnel-tile__name">Bopal &rarr;</span></a>
+            <a class="jb-tunnel-tile" href="category.html?locality=Prahladnagar"><span class="jb-tunnel-tile__zone">Tech Corridor</span><span class="jb-tunnel-tile__name">Prahladnagar &rarr;</span></a>
+            <a class="jb-tunnel-tile" href="category.html?locality=Maninagar"><span class="jb-tunnel-tile__zone">East Core</span><span class="jb-tunnel-tile__name">Maninagar &rarr;</span></a>
+            <a class="jb-tunnel-tile" href="category.html?locality=CG%20Road"><span class="jb-tunnel-tile__zone">City Center</span><span class="jb-tunnel-tile__name">CG Road &rarr;</span></a>
+            <a class="jb-tunnel-tile" href="category.html?locality=SG%20Highway"><span class="jb-tunnel-tile__zone">University Zone</span><span class="jb-tunnel-tile__name">SG Highway &rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. COUNTER-ROTATING DUAL 3D ORBS + FEATURED PATHS -->
+    <section class="jb-wheel-band" id="jb-wheel-section" aria-labelledby="jb-wheel-heading">
+      <div class="jb-orb jb-orb--left" id="jb-orb-left" aria-hidden="true">
+        <img src="assets/images/janeb-orb-forest.webp" alt="">
+      </div>
+      <div class="jb-orb jb-orb--right" id="jb-orb-right" aria-hidden="true">
+        <img src="assets/images/janeb-orb-forest.webp" alt="">
+      </div>
+
+      <div class="jb-wrap">
+        <div style="text-align:center;margin-bottom:40px;position:relative;z-index:2;">
+          <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Featured Paths</span>
+          <h2 class="jb-h2" id="jb-wheel-heading">Choose your <strong>track.</strong></h2>
+        </div>
+
+        <div class="jb-wheel-stack">
+          <article class="jb-wheel-tier is-focused">
+            <span class="jb-wheel-tier__kicker">Track 01 &bull; Learners</span>
+            <h3>Education Programs</h3>
+            <p>Compare verified Institutions, small-batch Tuitions, and career Skill Courses across Ahmedabad with free demo slots.</p>
+            <a class="jb-pill-link jb-pill-link--primary" href="category.html?category=education">Explore Education &rarr;</a>
+          </article>
+
+          <article class="jb-wheel-tier">
+            <span class="jb-wheel-tier__kicker">Track 02 &bull; Live Experiences</span>
+            <h3>Workshops, Libraries &amp; Events</h3>
+            <p>Book hands-on robotics workshops, quiet AC reading desks, weekend hackathons, and campus seminars in seconds.</p>
+            <a class="jb-pill-link jb-pill-link--primary" href="category.html?category=events">Explore Events &rarr;</a>
+          </article>
+
+          <article class="jb-wheel-tier">
+            <span class="jb-wheel-tier__kicker">Track 03 &bull; Educators</span>
+            <h3>List Your Institute</h3>
+            <p>Publish verified batches, manage seat capacities, confirm student bookings, and track analytics from your Institute Portal.</p>
+            <a class="jb-pill-link" href="institute-login.html">Open Institute Portal &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ ACCORDION -->
+    <section class="jb-section" id="jb-faq" aria-labelledby="jb-faq-heading">
+      <div class="jb-wrap">
+        <div style="text-align:center;margin-bottom:40px;">
+          <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> FAQ</span>
+          <h2 class="jb-h2" id="jb-faq-heading">Questions, <strong>answered.</strong></h2>
+        </div>
+
+        <div class="jb-faq-list">
+          <div class="jb-faq-item">
+            <button type="button" class="jb-faq-trigger" aria-expanded="false">
+              <span>How do I book a tuition batch, course, or workshop on ONBOARDS?</span>
+              <span class="jb-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="jb-faq-panel"><p>Search by locality or category, open any verified listing, check live open seats, sign in to your Student account, and confirm your booking for an instant reference pass.</p></div>
+          </div>
+          <div class="jb-faq-item">
+            <button type="button" class="jb-faq-trigger" aria-expanded="false">
+              <span>How does guardian consent work for learners under 18?</span>
+              <span class="jb-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="jb-faq-panel"><p>ONBOARDS verifies age server-side during signup. Learners under 18 complete a quick one-time guardian consent verification before seat checkout is unlocked.</p></div>
+          </div>
+          <div class="jb-faq-item">
+            <button type="button" class="jb-faq-trigger" aria-expanded="false">
+              <span>Are Institution, Tuition, and Skill Courses all under Education?</span>
+              <span class="jb-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="jb-faq-panel"><p>Yes. Education covers Institutions, Tuitions, and Skill Courses, while Events covers Workshops, Libraries, Hackathons, and Seminars.</p></div>
+          </div>
+          <div class="jb-faq-item">
+            <button type="button" class="jb-faq-trigger" aria-expanded="false">
+              <span>Can institutes manage batches and confirm bookings directly?</span>
+              <span class="jb-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="jb-faq-panel"><p>Yes. Approved partners sign in to the Institute Portal to publish batches, update seat counts, and confirm student bookings in real time.</p></div>
+          </div>
+          <div class="jb-faq-item">
+            <button type="button" class="jb-faq-trigger" aria-expanded="false">
+              <span>Which parts of Ahmedabad are covered?</span>
+              <span class="jb-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="jb-faq-panel"><p>ONBOARDS indexes 66 Ahmedabad localities including Navrangpura, Satellite, Vastrapur, Bopal, Prahladnagar, Maninagar, CG Road, SG Highway, Bodakdev, and Thaltej.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTACT / SUPPORT (OVERSIZED NEUMORPHIC PILL INPUT) -->
+    <section class="jb-contact-band" id="jb-contact" aria-labelledby="jb-contact-heading">
+      <div class="jb-wrap">
+        <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Support</span>
+        <h2 class="jb-h2" id="jb-contact-heading">Need help choosing? <strong>Let&rsquo;s talk.</strong></h2>
+        <p class="jb-lead" style="margin:0 auto;">Leave your email for our Ahmedabad student &amp; institute support desk.</p>
+
+        <div class="jb-contact-frame">
+          <form class="jb-contact-form" id="jb-contact-form">
+            <input type="email" id="jb-contact-email" placeholder="Your Email Address" aria-label="Your Email Address" required>
+            <button type="submit" class="jb-contact-submit" aria-label="Send email to ONBOARDS Support">
+              <span class="jb-status-dot" aria-hidden="true"></span>
+            </button>
+          </form>
+        </div>
+        <p class="jb-contact-status" id="jb-contact-status" role="status" aria-live="polite"></p>
+
+        <dl class="jb-contact-meta">
+          <div>
+            <dt>Support Email</dt>
+            <dd><a href="mailto:support@onboards.in">support@onboards.in</a></dd>
+          </div>
+          <div>
+            <dt>Based In</dt>
+            <dd>Ahmedabad, Gujarat (66 Localities)</dd>
+          </div>
+          <div>
+            <dt>Portals</dt>
+            <dd><a href="student-login.html">Student</a> &bull; <a href="institute-login.html">Institute</a> &bull; <a href="admin-login.html">Admin</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 11. DARK ROUNDED FOOTER CARD (#051F20) -->
+  <div class="jb-footer-wrap">
+    <footer class="jb-footer" aria-label="ONBOARDS Footer">
+      <div class="jb-footer__top">
+        <div>
+          <div class="jb-brand" style="color:#FFFFFF;">
+            <img src="assets/icons/onbord-logo.png" alt="ONBOARDS">
+            <span>ONBOARDS</span>
+          </div>
+          <p style="margin:14px 0 0;max-width:38ch;font-size:0.92rem;color:rgba(218,241,222,0.78);">
+            Verified Education programs and live Events across 66 Ahmedabad neighbourhoods &mdash; built for fast, safe seat booking.
+          </p>
+          <a class="jb-footer__email" href="mailto:support@onboards.in">support@onboards.in</a>
+        </div>
+
+        <div class="jb-footer__col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="category.html?category=education">Education</a></li>
+            <li><a href="category.html?category=events">Events</a></li>
+            <li><a href="institutes.html">Institutes Directory</a></li>
+            <li><a href="about.html">About ONBOARDS</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+          </ul>
+        </div>
+
+        <div class="jb-footer__col">
+          <h4>Portals &amp; Legal</h4>
+          <ul>
+            <li><a href="student-login.html">Student Login</a></li>
+            <li><a href="student-dashboard.html">Student Dashboard</a></li>
+            <li><a href="institute-login.html">Institute Login</a></li>
+            <li><a href="institute-dashboard.html">Institute Dashboard</a></li>
+            <li><a href="terms.html">Terms</a> &bull; <a href="privacy.html">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="jb-footer__wordmark" aria-hidden="true">ON<strong>BOARDS</strong></p>
+
+      <div class="jb-footer__bottom">
+        <span>&copy; 2026 ONBOARDS &mdash; Ahmedabad, Gujarat. All rights reserved.</span>
+        <a href="#jb-hero">Back to top &uarr;</a>
+      </div>
+    </footer>
   </div>
-</div>
 
-<!-- BookMyShow-Style Sticky ONBORDS Header -->
-<header class="bms-header" id="bms-header">
-  <div class="wrap bms-header__top">
-    <a class="bms-brand" href="index.html" aria-label="ONBORDS Home">
-      <img src="assets/icons/onbord-logo.png" alt="ONBORDS Official Logo" width="52" height="36">
-      <span class="wordmark">ONBORDS</span>
-    </a>
-
-    <form class="bms-search" id="bms-search-form" role="search" aria-label="Search education listings in Ahmedabad">
-      <svg class="bms-search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="search" id="bms-search-input" placeholder="Search for Tuitions, Skill Courses, Institutes, Events, or Localities..." autocomplete="off">
-      <div class="bms-suggestions" id="bms-search-suggestions" hidden></div>
-    </form>
-
-    <div class="bms-header__right">
-      <button type="button" class="bms-loc-btn" id="bms-locality-btn" aria-label="Select Ahmedabad locality">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span id="bms-locality-label">Ahmedabad (All 66)</span>
-        <span aria-hidden="true">&#9662;</span>
-      </button>
-      <div id="bms-header-auth" class="bms-header__auth">
-        <a href="student-login.html" class="btn btn-sm btn-ghost">Sign In</a>
-        <a href="account-type.html" class="btn btn-sm">Sign Up</a>
-      </div>
-      <button class="pill-menu bms-menu-btn" type="button" aria-expanded="false" aria-controls="overlay" aria-label="Open navigation menu">
-        <span class="burger" aria-hidden="true"><i></i><i></i></span>
-      </button>
-    </div>
-  </div>
-
-  <nav class="bms-subnav" aria-label="Categories & Quick Links">
-    <div class="wrap bms-subnav__inner">
-      <div class="bms-subnav__links">
-        <a href="category.html?id=tuition">Tuition</a>
-        <a href="category.html?id=course">Courses</a>
-        <a href="category.html?id=event">Events</a>
-        <a href="category.html?id=institution">Institutions</a>
-        <a href="category.html?id=other">Other</a>
-        <a href="institutes.html">Institutes Directory</a>
-        <a href="#localities-section">Localities</a>
-      </div>
-      <div class="bms-subnav__links bms-subnav__links--meta">
-        <a href="institute-register.html">List Your Institute</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Support</a>
-</div>
-    </div>
+  <!-- PERSISTENT FLOATING BOTTOM PILL DOCK (JANEB SIGNATURE) -->
+  <nav class="jb-dock" aria-label="Quick section navigation">
+    <a class="jb-dock__mark" href="#jb-hero" aria-label="Back to top">OB</a>
+    <a class="jb-dock__link is-active" href="#jb-hero" data-dock-target="jb-hero"><span class="jb-dock__dot" aria-hidden="true"></span>Home</a>
+    <a class="jb-dock__link" href="#jb-work" data-dock-target="jb-work"><span class="jb-dock__dot" aria-hidden="true"></span>Listings</a>
+    <a class="jb-dock__link" href="#jb-services" data-dock-target="jb-services"><span class="jb-dock__dot" aria-hidden="true"></span>Services</a>
+    <a class="jb-dock__link" href="#jb-tunnel-section" data-dock-target="jb-tunnel-section"><span class="jb-dock__dot" aria-hidden="true"></span>Localities</a>
+    <a class="jb-dock__link" href="#jb-contact" data-dock-target="jb-contact"><span class="jb-dock__dot" aria-hidden="true"></span>Support</a>
   </nav>
-</header>
 
-<div class="overlay" id="overlay" hidden>
-  <div class="overlay-inner">
-    <nav class="overlay-nav" aria-label="Primary Navigation">
-      <a href="index.html" style="--i:0" data-img="assets/images/hero-campus.webp" aria-current="page">
-        <small>01</small><span>Home</span><em>Ahmedabad Discovery</em>
-      </a>
-      <a href="category.html?id=tuition" style="--i:1" data-img="assets/images/stream-tuition.webp">
-        <small>02</small><span>Tuition</span><em>School &amp; Board Coaching</em>
-      </a>
-      <a href="category.html?id=course" style="--i:2" data-img="assets/images/stream-course.webp">
-        <small>03</small><span>Courses</span><em>Skills &amp; Certifications</em>
-      </a>
-      <a href="category.html?id=event" style="--i:3" data-img="assets/images/stream-event.webp">
-        <small>04</small><span>Events</span><em>Workshops &amp; Seminars</em>
-      </a>
-      <a href="category.html?id=institution" style="--i:4" data-img="assets/images/stream-institution.webp">
-        <small>05</small><span>Institutions</span><em>Colleges &amp; Campuses</em>
-      </a>
-      <a href="institutes.html" style="--i:5" data-img="assets/images/stream-other.webp">
-        <small>06</small><span>Institutes Directory</span><em>Verified &amp; Partner Profiles</em>
-      </a>
-      <a href="student-dashboard.html" style="--i:6" data-img="assets/images/learning-studio.webp">
-        <small>07</small><span>Student Portal</span><em>Bookings &amp; Saved</em>
-      </a>
-      <a href="institute-dashboard.html" style="--i:7" data-img="assets/images/hero-campus.webp">
-        <small>08</small><span>Institute Portal</span><em>Manage Listings</em>
-      </a>
-</nav>
-    <div class="overlay-side">
-      <div class="overlay-img">
-        <img src="assets/images/hero-campus.webp" alt="ONBORDS Ahmedabad Preview">
-      </div>
-      <div class="overlay-info">
-        <span>Ahmedabad, Gujarat • 5 Streams • 66 Localities</span>
-        <button class="motion-btn" id="reduce-motion-btn" type="button" role="switch" aria-checked="false">Reduce Motion: Off</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<main id="main-content">
-
-  <!-- 1. Preserved ONBORDS Architectural 3D Hero -->
-  <section class="hero" data-trail data-trail-imgs="assets/images/hero-campus.webp,assets/images/stream-tuition.webp,assets/images/stream-course.webp,assets/images/stream-event.webp">
-    <img class="hero-backdrop" src="assets/images/hero-campus.webp" alt="" aria-hidden="true">
-    <div class="hero-scrim" aria-hidden="true"></div>
-
-    <div class="sticker hero-sticker" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M50 3l10 8 13-3 5 12 13 4-2 13 9 10-8 10 2 13-13 4-5 12-13-3-10 8-10-8-13 3-5-12-13-4 2-13-9-10 8-10-2-13 13-4 5-12 13 3z"/></svg>
-      <span>66 Areas<br>Ahmedabad</span>
-    </div>
-
-    <div class="wrap hero-inner">
-      <p class="label hero-label">Hyper-Local Education Discovery <i>•</i> Ahmedabad, Gujarat</p>
-      <h1 class="hero-title" data-split>
-        <span class="ln"><span>Every</span></span>
-        <span class="ln"><span>Learning</span></span>
-        <span class="ln"><span>Stream</span></span>
-        <span class="ln"><span>Near You</span></span>
-      </h1>
-      <p class="hero-sub">Discover and book verified Tuitions, Skill Courses, Workshops, Educational Institutes, and Study Spaces across 66 Ahmedabad neighbourhoods.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#categories-section">Explore Learning <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-ghost" href="institute-register.html">List Your Institute</a>
-      </div>
-      <div class="hero-3d-showcase" role="group" aria-label="Interactive 3D Stream Mode Switcher">
-        <span class="hero-3d-showcase__label">3D Scene Mode:</span>
-        <div class="hero-stream-pills">
-          <button type="button" class="hero-stream-pill is-active" data-3d-mode="All" aria-pressed="true">All Streams</button>
-          <button type="button" class="hero-stream-pill" data-3d-mode="Tuition" aria-pressed="false">Tuition</button>
-          <button type="button" class="hero-stream-pill" data-3d-mode="Course" aria-pressed="false">Course</button>
-          <button type="button" class="hero-stream-pill" data-3d-mode="Event" aria-pressed="false">Event</button>
-          <button type="button" class="hero-stream-pill" data-3d-mode="Institution" aria-pressed="false">Institution</button>
-          <button type="button" class="hero-stream-pill" data-3d-mode="Other" aria-pressed="false">Other</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>TUITION</span><i>•</i>
-        <span>COURSE</span><i>•</i>
-        <span>EVENT</span><i>•</i>
-        <span>INSTITUTION</span><i>•</i>
-        <span>OTHER</span><i>•</i>
-        <span>NAVRANGPURA • CG ROAD • SATELLITE • VASTRAPUR • BOPAL • MANINAGAR • PRAHLAD NAGAR</span><i>•</i>
-        <span>TUITION</span><i>•</i>
-        <span>COURSE</span><i>•</i>
-        <span>EVENT</span><i>•</i>
-        <span>INSTITUTION</span><i>•</i>
-        <span>OTHER</span><i>•</i>
-        <span>NAVRANGPURA • CG ROAD • SATELLITE • VASTRAPUR • BOPAL • MANINAGAR • PRAHLAD NAGAR</span><i>•</i>
-      </div>
-    </div>
-  </section>
-
-  <!-- 1B. BookMyShow-Style Featured Promo Banner Carousel -->
-  <section class="bms-carousel-section" aria-label="Featured Learning Highlights">
-    <div class="wrap">
-      <div class="bms-carousel" id="bms-hero-carousel" hidden>
-        <div class="bms-carousel__track"></div>
-        <button type="button" class="bms-carousel__arrow bms-carousel__arrow--prev" data-carousel-prev aria-label="Previous slide">&lsaquo;</button>
-        <button type="button" class="bms-carousel__arrow bms-carousel__arrow--next" data-carousel-next aria-label="Next slide">&rsaquo;</button>
-        <div class="bms-carousel__dots"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. 3D Scroll-Expanding Section -->
-  <section class="expand" data-expand aria-label="Area-First Discovery">
-    <div class="expand-sticky">
-      <div class="expand-media">
-        <img src="assets/images/hero-campus.webp" alt="ONBORDS Ahmedabad locality discovery overview">
-      </div>
-      <div class="expand-copy">
-        <p class="label" style="color:#F5C000">66 Ahmedabad Localities</p>
-        <h2 class="expand-big">Start With Your Area</h2>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. THIRD SECTION — CLEAN 5-CATEGORY NAVIGATION ONLY (No Database Dump) -->
-  <section class="categories-nav-section" id="categories-section" aria-labelledby="categories-heading">
-    <div class="wrap">
-      <div class="curated-shelves-head">
-        <div>
-          <p class="label">03 <i>•</i> Browse By Stream</p>
-          <h2 class="wide" id="categories-heading">Explore Five Learning Categories</h2>
-        </div>
-        <a class="link-arr" href="category.html">All Categories &rarr;</a>
-      </div>
-
-      <div class="bms-categories-grid">
-        <a class="bms-cat-card" href="category.html?id=tuition" data-cat-id="tuition">
-          <div class="bms-cat-card__icon"><img src="assets/icons/tuition.svg" alt="" width="28" height="28"></div>
-          <span class="bms-cat-card__kicker">Category 01</span>
-          <h3>TUITION</h3>
-          <p>School, Board &amp; Competitive Coaching</p>
-          <span class="bms-cat-card__go">Explore Tuition &rarr;</span>
-        </a>
-
-        <a class="bms-cat-card" href="category.html?id=course" data-cat-id="course">
-          <div class="bms-cat-card__icon"><img src="assets/icons/course.svg" alt="" width="28" height="28"></div>
-          <span class="bms-cat-card__kicker">Category 02</span>
-          <h3>COURSE</h3>
-          <p>Skill Bootcamps, Coding &amp; Languages</p>
-          <span class="bms-cat-card__go">Explore Courses &rarr;</span>
-        </a>
-
-        <a class="bms-cat-card" href="category.html?id=event" data-cat-id="event">
-          <div class="bms-cat-card__icon"><img src="assets/icons/event.svg" alt="" width="28" height="28"></div>
-          <span class="bms-cat-card__kicker">Category 03</span>
-          <h3>EVENT</h3>
-          <p>Workshops, Seminars &amp; Education Fairs</p>
-          <span class="bms-cat-card__go">Explore Events &rarr;</span>
-        </a>
-
-        <a class="bms-cat-card" href="category.html?id=institution" data-cat-id="institution">
-          <div class="bms-cat-card__icon"><img src="assets/icons/institution.svg" alt="" width="28" height="28"></div>
-          <span class="bms-cat-card__kicker">Category 04</span>
-          <h3>INSTITUTION</h3>
-          <p>Colleges, Schools &amp; Campuses</p>
-          <span class="bms-cat-card__go">Explore Institutions &rarr;</span>
-        </a>
-
-        <a class="bms-cat-card" href="category.html?id=other" data-cat-id="other">
-          <div class="bms-cat-card__icon"><img src="assets/icons/other.svg" alt="" width="28" height="28"></div>
-          <span class="bms-cat-card__kicker">Category 05</span>
-          <h3>OTHER</h3>
-          <p>Libraries, Study Halls &amp; Counselling</p>
-          <span class="bms-cat-card__go">Explore Other &rarr;</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. BookMyShow-Style Horizontal Recommendation Shelves (API-Backed) -->
-  <section class="curated-shelves-section" id="shelves-section" aria-label="Curated Learning Recommendations">
-    <div class="wrap">
-      <div id="bms-recent-rail"></div>
-      <div id="bms-shelves-container"></div>
-      <div id="bms-institutes-rail"></div>
-    </div>
-  </section>
-
-  <!-- 5. Locality Discovery Across 66 Ahmedabad Neighbourhoods -->
-  <section class="localities-section" id="localities-section" aria-labelledby="localities-heading">
-    <div class="wrap">
-      <div class="localities-head">
-        <div>
-          <p class="label">05 <i>•</i> Locality Discovery</p>
-          <h2 class="wide" id="localities-heading">Discover Learning Near Your Neighbourhood</h2>
-        </div>
-        <input type="search" id="bms-locality-quick-search" class="bms-loc-filter-input" placeholder="Filter 66 Ahmedabad localities or PIN..." aria-label="Filter Ahmedabad localities">
-      </div>
-      <div class="localities-grid" id="bms-localities-grid"></div>
-    </div>
-  </section>
-
-  <!-- 6. Partner Network & Onboarding CTA -->
-  <section class="partner-cta" aria-labelledby="partner-cta-heading">
-    <div class="wrap">
-      <div class="partner-cta__card">
-        <div class="partner-cta__copy">
-          <p class="label">Partner With ONBORDS <i>•</i> Ahmedabad</p>
-          <h2 class="wide" id="partner-cta-heading">List Your Institute, Tuition, or Workshop on ONBORDS</h2>
-          <p>Reach students and parents across 66 Ahmedabad localities with batch booking, enquiry tracking, and verified partner badges.</p>
-        </div>
-        <div class="partner-cta__actions">
-          <a class="btn" href="institute-register.html">Register Institute &rarr;</a>
-          <a class="btn btn-ghost" href="student-dashboard.html">Student Portal</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. FAQ Accordion -->
-  <section class="faq-section" id="faq-section" aria-labelledby="faq-heading">
-    <div class="wrap">
-      <div class="faq-head">
-        <p class="label">06 <i>•</i> Platform Guide</p>
-        <h2 class="wide" id="faq-heading">Frequently Asked Questions</h2>
-      </div>
-      <div class="faq-list">
-        <div class="faq-item">
-          <button type="button" class="faq-trigger" data-faq-toggle aria-expanded="false" aria-controls="faq-panel-1">
-            <span>How do I book a tuition batch, course, or workshop on ONBORDS?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-panel" id="faq-panel-1" hidden>
-            <p>Choose a category or locality, open any listing detail page, select your preferred batch and date, and submit your booking request to receive a confirmation reference tracked in your Student Portal.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger" data-faq-toggle aria-expanded="false" aria-controls="faq-panel-2">
-            <span>How are institute-submitted listings verified and published?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-panel" id="faq-panel-2" hidden>
-            <p>Institutes submit new listings from their Institute Dashboard as Pending. Platform administrators review and approve submissions from the Admin Console before they appear publicly.</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-trigger" data-faq-toggle aria-expanded="false" aria-controls="faq-panel-3">
-            <span>How can I distinguish sample demo listings from verified partners?</span>
-            <span class="faq-icon" aria-hidden="true">+</span>
-          </button>
-          <div class="faq-panel" id="faq-panel-3" hidden>
-            <p>Sample demonstration records carry a clear "Sample Demo Listing" badge, while approved partner institutions display a "Verified Partner" badge and genuine user reviews.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="foot">
-  <div class="foot-grid">
-    <div>
-      <span class="wordmark">ONBORDS <i>•</i> AHM</span>
-      <p style="margin-top:10px;color:var(--text-secondary);font-size:.9rem;">Where your story begins — Book &amp; discover education across 66 Ahmedabad localities.</p>
-    </div>
-    <div>
-      <p class="label">Discover</p>
-      <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;">
-        <li><a href="category.html?id=tuition">Tuition</a></li>
-        <li><a href="category.html?id=course">Courses</a></li>
-        <li><a href="category.html?id=event">Events</a></li>
-        <li><a href="category.html?id=institution">Institutions</a></li>
-        <li><a href="institutes.html">Institutes Directory</a></li>
-      </ul>
-    </div>
-    <div>
-      <p class="label">Portals &amp; Legal</p>
-      <ul style="list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px;">
-        <li><a href="student-login.html">Student Login</a></li>
-        <li><a href="student-dashboard.html">Student Dashboard</a></li>
-        <li><a href="institute-login.html">Institute Login</a></li>
-        <li><a href="institute-dashboard.html">Institute Dashboard</a></li>
-        <li>
-</li>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap foot-bottom" style="padding-block:20px;">
-    <p>&copy; 2026 ONBORDS — Ahmedabad, Gujarat.</p>
-    <p><a href="about.html">About</a> &bull; <a href="contact.html">Contact</a> &bull; <a href="terms.html">Terms</a> &bull; <a href="privacy.html">Privacy</a></p>
-  </div>
-</footer>
-
-<script src="assets/js/lenis.min.js"></script>
-<script defer src="assets/js/site.js"></script>
-<script defer src="js/data.js"></script>
-<script defer src="js/api.js"></script>
-<script defer src="js/components.js"></script>
-<script defer src="js/onbord-3d.js"></script>
-<script defer src="js/animations/motion-core.js"></script>
-<script defer src="js/animations/scroll-animations.js"></script>
-<script defer src="js/animations/card-effects.js"></script>
-<script defer src="js/animations/interaction-effects.js"></script>
-<script defer src="js/home.js"></script>
-<script defer src="js/main.js"></script>
-<script defer src="js/chatbot.js"></script>
+  <script src="js/janeb-experience.js" defer></script>
+  <script src="js/smooth-transitions.js" defer></script>
 </body>
 </html>

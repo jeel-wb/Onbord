@@ -1,5 +1,5 @@
 /**
- * ONBORDS — Trilingual AI Discovery Assistant Chatbot (js/chatbot.js)
+ * ONBOARDS — Trilingual AI Discovery Assistant Chatbot (js/chatbot.js)
  * Features:
  * - Works in 3 languages: English (en), Hindi (hi), Gujarati (gu)
  * - 32 curated default prompts across Tuition, Course, Event, Institution, Other, Management & Areas
@@ -13,13 +13,13 @@
 
   const UI = {
     en: {
-      fab: 'Ask ONBORDS',
-      title: 'ONBORDS AI Assistant',
+      fab: 'Ask ONBOARDS',
+      title: 'ONBOARDS AI Assistant',
       subtitle: 'EN • हिं • ગુજ | 66 Areas • 5 Streams',
       placeholder: 'Ask about Tuition, Course, Management...',
       send: 'Send',
       defaultQuery: 'Best Tuition in Navrangpura',
-      welcome: 'ONBORDS Assistant',
+      welcome: 'ONBOARDS Assistant',
       promptsToggle: '32 Default Prompts',
       viewDetails: 'View Details',
       applyFilter: 'Apply Filter in Directory',
@@ -29,17 +29,17 @@
       foundPrefix: 'Found',
       foundSuffix: 'Sample Demo Listing(s) for',
       partnerReply: 'Institutes and coaching managements can register batches, streams, and Ahmedabad localities in the Institute Partner Portal.',
-      areaReply: 'ONBORDS covers 66 Ahmedabad localities (Navrangpura, Satellite, Vastrapur, Bopal, Maninagar & more) across Tuition, Course, Event, Institution, and Other.',
+      areaReply: 'ONBOARDS covers 66 Ahmedabad localities (Navrangpura, Satellite, Vastrapur, Bopal, Maninagar & more) across Tuition, Course, Event, Institution, and Other.',
       fallbackReply: 'Try asking about an Ahmedabad locality (Navrangpura, Satellite, Bopal, Vastrapur, Maninagar) or any stream (Tuition, Course, Event, Institution, Other).'
     },
     hi: {
-      fab: 'ONBORDS AI पूछें',
-      title: 'ONBORDS AI सहायक',
+      fab: 'ONBOARDS AI पूछें',
+      title: 'ONBOARDS AI सहायक',
       subtitle: 'EN • हिं • ગુજ | 66 क्षेत्र • 5 श्रेणियां',
       placeholder: 'ट्यूशन, कोर्स, संस्थान या क्षेत्र पूछें...',
       send: 'भेजें',
       defaultQuery: 'नवरंगपुरा में बेस्ट ट्यूशन',
-      welcome: 'ONBORDS सहायक',
+      welcome: 'ONBOARDS सहायक',
       promptsToggle: '32 डिफ़ॉल्ट प्रश्न',
       viewDetails: 'विवरण देखें',
       applyFilter: 'डायरेक्टरी फ़िल्टर करें',
@@ -49,18 +49,18 @@
       foundPrefix: 'मिले',
       foundSuffix: 'सैंपल डेमो लिस्टिंग:',
       partnerReply: 'संस्थान और कोचिंग मैनेजमेंट हमारे पार्टनर पोर्टल के माध्यम से अहमदाबाद के 66 क्षेत्रों में अपनी प्रोफ़ाइल और बैच जोड़ सकते हैं।',
-      areaReply: 'ONBORDS अहमदाबाद के 66 क्षेत्रों में ट्यूशन, कोर्स, इवेंट, संस्थान और अन्य (लाइब्रेरी/काउंसलिंग) की खोज प्रदान करता है।',
+      areaReply: 'ONBOARDS अहमदाबाद के 66 क्षेत्रों में ट्यूशन, कोर्स, इवेंट, संस्थान और अन्य (लाइब्रेरी/काउंसलिंग) की खोज प्रदान करता है।',
       fallbackReply: 'अहमदाबाद के किसी क्षेत्र (नवरंगपुरा, सैटेलाइट, बोपल, वस्त्रापुर, मणिनगर) या श्रेणी (Tuition, Course, Event, Institution, Other) के बारे में पूछें।'
     },
     gu: {
       gu: true,
-      fab: 'ONBORDS AI પૂછો',
-      title: 'ONBORDS AI સહાયક',
+      fab: 'ONBOARDS AI પૂછો',
+      title: 'ONBOARDS AI સહાયક',
       subtitle: 'EN • हिं • ગુજ | 66 વિસ્તાર • 5 પ્રવાહ',
       placeholder: 'ટ્યુશન, કોર્સ, સંસ્થા કે વિસ્તાર પૂછો...',
       send: 'મોકલો',
       defaultQuery: 'નવરંગપુરામાં શ્રેષ્ઠ ટ્યુશન',
-      welcome: 'ONBORDS સહાયક',
+      welcome: 'ONBOARDS સહાયક',
       promptsToggle: '32 ડિફોલ્ટ પ્રશ્નો',
       viewDetails: 'વિગતો જુઓ',
       applyFilter: 'ડિરેક્ટરી ફિલ્ટર કરો',
@@ -70,7 +70,7 @@
       foundPrefix: 'મળ્યા',
       foundSuffix: 'સેમ્પલ ડેમો લિસ્ટિંગ:',
       partnerReply: 'સંસ્થાઓ અને કોચિંગ મેનેજમેન્ટ અમારા પાર્ટનર પોર્ટલ દ્વારા અમદાવાદના 66 વિસ્તારોમાં બેચ અને પ્રોફાઇલ ઉમેરી શકે છે.',
-      areaReply: 'ONBORDS અમદાવાદના 66 વિસ્તારોમાં ટ્યુશન, કોર્સ, ઇવેન્ટ, સંસ્થા અને અન્ય (લાઇબ્રેરી/કાઉન્સેલિંગ) ની શોધ આપે છે.',
+      areaReply: 'ONBOARDS અમદાવાદના 66 વિસ્તારોમાં ટ્યુશન, કોર્સ, ઇવેન્ટ, સંસ્થા અને અન્ય (લાઇબ્રેરી/કાઉન્સેલિંગ) ની શોધ આપે છે.',
       fallbackReply: 'અમદાવાદના કોઈપણ વિસ્તાર (નવરંગપુરા, સેટેલાઇટ, બોપલ, વસ્ત્રાપુર, મણિનગર) અથવા પ્રવાહ (Tuition, Course, Event, Institution, Other) વિશે પૂછો.'
     }
   };
@@ -105,7 +105,7 @@
     { en: 'Student & Parent Portal Login Demo', hi: 'छात्र और अभिभावक पोर्टल लॉगिन डेमो', gu: 'વિદ્યાર્થી અને વાલી પોર્ટલ લોગિન ડેમો' },
     { en: 'Explore all 66 Ahmedabad localities', hi: 'अहमदाबाद के सभी 66 क्षेत्र देखें', gu: 'અમદાવાદના તમામ 66 વિસ્તારો જુઓ' },
     { en: 'Search by PIN Code (e.g. 380009)', hi: 'पिन कोड से खोजें (जैसे 380009)', gu: 'પિન કોડ દ્વારા શોધો (દા.ત. 380009)' },
-    { en: 'What are the 5 ONBORDS Streams?', hi: 'ONBORDS की 5 प्रमुख श्रेणियां क्या हैं?', gu: 'ONBORDS ના 5 મુખ્ય પ્રવાહો કયા છે?' },
+    { en: 'What are the 5 ONBOARDS Streams?', hi: 'ONBOARDS की 5 प्रमुख श्रेणियां क्या हैं?', gu: 'ONBOARDS ના 5 મુખ્ય પ્રવાહો કયા છે?' },
     { en: 'Are Sample Demo Listings verified?', hi: 'क्या सैंपल डेमो लिस्टिंग सत्यापित हैं?', gu: 'શું સેમ્પલ ડેમો લિસ્ટિંગ ચકાસાયેલ છે?' },
     { en: 'Tuition options in Ghatlodia', hi: 'घाटलोडिया में ट्यूशन विकल्प', gu: 'ઘાટલોડિયામાં ટ્યુશન વિકલ્પો' },
     { en: 'Courses near Paldi & Ashram Road', hi: 'पालडी और आश्रम रोड के पास कोर्स', gu: 'પાલડી અને આશ્રમ રોડ પાસે કોર્સ' }
@@ -292,11 +292,11 @@
     root.className = 'onbord-chat';
 
     root.innerHTML =
-      '<button type="button" class="onbord-chat__fab" id="onbord-chat-toggle" aria-expanded="false" aria-controls="onbord-chat-panel" aria-label="Open ONBORDS AI Assistant">' +
+      '<button type="button" class="onbord-chat__fab" id="onbord-chat-toggle" aria-expanded="false" aria-controls="onbord-chat-panel" aria-label="Open ONBOARDS AI Assistant">' +
         '<span class="onbord-chat__fab-dot" aria-hidden="true">AI</span>' +
         '<span class="onbord-chat__fab-text" id="onbord-chat-fab-text"></span>' +
       '</button>' +
-      '<section class="onbord-chat__panel" id="onbord-chat-panel" role="dialog" aria-label="ONBORDS AI Discovery Assistant" hidden>' +
+      '<section class="onbord-chat__panel" id="onbord-chat-panel" role="dialog" aria-label="ONBOARDS AI Discovery Assistant" hidden>' +
         '<header class="onbord-chat__head">' +
           '<div>' +
             '<strong id="onbord-chat-title"></strong>' +
@@ -317,7 +317,7 @@
         '</div>' +
         '<div class="onbord-chat__chips" id="onbord-chat-chips" aria-label="32 Default Prompts"></div>' +
         '<form class="onbord-chat__form" id="onbord-chat-form">' +
-          '<input type="text" class="onbord-chat__input" id="onbord-chat-input" aria-label="Ask ONBORDS AI">' +
+          '<input type="text" class="onbord-chat__input" id="onbord-chat-input" aria-label="Ask ONBOARDS AI">' +
           '<button type="submit" class="btn btn-sm onbord-chat__send" id="onbord-chat-send"></button>' +
         '</form>' +
       '</section>';

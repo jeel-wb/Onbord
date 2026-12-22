@@ -36,7 +36,9 @@
       const user = meRes.user || null;
 
       global.ONBORDS_UI?.trackRecentView(item.id);
-      doc.title = item.name + ' — ONBORDS Ahmedabad';
+      doc.title = item.name + ' — ONBOARDS Ahmedabad';
+
+      const returnUrl = encodeURIComponent('listing-details.html?id=' + encodeURIComponent(item.id) + '#book-panel');
 
       const thumbsHtml = images.map(function (img, idx) {
         return '<button type="button" class="details-thumb ' + (idx === 0 ? 'is-active' : '') + '" data-thumb-src="' + esc(img.image_url) + '"><img src="' + esc(img.image_url) + '" alt="' + esc(img.caption || item.name) + '" loading="lazy"></button>';
@@ -76,6 +78,47 @@
         : '<p style="color:var(--text-secondary);font-size:.9rem;">No reviews yet. Sign in to add the first review.</p>';
 
       const defaultDate = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
+
+      // Strict Auth Gate: Guests must sign in or register before booking a seat/demo
+      const isMinorBlocked = Boolean(user && user.ageGroup === 'minor' && user.guardianConsentStatus !== 'verified');
+      const bookingSectionHtml = !user
+        ? (
+          '<div class="ob-auth-gate" id="booking-auth-gate">' +
+            '<h3>Sign in to Book Your Seat</h3>' +
+            '<p>Create a free Student account or sign in so your demo class booking is tracked in real time across your dashboard and the institute portal.</p>' +
+            '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
+              '<a href="student-login.html?returnTo=' + returnUrl + '" class="btn btn-sm">Sign In to Book &rarr;</a>' +
+              '<a href="student-register.html?returnTo=' + returnUrl + '" class="btn btn-sm btn-ghost">Create Student Account</a>' +
+            '</div>' +
+          '</div>'
+        )
+        : isMinorBlocked ? (
+          '<div class="ob-consent-box ob-consent-box--minor">' +
+            '<strong>Parent / Legal Guardian Consent Pending</strong>' +
+            '<p style="margin:0;font-size:.86rem;color:#78350F;">Your under-18 account can browse all Ahmedabad Education and Events listings, but booking classes, library seats, or events requires verified guardian consent first.</p>' +
+            '<a href="student-dashboard.html" class="btn btn-sm btn-ghost">View Consent Status in Dashboard</a>' +
+          '</div>'
+        ) : (
+          '<div id="booking-confirmation-box" class="booking-confirm-box" hidden></div>' +
+          '<form id="booking-form" class="admin-form">' +
+            (batchCardsHtml ? '<div class="batch-picker"><span class="label" style="margin-bottom:6px;display:block;">1. Choose Batch</span>' + batchCardsHtml + '</div>' : '') +
+            '<label><span>2. Preferred Start Date</span><input type="date" id="book-date" value="' + defaultDate + '" required></label>' +
+            '<label><span>3. Participant Full Name</span><input type="text" id="book-name" value="' + esc(user.name || '') + '" placeholder="Student or Parent Name" required></label>' +
+            '<label><span>Email Address</span><input type="email" id="book-email" value="' + esc(user.email || '') + '" placeholder="you@example.com" required></label>' +
+            '<label><span>Phone Number</span><input type="tel" id="book-phone" value="' + esc(user.phone || '') + '" placeholder="+91 9876543210" required></label>' +
+            '<label><span>Notes (Optional)</span><textarea id="book-notes" rows="2" placeholder="Questions or preferred timing..."></textarea></label>' +
+            '<div id="book-review-step" class="ob-auth-gate" hidden style="margin-top:8px;">' +
+              '<h3>Confirm Your Booking Details</h3>' +
+              '<p id="book-review-summary"></p>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                '<button type="button" class="btn btn-sm" id="book-final-confirm">Yes, Confirm Seat</button>' +
+                '<button type="button" class="btn btn-sm btn-ghost" id="book-review-cancel">Edit Details</button>' +
+              '</div>' +
+            '</div>' +
+            '<button type="submit" class="btn btn-block" id="book-submit-btn">Review &amp; Book Seat</button>' +
+            '<p id="book-status" class="form-feedback-box" role="status"></p>' +
+          '</form>'
+        );
 
       root.innerHTML =
         '<nav class="bms-breadcrumb" aria-label="Breadcrumb">' +
@@ -138,19 +181,12 @@
               '<p class="label">Step-by-Step Seat Reservation</p>' +
               '<h2>Book This ' + esc(item.category_name) + '</h2>' +
               '<p class="booking-price">' + esc(item.price_label || 'Contact for Fee') + '</p>' +
-
-              '<div id="booking-confirmation-box" class="booking-confirm-box" hidden></div>' +
-
-              '<form id="booking-form" class="admin-form">' +
-                (batchCardsHtml ? '<div class="batch-picker"><span class="label" style="margin-bottom:6px;display:block;">1. Choose Batch</span>' + batchCardsHtml + '</div>' : '') +
-                '<label><span>2. Preferred Start Date</span><input type="date" id="book-date" value="' + defaultDate + '" required></label>' +
-                '<label><span>3. Participant Full Name</span><input type="text" id="book-name" value="' + esc(user?.name || '') + '" placeholder="Student or Parent Name" required></label>' +
-                '<label><span>Email Address</span><input type="email" id="book-email" value="' + esc(user?.email || '') + '" placeholder="you@example.com" required></label>' +
-                '<label><span>Phone Number</span><input type="tel" id="book-phone" value="' + esc(user?.phone || '') + '" placeholder="+91 9876543210" required></label>' +
-                '<label><span>Notes (Optional)</span><textarea id="book-notes" rows="2" placeholder="Questions or preferred timing..."></textarea></label>' +
-                '<button type="submit" class="btn btn-block" id="book-submit-btn">Confirm Booking Request</button>' +
-                '<p id="book-status" class="form-feedback-box" role="status"></p>' +
-              '</form>' +
+              '<div class="ob-booking-steps" aria-label="Booking progress">' +
+                '<span class="ob-booking-step is-active">1. Slot</span>' +
+                '<span class="ob-booking-step ' + (user ? 'is-active' : '') + '">2. Details</span>' +
+                '<span class="ob-booking-step">3. Confirm</span>' +
+              '</div>' +
+              bookingSectionHtml +
               '<hr style="border:0;border-top:1px solid var(--line);margin:18px 0;">' +
               '<form id="enquiry-form" class="admin-form">' +
                 '<h3 style="font:700 1rem/1.3 var(--display);">Quick Enquiry</h3>' +
@@ -181,19 +217,29 @@
           favBtn.textContent = r.favourited ? '♥ Saved' : '♡ Save';
           favBtn.classList.toggle('btn-ghost', !r.favourited);
         } catch (err) {
-          if (err.status === 401) global.location.href = 'student-login.html';
+          if (err.status === 401) global.location.href = 'student-login.html?returnTo=' + returnUrl;
         }
       });
 
-      // Booking submit
-      doc.getElementById('booking-form').addEventListener('submit', async function (e) {
-        e.preventDefault();
+      // Booking two-step confirmation + authenticated API submission
+      const bookingForm = doc.getElementById('booking-form');
+      if (bookingForm) {
+        const reviewBox = doc.getElementById('book-review-step');
+        const reviewSummary = doc.getElementById('book-review-summary');
+        const submitBtn = doc.getElementById('book-submit-btn');
+        const finalConfirmBtn = doc.getElementById('book-final-confirm');
+        const cancelReviewBtn = doc.getElementById('book-review-cancel');
         const st = doc.getElementById('book-status');
         const confirmBox = doc.getElementById('booking-confirmation-box');
-        const chosenBatch = root.querySelector('input[name="batchChoice"]:checked')?.value || null;
+        let pendingPayload = null;
 
-        try {
-          const res = await global.ONBORDS_API.post('/api/bookings', {
+        bookingForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const chosenBatchEl = root.querySelector('input[name="batchChoice"]:checked');
+          const chosenBatch = chosenBatchEl ? chosenBatchEl.value : null;
+          const batchLabel = chosenBatchEl ? chosenBatchEl.closest('label')?.querySelector('strong')?.textContent : 'Standard Seat';
+
+          pendingPayload = {
             listingId: item.id,
             batchId: chosenBatch ? Number(chosenBatch) : null,
             preferredDate: doc.getElementById('book-date').value,
@@ -201,25 +247,51 @@
             participantEmail: doc.getElementById('book-email').value.trim(),
             participantPhone: doc.getElementById('book-phone').value.trim(),
             notes: doc.getElementById('book-notes').value.trim()
-          });
+          };
 
-          const bk = res.booking;
-          confirmBox.hidden = false;
-          confirmBox.innerHTML =
-            '<p class="label" style="color:#047857;">Booking Confirmed (Pending Institute Review)</p>' +
-            '<h3>Reference: ' + esc(bk.referenceCode) + '</h3>' +
-            '<p>' + esc(bk.listingName) + (bk.batchName ? ' • ' + esc(bk.batchName) + ' (' + esc(bk.timeSlot) + ')' : '') + '</p>' +
-            '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
-              '<a href="student-dashboard.html" class="btn btn-sm">View in Student Portal</a>' +
-            '</div>';
+          reviewSummary.textContent =
+            item.name + ' • ' + batchLabel + ' • Date: ' + pendingPayload.preferredDate + ' • Participant: ' + pendingPayload.participantName;
+          reviewBox.hidden = false;
+          submitBtn.hidden = true;
           st.className = 'form-feedback-box';
           st.textContent = '';
-          e.target.hidden = true;
-        } catch (err) {
-          st.className = 'form-feedback-box form-feedback-box--error is-visible';
-          st.textContent = err.message;
-        }
-      });
+        });
+
+        cancelReviewBtn.addEventListener('click', function () {
+          reviewBox.hidden = true;
+          submitBtn.hidden = false;
+          pendingPayload = null;
+        });
+
+        finalConfirmBtn.addEventListener('click', async function () {
+          if (!pendingPayload) return;
+          finalConfirmBtn.disabled = true;
+          try {
+            const res = await global.ONBORDS_API.post('/api/bookings', pendingPayload);
+            const bk = res.booking;
+            confirmBox.hidden = false;
+            confirmBox.innerHTML =
+              '<p class="label" style="color:#047857;">Booking Confirmed (Pending Institute Review)</p>' +
+              '<h3>Reference: ' + esc(bk.referenceCode) + '</h3>' +
+              '<p>' + esc(bk.listingName) + (bk.batchName ? ' • ' + esc(bk.batchName) + ' (' + esc(bk.timeSlot) + ')' : '') + '</p>' +
+              '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">' +
+                '<a href="student-dashboard.html" class="btn btn-sm">View in Student Portal</a>' +
+              '</div>';
+            bookingForm.hidden = true;
+          } catch (err) {
+            if (err.status === 401) {
+              global.location.href = 'student-login.html?returnTo=' + returnUrl;
+              return;
+            }
+            st.className = 'form-feedback-box form-feedback-box--error is-visible';
+            st.textContent = err.message || 'Booking failed.';
+            reviewBox.hidden = true;
+            submitBtn.hidden = false;
+          } finally {
+            finalConfirmBtn.disabled = false;
+          }
+        });
+      }
 
       // Enquiry submit
       doc.getElementById('enquiry-form').addEventListener('submit', async function (e) {

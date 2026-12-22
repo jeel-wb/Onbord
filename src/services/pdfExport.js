@@ -1,6 +1,6 @@
 /**
- * ONBORDS 2.0 — Branded PDF & CSV Export Service (src/services/pdfExport.js)
- * Generates multi-page ONBORDS-branded PDF reports (with logo, filters, repeating
+ * ONBOARDS — Branded PDF & CSV Export Service (src/services/pdfExport.js)
+ * Generates multi-page ONBOARDS-branded PDF reports (with logo, filters, repeating
  * table headers, and Page X of Y footers) and RFC-4180 CSV exports.
  */
 const fs = require('fs');
@@ -10,7 +10,10 @@ const PDFDocument = require('pdfkit');
 const LOGO_PATH = path.resolve(__dirname, '../../public/assets/icons/onbord-logo.png');
 
 function escapeCsvCell(val) {
-  const s = val === null || val === undefined ? '' : String(val);
+  let s = val === null || val === undefined ? '' : String(val);
+  if (/^[=+\-@\t\r]/.test(s)) {
+    s = "'" + s;
+  }
   if (/[",\r\n]/.test(s)) {
     return '"' + s.replace(/"/g, '""') + '"';
   }
@@ -34,9 +37,9 @@ function buildPdfBuffer({ title, subtitle, filtersSummary, columns, rows, summar
       margin: 36,
       bufferPages: true,
       info: {
-        Title: `ONBORDS — ${title}`,
-        Author: 'ONBORDS 2.0 Admin Control Center',
-        Creator: 'ONBORDS 2.0 Platform'
+        Title: `ONBOARDS — ${title}`,
+        Author: 'ONBOARDS Admin Control Center',
+        Creator: 'ONBOARDS Platform'
       }
     });
 
@@ -52,8 +55,8 @@ function buildPdfBuffer({ title, subtitle, filtersSummary, columns, rows, summar
     const footerReserve = 34;
 
     // Header band
-    doc.rect(0, 0, pageWidth, 74).fill('#FAF8F4');
-    doc.rect(0, 74, pageWidth, 3).fill('#E8AD17');
+    doc.rect(0, 0, pageWidth, 74).fill('#FAF3F0');
+    doc.rect(0, 74, pageWidth, 3).fill('#669BBC');
 
     if (fs.existsSync(LOGO_PATH)) {
       try {
@@ -63,8 +66,8 @@ function buildPdfBuffer({ title, subtitle, filtersSummary, columns, rows, summar
       }
     }
 
-    doc.fillColor('#0F6B7A').font('Helvetica-Bold').fontSize(9)
-      .text('ONBORDS • AHMEDABAD EDUCATION DISCOVERY', margin + 150, 16, { width: contentWidth - 150, align: 'right' });
+    doc.fillColor('#003049').font('Helvetica-Bold').fontSize(9)
+      .text('ONBOARDS • AHMEDABAD EDUCATION DISCOVERY', margin + 150, 16, { width: contentWidth - 150, align: 'right' });
     doc.fillColor('#111315').font('Helvetica-Bold').fontSize(16)
       .text(title, margin + 150, 29, { width: contentWidth - 150, align: 'right' });
     doc.fillColor('#475569').font('Helvetica').fontSize(8.5)
@@ -87,9 +90,9 @@ function buildPdfBuffer({ title, subtitle, filtersSummary, columns, rows, summar
           sx = margin;
           sy += 46;
         }
-        doc.roundedRect(sx, sy, boxW, 38, 6).fillAndStroke('#FAF8F4', '#E0D3B8');
+        doc.roundedRect(sx, sy, boxW, 38, 6).fillAndStroke('#FAF3F0', '#E5989B');
         doc.fillColor('#64748B').font('Helvetica-Bold').fontSize(7.5).text(String(pair.label).toUpperCase(), sx + 8, sy + 7, { width: boxW - 16, ellipsis: true });
-        doc.fillColor('#0F6B7A').font('Helvetica-Bold').fontSize(12).text(String(pair.value), sx + 8, sy + 19, { width: boxW - 16, ellipsis: true });
+        doc.fillColor('#003049').font('Helvetica-Bold').fontSize(12).text(String(pair.value), sx + 8, sy + 19, { width: boxW - 16, ellipsis: true });
         sx += boxW + 8;
       });
       y = sy + 50;
@@ -100,7 +103,7 @@ function buildPdfBuffer({ title, subtitle, filtersSummary, columns, rows, summar
     const colWidths = columns.map((c) => ((c.weight || 1) / totalWeight) * contentWidth);
 
     const drawTableHeader = (startY) => {
-      doc.rect(margin, startY, contentWidth, 24).fill('#0F6B7A');
+      doc.rect(margin, startY, contentWidth, 24).fill('#003049');
       let cx = margin;
       doc.fillColor('#FFFFFF').font('Helvetica-Bold').fontSize(8.5);
       columns.forEach((col, i) => {
@@ -116,7 +119,7 @@ function buildPdfBuffer({ title, subtitle, filtersSummary, columns, rows, summar
 
     if (rows.length === 0) {
       y = drawTableHeader(y);
-      doc.roundedRect(margin, y + 6, contentWidth, 34, 6).fillAndStroke('#FAF8F4', '#E5E0D5');
+      doc.roundedRect(margin, y + 6, contentWidth, 34, 6).fillAndStroke('#FAF3F0', '#E5E0D5');
       doc.fillColor('#475569').font('Helvetica').fontSize(9.5)
         .text('No records matched the selected export criteria.', margin + 12, y + 18, { width: contentWidth - 24 });
     } else {
@@ -142,7 +145,7 @@ function buildPdfBuffer({ title, subtitle, filtersSummary, columns, rows, summar
         }
 
         if (rowIndex % 2 === 1) {
-          doc.rect(margin, y, contentWidth, rowH).fill('#FAF8F4');
+          doc.rect(margin, y, contentWidth, rowH).fill('#FAF3F0');
         }
         doc.rect(margin, y, contentWidth, rowH).strokeColor('#EAE5DC').lineWidth(0.5).stroke();
 
@@ -166,7 +169,7 @@ function buildPdfBuffer({ title, subtitle, filtersSummary, columns, rows, summar
       doc.switchToPage(i);
       const fy = pageHeight - 24;
       doc.fillColor('#64748B').font('Helvetica').fontSize(8)
-        .text('ONBORDS 2.0 — Confidential Admin Report', margin, fy, { width: contentWidth / 2, align: 'left' });
+        .text('ONBOARDS — Confidential Admin Report', margin, fy, { width: contentWidth / 2, align: 'left' });
       doc.text(`Page ${i + 1} of ${range.count}`, margin + contentWidth / 2, fy, { width: contentWidth / 2, align: 'right' });
     }
 

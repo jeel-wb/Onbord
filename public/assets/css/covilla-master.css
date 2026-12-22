@@ -1,0 +1,967 @@
+/* ==========================================================================
+   ONBOARDS × COVILLA — GRAND MASTER EDITORIAL DESIGN SYSTEM
+   Measured Covilla Tokens + Restrained 3D + All-Pages Cohesive Architecture
+   Loaded last across all 17 public pages + admin.html
+   ========================================================================== */
+
+:root {
+  /* Measured Covilla Palette */
+  --cv-ink: #081C3A;
+  --cv-ink-soft: #142B4F;
+  --cv-muted: #516381;
+  --cv-blue: #3572FF;
+  --cv-blue-accessible: #1D4ED8;
+  --cv-blue-hover: #1E40AF;
+  --cv-teal: #32727A;
+  --cv-paper: #FFFFFF;
+  --cv-recessed: #F7F8FC;
+  --cv-raised: #FCFCFF;
+  --cv-rule: #EFEFF7;
+  --cv-rule-strong: #E6E6F3;
+  --cv-control-border: #C4CFE0;
+
+  /* Map existing ONBOARDS / Framer tokens cleanly to Covilla */
+  --paper: var(--cv-paper);
+  --surface: var(--cv-recessed);
+  --surface-2: var(--cv-raised);
+  --ink: var(--cv-ink);
+  --ink-2: var(--cv-muted);
+  --muted: var(--cv-muted);
+  --line: var(--cv-rule);
+  --line-2: var(--cv-rule-strong);
+  --accent: var(--cv-blue-accessible);
+  --accent-bright: var(--cv-blue);
+  --accent-hover: var(--cv-blue-hover);
+  --accent-soft: rgba(53, 114, 255, 0.09);
+
+  --ob-navy: var(--cv-ink);
+  --ob-slate: var(--cv-ink-soft);
+  --ob-steel: var(--cv-muted);
+  --ob-peach: #93B4FF;
+  --ob-crimson: var(--cv-blue-accessible);
+  --ob-burgundy: var(--cv-blue-hover);
+
+  --fx-50: #F7F8FC;
+  --fx-100: #EFEFF7;
+  --fx-200: #E6E6F3;
+  --fx-300: #B4C8FF;
+  --fx-400: #6B94FF;
+  --fx-500: #3572FF;
+  --fx-600: #1D4ED8;
+  --fx-700: #1E40AF;
+  --fx-800: #142B4F;
+  --fx-900: #0C2144;
+  --fx-950: #081C3A;
+  --fx-paper: #FFFFFF;
+  --fx-ink: #081C3A;
+  --fx-muted: #516381;
+
+  --cv-font-head: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cv-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --cv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cv-shadow-sm: 0 2px 10px rgba(8, 28, 58, 0.05);
+  --cv-shadow-md: 0 12px 32px rgba(8, 28, 58, 0.09);
+  --cv-shadow-lg: 0 24px 60px rgba(8, 28, 58, 0.14);
+}
+
+/* ==========================================================================
+   BASE TYPOGRAPHY, MEASURE & FOCUS ACCESSIBILITY
+   ========================================================================== */
+html {
+  background: var(--cv-paper);
+  color: var(--cv-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--cv-font-body) !important;
+  color: var(--cv-ink) !important;
+  background: var(--cv-paper) !important;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .hero-title, .ob-fx-h2, .section-title, .bms-shelf-head h2, .wordmark {
+  font-family: var(--cv-font-head) !important;
+  color: var(--cv-ink);
+}
+
+h1, .hero-title {
+  font-weight: 600 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.025em !important;
+}
+
+h2, .ob-fx-h2, .bms-shelf-head h2 {
+  font-weight: 600 !important;
+  font-size: clamp(1.75rem, 2.8vw, 2.125rem) !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.03em !important;
+}
+
+h3, h4 {
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+}
+
+p {
+  color: var(--cv-muted);
+}
+
+/* Keep reading copy around ~60ch where editorial */
+.about-story p,
+.legal-doc p,
+.policy-body p,
+.hero-sub,
+.ob-fx-lead {
+  max-width: 60ch;
+}
+
+/* Accessible keyboard focus across all pages */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--cv-blue) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 4px rgba(53, 114, 255, 0.16) !important;
+}
+
+/* ==========================================================================
+   02 & 03 / BRAND HEADER & PRIMARY NAVIGATION (COVILLA EDITORIAL)
+   ========================================================================== */
+.bms-header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cv-rule) !important;
+  box-shadow: 0 4px 20px rgba(8, 28, 58, 0.04) !important;
+}
+
+.bms-brand .wordmark {
+  color: var(--cv-ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+}
+
+.bms-search {
+  background: var(--cv-raised) !important;
+  border: 1.5px solid var(--cv-control-border) !important;
+  border-radius: 999px !important;
+  transition: border-color 180ms var(--cv-ease), box-shadow 180ms var(--cv-ease), background 180ms var(--cv-ease) !important;
+}
+
+.bms-search:focus-within {
+  background: var(--cv-paper) !important;
+  border-color: var(--cv-blue) !important;
+  box-shadow: 0 0 0 4px rgba(53, 114, 255, 0.14) !important;
+}
+
+.bms-search__icon {
+  color: var(--cv-muted) !important;
+}
+
+.bms-search input {
+  color: var(--cv-ink) !important;
+  font-family: var(--cv-font-body) !important;
+}
+
+.bms-search input::placeholder {
+  color: var(--cv-muted) !important;
+}
+
+.bms-loc-btn {
+  background: var(--cv-paper) !important;
+  color: var(--cv-ink) !important;
+  border: 1.5px solid var(--cv-control-border) !important;
+  box-shadow: 0 4px 12px rgba(8, 28, 58, 0.06) !important;
+  transition: transform 180ms var(--cv-ease), border-color 180ms var(--cv-ease), box-shadow 180ms var(--cv-ease) !important;
+}
+
+.bms-loc-btn:hover {
+  border-color: var(--cv-blue) !important;
+  box-shadow: 0 8px 20px rgba(53, 114, 255, 0.14) !important;
+  transform: translateY(-1px) !important;
+}
+
+.bms-loc-btn__pin {
+  background: rgba(53, 114, 255, 0.10) !important;
+  color: var(--cv-blue-accessible) !important;
+}
+
+.ob-account-icon-btn {
+  background: var(--cv-ink) !important;
+  color: var(--cv-paper) !important;
+  border: 1.5px solid var(--cv-ink) !important;
+  box-shadow: 0 6px 16px rgba(8, 28, 58, 0.16) !important;
+  transition: transform 180ms var(--cv-ease), background 180ms var(--cv-ease), border-color 180ms var(--cv-ease) !important;
+}
+
+.ob-account-icon-btn:hover {
+  background: var(--cv-blue-accessible) !important;
+  border-color: var(--cv-blue-accessible) !important;
+  transform: translateY(-1px) !important;
+}
+
+.bms-subnav {
+  background: var(--cv-recessed) !important;
+  border-top: 1px solid var(--cv-rule) !important;
+  border-bottom: 1px solid var(--cv-rule-strong) !important;
+}
+
+.bms-subnav .ob-subnav-pill {
+  background: var(--cv-paper) !important;
+  color: var(--cv-ink) !important;
+  border: 1px solid var(--cv-rule-strong) !important;
+  box-shadow: 0 2px 6px rgba(8, 28, 58, 0.05) !important;
+  font-family: var(--cv-font-body) !important;
+  font-weight: 600 !important;
+  position: relative;
+  transition: transform 180ms var(--cv-ease), border-color 180ms var(--cv-ease), color 180ms var(--cv-ease), box-shadow 180ms var(--cv-ease) !important;
+}
+
+.bms-subnav .ob-subnav-pill svg {
+  color: var(--cv-blue-accessible) !important;
+}
+
+.bms-subnav .ob-subnav-pill:hover {
+  border-color: var(--cv-blue) !important;
+  color: var(--cv-blue-accessible) !important;
+  box-shadow: 0 6px 16px rgba(53, 114, 255, 0.12) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Covilla signature thin blue active underline */
+.bms-subnav .ob-subnav-pill[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--cv-blue);
+  border-radius: 2px;
+}
+
+.bms-subnav .ob-subnav-pill--cta {
+  background: var(--cv-blue-accessible) !important;
+  color: var(--cv-paper) !important;
+  border-color: var(--cv-blue-accessible) !important;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.24) !important;
+}
+
+.bms-subnav .ob-subnav-pill--cta svg {
+  color: var(--cv-paper) !important;
+}
+
+.bms-subnav .ob-subnav-pill--cta:hover {
+  background: var(--cv-blue-hover) !important;
+  border-color: var(--cv-blue-hover) !important;
+  color: var(--cv-paper) !important;
+}
+
+/* ==========================================================================
+   04 / EXPANDED NAVIGATION OVERLAY
+   ========================================================================== */
+.overlay {
+  background: var(--cv-ink) !important;
+}
+
+.overlay-nav a {
+  border-bottom-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+.overlay-nav a small {
+  color: var(--cv-blue) !important;
+}
+
+.overlay-nav a:hover span,
+.overlay-nav a[aria-current="page"] span {
+  color: #FFFFFF !important;
+}
+
+.overlay-nav a[aria-current="page"] {
+  border-bottom-color: var(--cv-blue) !important;
+}
+
+/* ==========================================================================
+   01 & 05 / FULL-BLEED COVILLA HOME HERO + RESTRAINED 3D PLANE + SLIDER STRIP
+   ========================================================================== */
+.hero {
+  background: var(--cv-ink) !important;
+  min-height: min(88vh, 780px) !important;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hero-backdrop {
+  transform: scale(1.035);
+  transition: transform 850ms var(--cv-ease), opacity 520ms var(--cv-ease);
+  will-change: transform;
+  object-position: 65% center !important;
+}
+
+.hero.cv-settled .hero-backdrop {
+  transform: scale(1);
+}
+
+/* Left 45% calm deep-navy reading region for white website type */
+.hero-scrim {
+  background: linear-gradient(
+    96deg,
+    rgba(8, 28, 58, 0.94) 0%,
+    rgba(8, 28, 58, 0.84) 44%,
+    rgba(8, 28, 58, 0.42) 72%,
+    rgba(8, 28, 58, 0.28) 100%
+  ) !important;
+}
+
+.hero-label {
+  color: #93B4FF !important;
+  font-family: var(--cv-font-body) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-label::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--cv-blue);
+  border-radius: 2px;
+}
+
+.hero-title {
+  color: #FFFFFF !important;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem) !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.025em !important;
+}
+
+.hero-sub {
+  color: rgba(247, 248, 252, 0.86) !important;
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+}
+
+.btn-primary-cta,
+.btn-primary,
+button.btn-primary {
+  background: var(--cv-blue-accessible) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--cv-blue-accessible) !important;
+  border-radius: 999px !important;
+  font-family: var(--cv-font-body) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28) !important;
+  transition: transform 180ms var(--cv-ease), background 180ms var(--cv-ease), box-shadow 180ms var(--cv-ease) !important;
+}
+
+.btn-primary-cta:hover,
+.btn-primary:hover,
+button.btn-primary:hover {
+  background: var(--cv-blue-hover) !important;
+  border-color: var(--cv-blue-hover) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 14px 30px rgba(29, 78, 216, 0.36) !important;
+}
+
+.hero .btn-ghost {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.32) !important;
+  border-radius: 999px !important;
+  backdrop-filter: blur(8px);
+  transition: background 180ms var(--cv-ease), border-color 180ms var(--cv-ease), transform 180ms var(--cv-ease) !important;
+}
+
+.hero .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+}
+
+.hero-area-pill {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #F7F8FC !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  transition: background 180ms var(--cv-ease), border-color 180ms var(--cv-ease) !important;
+}
+
+.hero-area-pill:hover {
+  background: var(--cv-blue) !important;
+  border-color: var(--cv-blue) !important;
+  color: #FFFFFF !important;
+}
+
+/* Restrained 3D Framed Plane on Hero Right Column */
+.ob-hero-3d-stage {
+  perspective: 1100px !important;
+  transform-style: preserve-3d;
+}
+
+.ob-hero-card {
+  border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 28px 60px rgba(4, 14, 32, 0.45) !important;
+  transition: transform 280ms var(--cv-ease), box-shadow 280ms var(--cv-ease), border-color 280ms var(--cv-ease) !important;
+}
+
+.ob-hero-card--front {
+  border-color: rgba(53, 114, 255, 0.72) !important;
+  outline: 1px solid rgba(255, 255, 255, 0.18);
+  outline-offset: 8px;
+}
+
+.ob-hero-card__cap {
+  background: linear-gradient(180deg, rgba(8, 28, 58, 0) 0%, rgba(8, 28, 58, 0.90) 100%) !important;
+}
+
+.ob-hero-card__cap span {
+  color: #93B4FF !important;
+}
+
+.ob-hero-depth-badge {
+  background: rgba(8, 28, 58, 0.92) !important;
+  border: 1px solid rgba(53, 114, 255, 0.45) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 14px 32px rgba(4, 14, 32, 0.36) !important;
+}
+
+.ob-hero-depth-badge__dot {
+  background: var(--cv-blue) !important;
+  box-shadow: 0 0 0 4px rgba(53, 114, 255, 0.25) !important;
+}
+
+/* Covilla Hero Numbered Slider Strip + Film Overlay Trigger */
+.cv-hero-controls {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cv-hero-slides {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cv-slide-btn {
+  background: transparent;
+  border: 0;
+  color: rgba(247, 248, 252, 0.62);
+  font-family: var(--cv-font-head);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 6px 4px 10px;
+  cursor: pointer;
+  position: relative;
+  transition: color 180ms var(--cv-ease);
+}
+
+.cv-slide-btn:hover,
+.cv-slide-btn[aria-pressed="true"] {
+  color: #FFFFFF;
+}
+
+.cv-slide-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  transition: background 280ms var(--cv-ease);
+}
+
+.cv-slide-btn[aria-pressed="true"]::after {
+  background: var(--cv-blue);
+}
+
+.cv-slide-caption {
+  font-size: 0.85rem;
+  color: rgba(247, 248, 252, 0.78);
+  min-width: 190px;
+}
+
+.cv-film-trigger {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 28, 58, 0.56);
+  color: #FFFFFF;
+  font-family: var(--cv-font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 180ms var(--cv-ease), border-color 180ms var(--cv-ease), transform 180ms var(--cv-ease);
+}
+
+.cv-film-trigger:hover {
+  background: var(--cv-blue-accessible);
+  border-color: var(--cv-blue-accessible);
+  transform: translateY(-1px);
+}
+
+.cv-film-trigger__dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--cv-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   06 / FILM OVERLAY MODAL
+   ========================================================================== */
+.cv-film-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(8, 28, 58, 0.92);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 40px);
+}
+
+.cv-film-modal[hidden] {
+  display: none !important;
+}
+
+.cv-film-modal__dialog {
+  width: min(100%, 960px);
+  background: #0C2144;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.55);
+}
+
+.cv-film-modal__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+.cv-film-modal__title {
+  font-family: var(--cv-font-head);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.cv-film-modal__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cv-film-modal__btn {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms var(--cv-ease);
+}
+
+.cv-film-modal__btn:hover {
+  background: var(--cv-blue-accessible);
+  border-color: var(--cv-blue-accessible);
+}
+
+.cv-film-modal__viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--cv-ink);
+}
+
+.cv-film-modal__poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  animation: cvKenBurns 14s ease-in-out infinite alternate;
+}
+
+.cv-film-modal.is-paused .cv-film-modal__poster {
+  animation-play-state: paused;
+}
+
+@keyframes cvKenBurns {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  100% { transform: scale(1.10) translate3d(-1.5%, -1%, 0); }
+}
+
+.cv-film-modal__caption {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  right: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.cv-film-modal__caption span {
+  display: inline-block;
+  background: rgba(8, 28, 58, 0.84);
+  border: 1px solid rgba(53, 114, 255, 0.45);
+  color: #FFFFFF;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   ALTERNATING EDITORIAL BANDS, CARDS & COVILLA 3D COVERFLOW STAGE
+   ========================================================================== */
+.bms-carousel-section,
+.localities-section,
+.faq-section {
+  background: var(--cv-paper) !important;
+}
+
+.categories-nav-section,
+.curated-shelves-section {
+  background: var(--cv-recessed) !important;
+}
+
+/* Covilla Editorial Thin Blue Accent Eyebrows */
+.eyebrow,
+.ob-fx-kicker,
+.bms-shelf-kicker,
+.section-eyebrow {
+  color: var(--cv-blue-accessible) !important;
+  font-family: var(--cv-font-body) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.10em !important;
+}
+
+/* Sticky 5-step Process Wave — Covilla Royal Blue */
+#ob-fx-wave-section {
+  background: var(--cv-paper) !important;
+  border-top: 1px solid var(--cv-rule) !important;
+  border-bottom: 1px solid var(--cv-rule) !important;
+}
+
+#ob-fx-wave-section .ob-fx-wave-badge {
+  background: rgba(53, 114, 255, 0.08) !important;
+  color: var(--cv-blue-accessible) !important;
+  border-color: rgba(53, 114, 255, 0.22) !important;
+}
+
+#ob-fx-wave-section .ob-fx-wave-card {
+  background: var(--cv-raised) !important;
+  border: 1px solid var(--cv-rule-strong) !important;
+}
+
+#ob-fx-wave-section .ob-fx-wave-card.is-active {
+  background: linear-gradient(135deg, #081C3A 0%, #142B4F 62%, #1D4ED8 100%) !important;
+  border-color: var(--cv-blue) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 20px 44px rgba(8, 28, 58, 0.22) !important;
+}
+
+#ob-fx-wave-section .ob-fx-wave-card.is-active h3,
+#ob-fx-wave-section .ob-fx-wave-card.is-active p,
+#ob-fx-wave-section .ob-fx-wave-card.is-active .ob-fx-wave-num {
+  color: #FFFFFF !important;
+}
+
+/* Covilla Deep Navy 3-Card 3D Coverflow Stage (Popular Education & Popular Events) */
+.ob-cf-stage {
+  background: radial-gradient(circle at 82% 24%, rgba(53, 114, 255, 0.24) 0%, transparent 48%),
+              linear-gradient(135deg, #081C3A 0%, #0E2549 54%, #153567 100%) !important;
+  border: 1px solid rgba(53, 114, 255, 0.24) !important;
+  box-shadow: 0 28px 70px rgba(8, 28, 58, 0.22) !important;
+}
+
+.ob-cf-wordmark {
+  color: rgba(255, 255, 255, 0.07) !important;
+  -webkit-text-stroke: 1.5px rgba(53, 114, 255, 0.34) !important;
+}
+
+.ob-cf-item {
+  background: var(--cv-paper) !important;
+  border: 2px solid rgba(147, 180, 255, 0.42) !important;
+  box-shadow: 0 24px 52px rgba(4, 14, 32, 0.38) !important;
+}
+
+.ob-cf-item.is-active {
+  border: 2.5px solid var(--cv-blue) !important;
+  box-shadow: 0 28px 68px rgba(4, 14, 32, 0.52), 0 0 0 4px rgba(53, 114, 255, 0.24) !important;
+}
+
+.ob-cf-item .bms-card__loc,
+.ob-cf-item .ob-cf-tag {
+  color: var(--cv-teal) !important;
+  background: rgba(50, 114, 122, 0.10) !important;
+}
+
+.ob-cf-item .bms-card__cta {
+  background: var(--cv-blue-accessible) !important;
+  color: #FFFFFF !important;
+}
+
+.ob-cf-item .bms-card__cta:hover {
+  background: var(--cv-blue-hover) !important;
+}
+
+.ob-cf-nav {
+  background: rgba(8, 28, 58, 0.86) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(53, 114, 255, 0.48) !important;
+}
+
+.ob-cf-nav:hover {
+  background: var(--cv-blue-accessible) !important;
+}
+
+/* Standard Cards, Stream Cards, Localities, FAQ */
+.stream-card,
+.bms-card,
+.locality-chip,
+.inst-card,
+.card,
+.dash-card,
+.auth-card,
+.contact-card {
+  background: var(--cv-raised) !important;
+  border: 1px solid var(--cv-rule-strong) !important;
+  box-shadow: var(--cv-shadow-sm) !important;
+  transition: transform 180ms var(--cv-ease), border-color 180ms var(--cv-ease), box-shadow 180ms var(--cv-ease) !important;
+}
+
+.stream-card:hover,
+.bms-card:hover,
+.locality-chip:hover,
+.inst-card:hover {
+  border-color: var(--cv-blue) !important;
+  box-shadow: var(--cv-shadow-md) !important;
+  transform: translateY(-3px) !important;
+}
+
+.badge-verified,
+.verified-badge,
+.tag-verified {
+  background: rgba(50, 114, 122, 0.12) !important;
+  color: var(--cv-teal) !important;
+  border: 1px solid rgba(50, 114, 122, 0.26) !important;
+}
+
+/* Partner CTA Banner — Deep Editorial Navy */
+.partner-cta {
+  background: linear-gradient(135deg, #081C3A 0%, #122A52 65%, #1A3C74 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.partner-cta h2,
+.partner-cta h3,
+.partner-cta p {
+  color: #FFFFFF !important;
+}
+
+.partner-cta p {
+  color: rgba(247, 248, 252, 0.82) !important;
+}
+
+/* ==========================================================================
+   INTERIOR PAGES: ABOUT, CATEGORY, DETAILS, CONTACT, AUTH, DASHBOARDS, LEGAL, 404
+   ========================================================================== */
+
+/* About Inspect Mode, Token Studio, Plan Builder */
+.ob-fx-hotspot {
+  background: var(--cv-blue-accessible) !important;
+  box-shadow: 0 0 0 4px rgba(53, 114, 255, 0.25) !important;
+}
+
+.ob-fx-inspect-item.is-active {
+  border-color: var(--cv-blue) !important;
+  background: rgba(53, 114, 255, 0.06) !important;
+}
+
+input[type="range"] {
+  accent-color: var(--cv-blue-accessible) !important;
+}
+
+/* Forms & Inputs across Contact, Auth, Dashboards, Modals */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+input[type="url"],
+select,
+textarea {
+  background: var(--cv-paper) !important;
+  color: var(--cv-ink) !important;
+  border: 1.5px solid var(--cv-control-border) !important;
+  border-radius: 10px;
+  font-family: var(--cv-font-body) !important;
+  font-size: 16px; /* Prevents iOS zoom on phone */
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--cv-blue) !important;
+}
+
+/* Auth Pages — Calm High-Trust Surface */
+.auth-page,
+.account-type-page,
+body[data-page="auth"] {
+  background: var(--cv-recessed) !important;
+}
+
+/* Dashboards (Student, Institute, Admin) */
+.dash-sidebar,
+.admin-sidebar {
+  background: var(--cv-ink) !important;
+  color: #FFFFFF !important;
+}
+
+.dash-tab.active,
+.dash-tab[aria-selected="true"],
+.tab-btn.active,
+.filter-chip.active,
+.filter-chip[aria-pressed="true"] {
+  background: var(--cv-blue-accessible) !important;
+  color: #FFFFFF !important;
+  border-color: var(--cv-blue-accessible) !important;
+}
+
+/* Explicit check mark for selected filter pills */
+.filter-chip.active::before,
+.filter-chip[aria-pressed="true"]::before {
+  content: "✓ ";
+  font-weight: 700;
+}
+
+/* Dynamic Scroll Pill */
+.ob-fx-pill {
+  background: rgba(8, 28, 58, 0.94) !important;
+  border: 1px solid rgba(53, 114, 255, 0.32) !important;
+}
+
+.ob-fx-pill-dot {
+  background: var(--cv-blue) !important;
+}
+
+/* Chatbot FAB */
+.ob-chat-fab,
+#ob-chat-fab {
+  background: var(--cv-ink) !important;
+  border: 1.5px solid rgba(53, 114, 255, 0.55) !important;
+  color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   35 / EDITORIAL FOOTER
+   ========================================================================== */
+footer,
+.site-footer,
+.bms-footer {
+  background: var(--cv-ink) !important;
+  color: rgba(247, 248, 252, 0.82) !important;
+  border-top: 2px solid var(--cv-blue) !important;
+}
+
+footer h2, footer h3, footer h4, footer strong,
+.site-footer h2, .site-footer h3, .site-footer h4 {
+  color: #FFFFFF !important;
+}
+
+footer a:hover,
+.site-footer a:hover {
+  color: #93B4FF !important;
+}
+
+/* ==========================================================================
+   ONE-TIME SUPPORTING IMAGE REVEAL (440ms, max 14px travel, fail-open)
+   ========================================================================== */
+.cv-reveal-ready {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 440ms var(--cv-ease), transform 440ms var(--cv-ease);
+}
+
+.cv-reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   REDUCED MOTION COMPLIANCE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop,
+  .ob-hero-card,
+  .cv-reveal-ready,
+  .cv-film-modal__poster {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS (320px → 1920px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .cv-hero-controls {
+    gap: 12px;
+  }
+  .cv-film-trigger {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+  .cv-slide-caption {
+    min-width: 0;
+    width: 100%;
+  }
+}

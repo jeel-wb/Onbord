@@ -88,7 +88,7 @@
         if (catObj) {
           titleEl.textContent = catObj.name + ' in Ahmedabad';
           descEl.textContent = catObj.description || '';
-          doc.title = catObj.name + ' — ONBORDS Ahmedabad';
+          doc.title = catObj.name + ' — ONBOARDS Ahmedabad';
           return;
         }
       }
