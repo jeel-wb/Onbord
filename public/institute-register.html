@@ -20,8 +20,9 @@
 <script defer src="/js/editorial.js"></script>
 <link rel="stylesheet" href="assets/css/onboards-2026.css">
 <link rel="stylesheet" href="assets/css/forest-master.css">
+  <link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
 </head>
-<body>
+<body class="ob-auth-compact">
 <a class="skip" href="#main-content">Skip to main content</a>
 
 <div class="loader" aria-hidden="true">
@@ -89,6 +90,12 @@
     </div>
   </div>
 </div>
+
+  <div id="kc-vendor-notice" class="kc-wrap" style="max-width:760px;margin:18px auto 0;">
+    <div class="kc-alert kc-alert-info">
+      <strong>Ahmedabad Single-City Onboarding:</strong> ONBOARDS serves 66 Ahmedabad localities exclusively. Outside Ahmedabad? <a href="/list-your-event"><strong>Join our Expansion Waitlist →</strong></a>
+    </div>
+  </div>
 <main id="main-content">
   <section class="phead">
     <div class="wrap phead-inner">
@@ -96,15 +103,26 @@
         <a href="index.html">Home</a><span>/</span><a href="account-type.html">Account Type</a><span>/</span><span aria-current="page">Institute Register</span>
       </nav>
       <p class="label">Partner Onboarding</p>
-      <h1 class="mega mega--sm" data-split>Onboard Your Institution or Learning Centre</h1>
+      <h1 class="mega mega--sm" data-split>Onboard Your College, Institute, or Event</h1>
       <p class="phead-lead">Register your Ahmedabad locality and primary education stream to preview your institutional listing.</p>
     </div>
   </section>
 
   <section class="section-pad">
     <div class="wrap auth-shell">
+      
+      <div class="ob-reg-video-card" style="position:relative;border-radius:22px;overflow:hidden;min-height:260px;background:#051F20;box-shadow:0 18px 40px rgba(5,31,32,0.16);margin-bottom:18px;">
+        <video autoplay muted loop playsinline preload="metadata" poster="/assets/images/hero-campus.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.78;" aria-hidden="true">
+          <source src="/assets/videos/institute-campus-hero.mp4" type="video/mp4">
+        </video>
+        <div style="position:relative;z-index:2;padding:28px 24px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(5,31,32,0.18) 0%,rgba(5,31,32,0.82) 100%);">
+          <span style="display:inline-block;align-self:flex-start;padding:4px 11px;border-radius:999px;background:rgba(218,241,222,0.22);border:1px solid rgba(218,241,222,0.4);color:#DAF1DE;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:10px;">ONBOARDS Ahmedabad</span>
+          <h3 style="margin:0 0 6px;color:#FFFFFF;font-size:1.35rem;line-height:1.2;">Partner With ONBOARDS Ahmedabad</h3>
+          <p style="margin:0;color:#EBF5EE;font-size:0.88rem;line-height:1.45;">Showcase real classrooms, live seat availability, and verified student reviews.</p>
+        </div>
+      </div>
       <div class="auth-card">
-        <h2 style="margin-bottom:16px">Register College / Institute </h2>
+        <h2 style="margin-bottom:16px">Register College / Institute / Event</h2>
         <form class="form-stack" id="institute-register-form" novalidate>
           <div class="form-group">
             <label for="inst-reg-contact-name">Coordinator Name</label>
@@ -142,6 +160,94 @@
             </select>
             <span class="field-error" id="inst-reg-category-error" aria-live="polite"></span>
           </div>
+
+          <!-- Dynamic Specifications: Tuition / Course / Institution -->
+          <div id="inst-spec-education" class="form-stack" style="padding:14px;border-radius:14px;background:#F3F6F4;border:1px solid rgba(5,31,32,0.10);">
+            <p class="label" style="margin:0 0 6px;color:#235347;">Tuition / Institute Specifications</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="form-group" style="margin:0;">
+                <label for="inst-reg-std-from">From Standard / Level</label>
+                <select class="form-control" id="inst-reg-std-from">
+                  <option value="Pre-Primary">Pre-Primary</option>
+                  <option value="Std 1">Std 1</option>
+                  <option value="Std 5">Std 5</option>
+                  <option value="Std 8" selected>Std 8</option>
+                  <option value="Std 9">Std 9</option>
+                  <option value="Std 11">Std 11</option>
+                  <option value="College / UG">College / UG</option>
+                  <option value="All Levels">All Levels</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label for="inst-reg-std-to">To Standard / Level</label>
+                <select class="form-control" id="inst-reg-std-to">
+                  <option value="Std 5">Std 5</option>
+                  <option value="Std 8">Std 8</option>
+                  <option value="Std 10">Std 10</option>
+                  <option value="Std 12" selected>Std 12</option>
+                  <option value="College / UG">College / UG</option>
+                  <option value="Postgraduate / Adult">Postgraduate / Adult</option>
+                  <option value="All Levels">All Levels</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="inst-reg-edu-stream">Education Stream</label>
+              <select class="form-control" id="inst-reg-edu-stream">
+                <option value="Science">Science</option>
+                <option value="Commerce">Commerce</option>
+                <option value="Arts & Humanities">Arts &amp; Humanities</option>
+                <option value="STEM & Coding">STEM &amp; Coding</option>
+                <option value="Languages & Skills">Languages &amp; Skills</option>
+                <option value="Competitive Exams">Competitive Exams (JEE / NEET / UPSC / IELTS)</option>
+                <option value="All Streams">All Streams</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic Specifications: Event -->
+          <div id="inst-spec-event" class="form-stack" hidden style="padding:14px;border-radius:14px;background:#F3F6F4;border:1px solid rgba(5,31,32,0.10);">
+            <p class="label" style="margin:0 0 6px;color:#235347;">Event Specifications</p>
+            <div class="form-group" style="margin:0;">
+              <label for="inst-reg-event-type">Event Type</label>
+              <select class="form-control" id="inst-reg-event-type">
+                <option value="Fun Event">Fun Event</option>
+                <option value="Tech Event">Tech Event</option>
+                <option value="Arts Event">Arts Event</option>
+                <option value="Cultural Event">Cultural Event</option>
+                <option value="Workshop / Camp">Workshop / Camp</option>
+                <option value="Seminar / Hackathon">Seminar / Hackathon</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="inst-reg-age-group">Target Age Group</label>
+              <select class="form-control" id="inst-reg-age-group">
+                <option value="12m-3y">12m&ndash;3y (Toddler Safe)</option>
+                <option value="3-5y">3&ndash;5y (Play &amp; Learn)</option>
+                <option value="5-8y">5&ndash;8y (Curious Minds)</option>
+                <option value="8-12y">8&ndash;12y (Skill Builder)</option>
+                <option value="12-16y" selected>12&ndash;16y (Teen Experiences)</option>
+                <option value="16+">16y+ (College &amp; Adult)</option>
+                <option value="All Ages">All Ages</option>
+              </select>
+            </div>
+          </div>
+
+          <script>
+          (function(){
+            var sel = document.getElementById('inst-reg-category');
+            var eduBox = document.getElementById('inst-spec-education');
+            var evtBox = document.getElementById('inst-spec-event');
+            if (!sel || !eduBox || !evtBox) return;
+            function syncSpecs() {
+              var isEvt = sel.value === 'Event';
+              eduBox.hidden = isEvt;
+              evtBox.hidden = !isEvt;
+            }
+            sel.addEventListener('change', syncSpecs);
+            syncSpecs();
+          })();
+          </script>
           <div class="form-group">
             <label for="inst-reg-password">Password</label>
             <div class="password-wrap">
@@ -165,7 +271,7 @@
             </label>
           </div>
           <div id="institute-register-feedback" role="status" aria-live="polite"></div>
-          <button type="submit" class="btn">Create Institute Account <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <button type="submit" class="btn">Create Partner Account <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </form>
         <div class="auth-links">
           <a href="institute-login.html">Already onboarded? Sign In &rarr;</a>
@@ -214,7 +320,7 @@
       <span class="foot-stamp" style="--x:80%;--y:32%;--r:9deg"><span class="wordmark">INSTITUTION</span></span>
       <span class="foot-clic" aria-hidden="true">Click</span>
       <div class="foot-cta">
-        <a class="btn btn-sm" href="index.html#discovery-section">Explore 65 Localities <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a class="btn btn-sm" href="index.html#discovery-section">Explore 66 Localities <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         <a class="btn btn-sm btn-ghost" href="account-type.html">Select Account Category</a>
       </div>
     </div>
@@ -301,5 +407,6 @@
 <script defer src="js/framer-experience.js"></script>
 <script src="js/covilla-motion.js" defer></script>
   <script src="js/smooth-transitions.js" defer></script>
+  <script src="/js/onboards-3d-suite.js" defer></script>
 </body>
 </html>

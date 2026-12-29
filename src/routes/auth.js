@@ -801,4 +801,100 @@ async function handleUnsubscribe(req, res) {
 router.get('/email/unsubscribe', handleUnsubscribe);
 router.post('/email/unsubscribe', handleUnsubscribe);
 
+
+const mobileOtpStore = new Map();
+
+function normalizeIndianMobile(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (digits.length === 10 && /^[6-9]/.test(digits)) return '+91' + digits;
+  if (digits.length === 12 && digits.startsWith('91') && /^[6-9]/.test(digits.slice(2))) return '+' + digits;
+  return null;
+}
+
+router.post('/otp/mobile-request', verifyCsrf, async (req, res) => {
+  try {
+    const phone = normalizeIndianMobile(req.body.phone);
+    if (!phone) {
+      return res.status(400).json({ error: 'Please enter a valid 10-digit Indian mobile number.' });
+    }
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const codeHash = hashSecretToken(code);
+    mobileOtpStore.set(phone, { codeHash, expiresAt: Date.now() + 10 * 60 * 1000, attempts: 0 });
+    const smsConfigured = Boolean(process.env.SMS_API_KEY);
+    return res.json({
+      ok: true,
+      phone,
+      smsConfigured,
+      message: smsConfigured ? 'OTP sent to your mobile number.' : 'Demo OTP generated for Ahmedabad parent sign-in.',
+      ...(smsConfigured ? {} : { devOtpPreview: code })
+    });
+  } catch (err) {
+    console.error('Mobile OTP request error:', err);
+    return res.status(500).json({ error: 'Could not generate mobile OTP.' });
+  }
+});
+
+router.post('/otp/mobile-verify', verifyCsrf, async (req, res) => {
+  try {
+    const phone = normalizeIndianMobile(req.body.phone);
+    const code = String(req.body.otp || req.body.code || '').trim();
+    const name = String(req.body.name || '').trim();
+    if (!phone || !/^\d{6}$/.test(code)) {
+      return res.status(400).json({ error: 'Valid mobile number and 6-digit OTP are required.' });
+    }
+    const rec = mobileOtpStore.get(phone);
+    if (!rec || Date.now() > rec.expiresAt) {
+      mobileOtpStore.delete(phone);
+      return res.status(400).json({ error: 'OTP has expired. Please request a new code.' });
+    }
+    rec.attempts += 1;
+    if (rec.attempts > 5) {
+      mobileOtpStore.delete(phone);
+      return res.status(429).json({ error: 'Too many invalid OTP attempts. Please request a new code.' });
+    }
+    if (hashSecretToken(code) !== rec.codeHash) {
+      return res.status(400).json({ error: 'Invalid OTP code.' });
+    }
+    mobileOtpStore.delete(phone);
+
+    let user = await get(
+      `SELECT u.*, r.name AS role FROM users u JOIN roles r ON r.id = u.role_id WHERE u.phone = ? LIMIT 1`,
+      [phone]
+    );
+    if (!user) {
+      const studentRole = await get("SELECT id FROM roles WHERE name = 'student'");
+      const synthEmail = 'parent.' + phone.replace(/\D/g, '') + '@mobile.onboards.local';
+      const pwdHash = await bcrypt.hash(uuidv4(), 10);
+      const ins = await run(
+        `INSERT INTO users (role_id, name, email, phone, password_hash, email_verified, age_group, guardian_consent_status, is_parent, terms_version, terms_accepted_at)
+         VALUES (?, ?, ?, ?, ?, 1, 'adult', 'not_required', 1, ?, datetime('now'))`,
+        [studentRole.id, name || 'Ahmedabad Parent', synthEmail, phone, pwdHash, CURRENT_TERMS_VERSION]
+      );
+      user = await get(
+        `SELECT u.*, r.name AS role FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = ?`,
+        [ins.lastID]
+      );
+    } else {
+      await run('UPDATE users SET is_parent = 1 WHERE id = ?', [user.id]);
+    }
+
+    const session = await createSession(res, user.id);
+    return res.json({
+      ok: true,
+      csrfToken: session.csrfToken,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        role: user.role,
+        isParent: true
+      }
+    });
+  } catch (err) {
+    console.error('Mobile OTP verify error:', err);
+    return res.status(500).json({ error: 'Could not verify mobile OTP.' });
+  }
+});
+
 module.exports = router;

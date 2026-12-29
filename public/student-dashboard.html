@@ -3,174 +3,532 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Student / Parent Dashboard — ONBOARDS Ahmedabad</title>
+<title>Student Dashboard — ONBOARDS Ahmedabad</title>
 <link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/onboards-theme.css">
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/css/framer-experience.css">
-<link rel="stylesheet" href="assets/css/premium-refresh.css">
-<link rel="stylesheet" href="assets/css/covilla-master.css">
-
-
-
-<link rel="stylesheet" href="/assets/css/editorial.css">
-<script defer src="/js/editorial.js"></script>
 <link rel="stylesheet" href="assets/css/onboards-2026.css">
 <link rel="stylesheet" href="assets/css/forest-master.css">
+<link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
+<link rel="stylesheet" href="/assets/css/student-studio.css">
+<link rel="stylesheet" href="/assets/css/folio-room.css">
 </head>
-<body>
-<header class="bms-header">
-  <div class="wrap bms-header__top">
-    <a class="bms-brand" href="index.html">
-      <img src="assets/icons/onbord-logo.png" alt="ONBOARDS Official Logo" width="52" height="36">
-      <span class="wordmark">ONBOARDS</span>
-    </a>
-    <div class="bms-header__right" style="margin-left:auto;">
-      <a href="category.html" class="btn btn-sm btn-ghost">Explore Learning</a>
-      <button type="button" class="btn btn-sm" id="st-logout-btn">Logout</button>
+<body class="st-studio-body">
+
+<main class="st-shell">
+  <!-- Guest Auth Gate -->
+  <section id="st-auth-gate" hidden class="st-auth-wrap" aria-label="Student Sign In Required">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+      <img src="assets/icons/onbord-logo.png" alt="ONBOARDS Logo" width="40" height="28">
+      <strong style="letter-spacing:-0.02em;color:#051F20;">ONBOARDS Ahmedabad</strong>
     </div>
-  </div>
-</header>
-
-<main class="admin-page">
-  <div class="wrap" style="padding-block:36px 72px;">
-    <div id="st-auth-gate" hidden class="admin-login-card">
-      <p class="label">Student / Parent Portal</p>
-      <h1 class="wide" style="margin-top:6px;">Sign In Required</h1>
-      <p style="color:var(--text-secondary);margin-top:8px;">Please sign in to view your saved listings, booking status, notifications, and profile.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-        <a href="student-login.html" class="btn">Student Login</a>
-        <a href="student-register.html" class="btn btn-ghost">Register</a>
-      </div>
-    </div>
-
-    <div id="st-dash-content" hidden>
-      <div class="admin-dash-head">
-        <div>
-          <p class="label">Student / Parent Dashboard</p>
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><h1 class="wide" id="st-welcome">Welcome</h1><span id="st-sse-pill" class="ob-live-pill"><span class="ob-live-pill__dot"></span><span id="st-sse-text">Live Sync Active</span></span></div>
-        </div>
-        <div class="admin-tabs" role="tablist">
-          <button type="button" class="btn btn-sm" data-st-tab="bookings">My Bookings</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="saved">Saved</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="enquiries">Enquiries</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="notifications">Notifications</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="searches">Recently Searched</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-st-tab="profile">Profile</button>
-        </div>
-      </div>
-
-
-      <div class="ob-kpi-grid" id="st-kpis" style="margin-top:18px;"><div class="ob-kpi-card"><strong id="st-kpi-bookings">0</strong><span>Total Bookings</span></div><div class="ob-kpi-card"><strong id="st-kpi-confirmed">0</strong><span>Confirmed / Completed</span></div><div class="ob-kpi-card"><strong id="st-kpi-saved">0</strong><span>Saved Programs</span></div><div class="ob-kpi-card"><strong id="st-kpi-notifs">0</strong><span>Unread Alerts</span></div></div>
-      <div class="admin-tab-pane" id="st-tab-bookings">
-        <div class="admin-panel-box">
-          <h2 style="font:700 1.15rem/1.3 var(--display);">My Bookings &amp; Seat Reservations</h2>
-          <div id="st-bookings-list" class="admin-list" style="margin-top:14px;"></div>
-        </div>
-      </div>
-
-      <div class="admin-tab-pane" id="st-tab-saved" hidden>
-        <div class="admin-panel-box">
-          <h2 style="font:700 1.15rem/1.3 var(--display);">Saved Listings</h2>
-          <div id="st-favs-list" class="admin-list" style="margin-top:14px;"></div>
-        </div>
-      </div>
-
-      <div class="admin-tab-pane" id="st-tab-enquiries" hidden>
-        <div class="admin-panel-box">
-          <h2 style="font:700 1.15rem/1.3 var(--display);">My Enquiries</h2>
-          <div id="st-enquiries-list" class="admin-list" style="margin-top:14px;"></div>
-        </div>
-      </div>
-
-      <div class="admin-tab-pane" id="st-tab-notifications" hidden>
-        <div class="admin-panel-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <h2 style="font:700 1.15rem/1.3 var(--display);">Notifications</h2>
-            <button type="button" class="btn btn-sm btn-ghost" id="st-read-all-btn">Mark All Read</button>
-          </div>
-          <div id="st-notifs-list" class="admin-list" style="margin-top:14px;"></div>
-        </div>
-      </div>
-
-
-      <div class="admin-tab-pane" id="st-tab-searches" hidden>
-        <div class="admin-panel-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <h2 style="font:700 1.15rem/1.3 var(--display);">Recently Searched History</h2>
-            <button type="button" class="btn btn-sm btn-ghost" id="st-clear-searches-btn">Clear History</button>
-          </div>
-          <div id="st-searches-list" class="ob-activity-grid" style="margin-top:14px;"></div>
-        </div>
-      </div>
-
-      <div class="admin-tab-pane" id="st-tab-profile" hidden>
-        <div class="admin-grid" style="align-items:start;">
-          <div class="admin-panel-box">
-            <h2 style="font:700 1.15rem/1.3 var(--display);">My Profile</h2>
-            <form id="st-profile-form" class="admin-form" style="margin-top:14px;">
-              <label><span>Full Name</span><input type="text" id="st-name" required></label>
-              <label><span>Phone</span><input type="tel" id="st-phone"></label>
-              <label><span>Preferred Locality</span><input type="text" id="st-loc"></label>
-              <label><span>Grade / Stage</span><input type="text" id="st-grade"></label>
-              <button type="submit" class="btn btn-sm">Save Profile</button>
-              <p id="st-prof-msg" class="form-feedback-box" role="status"></p>
-            </form>
-          </div>
-
-          <div class="admin-panel-box">
-            <h2 style="font:700 1.15rem/1.3 var(--display);">Email Verification &amp; Password</h2>
-            <div style="margin:12px 0 18px;padding:12px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--line);">
-              <p style="font-size:.88rem;margin:0 0 8px;">Email Status: <strong id="st-email-status">Checking...</strong></p>
-              <div id="st-otp-box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" hidden>
-                <button type="button" class="btn btn-sm btn-ghost" id="st-send-otp-btn">Send Verification OTP</button>
-                <input type="text" id="st-otp-input" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;">
-                <button type="button" class="btn btn-sm" id="st-verify-otp-btn">Verify Email</button>
-              </div>
-              <p id="st-otp-msg" class="form-feedback-box" role="status" style="margin-top:8px;"></p>
-            </div>
-
-            <form id="st-change-pw-form" class="admin-form">
-              <label><span>Current Password</span><input type="password" id="st-cur-pw" required></label>
-              <label><span>New Password (min 8 chars)</span><input type="password" id="st-new-pw" minlength="8" required></label>
-              <label><span>Confirm New Password</span><input type="password" id="st-conf-pw" minlength="8" required></label>
-              <button type="submit" class="btn btn-sm">Update Password</button>
-              <p id="st-pw-msg" class="form-feedback-box" role="status"></p>
-            </form>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section class="wrap" id="student-privacy-preferences" style="margin:24px auto 48px;" hidden>
-    <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:24px;box-shadow:0 8px 24px rgba(11,21,48,.05);">
-      <p class="label" style="color:#165DFF;">Privacy &amp; Communication Controls</p>
-      <h2 style="margin:6px 0 8px;font-size:1.35rem;color:#0B1530;">Account Consent &amp; Email Preferences</h2>
-      <p id="pref-guardian-status" style="font-size:.9rem;color:#475569;margin-bottom:14px;"></p>
-      <div class="ob-consent-box">
-        <label class="ob-consent-check">
-          <input type="checkbox" id="pref-marketing-optin">
-          <span><strong>Promotional Updates:</strong> Receive Ahmedabad course &amp; workshop announcements by email (transactional booking notices stay active regardless).</span>
-        </label>
-        <label class="ob-consent-check" id="pref-analytics-row">
-          <input type="checkbox" id="pref-analytics-optin">
-          <span><strong>Optional Discovery Analytics (18+ Adults Only):</strong> Allow anonymized, PII-free click and scroll summaries on public discovery pages to improve usability (30-day retention).</span>
-        </label>
-      </div>
-      <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm" id="pref-save-btn">Save Preferences</button>
-        <span id="pref-save-status" role="status" aria-live="polite" style="font-size:.86rem;color:#15803D;"></span>
-      </div>
+    <p class="label" style="margin:0;color:#235347;">Student / Parent Portal</p>
+    <h1 style="margin:6px 0 8px;font-size:1.7rem;color:#051F20;">Sign In to Your Dashboard</h1>
+    <p style="color:#5C6F69;margin:0 0 20px;line-height:1.5;">Access your Ahmedabad bookings, shortlisted institutes, 3D Folio Explorer, notifications, and profile settings.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="student-login.html" class="st-new-btn">Student Login</a>
+      <a href="student-register.html" class="st-logout-pill" style="display:inline-flex;align-items:center;text-decoration:none;">Create Account</a>
+      <a href="index.html" class="st-logout-pill" style="display:inline-flex;align-items:center;text-decoration:none;">Back to Home</a>
     </div>
   </section>
-  <script>
-  document.addEventListener('DOMContentLoaded', async function () {
-    if (!window.ONBORDS_API) return;
-    try {
-      const me = await window.ONBORDS_API.get('/api/auth/me');
-      if (!me || !me.user) return;
+
+  <!-- Logged-in Floating Workspace (Reference #1 in ONBOARDS Forest & Mint) -->
+  <div id="st-dash-content" hidden>
+    <!-- 1. Floating White Pill Top Navbar -->
+    <header class="nx-topbar">
+      <a href="index.html" class="nx-brand" aria-label="ONBOARDS Home">
+        <span class="nx-brand-mark"><img src="assets/icons/onbord-icon.png" alt="ONBOARDS"></span>
+        <span>ONBOARDS</span>
+      </a>
+
+      <nav class="nx-nav-tabs" aria-label="Student Workspace Sections">
+        <button type="button" class="nx-tab-btn is-active" data-st-tab="overview">Workspace</button>
+        <button type="button" class="nx-tab-btn" data-st-tab="folio">3D Explorer</button>
+        <button type="button" class="nx-tab-btn" data-st-tab="saved">Saved (<span id="st-top-saved-count">0</span>)</button>
+        <button type="button" class="nx-tab-btn" data-st-tab="enquiries">Enquiries</button>
+        <button type="button" class="nx-tab-btn" data-st-tab="searches">History</button>
+        <button type="button" class="nx-tab-btn" data-st-tab="profile">Profile</button>
+      </nav>
+
+      <div class="nx-top-right">
+        <div class="nx-mode-pill" aria-label="Quick view">
+          <a href="category.html" class="nx-mode-item">Directory</a>
+          <button type="button" class="nx-mode-item is-active" data-st-tab="overview">Dashboard</button>
+        </div>
+        <button type="button" class="nx-icon-btn" data-st-tab="notifications" title="Notifications" aria-label="Notifications">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="nx-notif-dot" id="st-notif-dot" hidden></span>
+        </button>
+        <button type="button" class="st-logout-pill" id="st-logout-btn">Logout</button>
+      </div>
+    </header>
+
+    <!-- 2. Main 3-Column Floating Workspace -->
+    <div class="nx-workspace" id="nx-workspace">
+      <!-- LEFT COLUMN: Greeting, Locality Pill, Big Metric & Mint Highlight Card -->
+      <aside class="nx-left" aria-label="Learner Summary">
+        <div class="nx-greet-row">
+          <div class="nx-avatar" id="st-avatar-initials">ST</div>
+          <h1 class="nx-greet-title" id="st-greet-name">Hey, Learner!</h1>
+        </div>
+
+        <a href="category.html" class="nx-locality-pill" title="Explore Ahmedabad localities">
+          <span class="nx-locality-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <span class="nx-locality-text">
+            <strong id="st-locality-label">Ahmedabad</strong>
+            <span id="st-stage-label">66 Verified Localities</span>
+          </span>
+        </a>
+
+        <div class="nx-big-metric">
+          <div class="nx-big-metric__val" id="st-readiness-pct">100%</div>
+          <div class="nx-big-metric__label" id="st-welcome">Ahmedabad Discovery Ready</div>
+        </div>
+
+        <div class="nx-highlight-card">
+          <div class="nx-highlight-head">
+            <strong>Learning Metrics</strong>
+            <span class="nx-highlight-pill" id="st-sse-pill">
+              <span class="st-sched-dot"></span> <span id="st-sse-text">Live Sync</span>
+            </span>
+          </div>
+          <div class="nx-highlight-stats" id="st-kpis">
+            <div>
+              <strong id="st-kpi-bookings">0</strong>
+              <span>Bookings</span>
+            </div>
+            <div>
+              <strong id="st-kpi-confirmed">0</strong>
+              <span>Confirmed</span>
+            </div>
+            <div>
+              <strong id="st-kpi-saved">0</strong>
+              <span>Saved</span>
+            </div>
+          </div>
+          <span id="st-kpi-notifs" hidden>0</span>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN: Active Items Feed + Tab Panes -->
+      <div class="nx-center">
+        <!-- TAB 1: Overview (Active Bookings + Verified Ahmedabad Recommendations) -->
+        <section class="st-pane" id="st-tab-overview">
+          <div class="nx-center-head">
+            <h2 class="nx-center-title">Active Items &amp; Bookings</h2>
+            <div class="st-filter-pills" role="group" aria-label="Filter recommended programs">
+              <button type="button" class="st-fpill is-active" data-rec-filter="all">All</button>
+              <button type="button" class="st-fpill" data-rec-filter="Tuitions">Tuitions</button>
+              <button type="button" class="st-fpill" data-rec-filter="Courses">Courses</button>
+              <button type="button" class="st-fpill" data-rec-filter="Events">Events</button>
+              <button type="button" class="st-fpill" data-rec-filter="Institutes">Institutes</button>
+            </div>
+          </div>
+
+          <!-- Bookings Cards -->
+          <div class="nx-feed-stack" id="st-bookings-list" style="margin-bottom:18px;"></div>
+
+          <!-- Recommended Ahmedabad Programs -->
+          <div class="nx-center-head" style="margin-top:22px;">
+            <h2 class="nx-center-title">Recommended in Ahmedabad</h2>
+            <span id="st-rec-count" style="font-size:0.82rem;color:#5C6F69;font-weight:700;">Verified Programs</span>
+          </div>
+          <div class="nx-feed-stack" id="st-recommended-grid"></div>
+        </section>
+
+        <!-- TAB 2: ONBOARDS 3D Folio Explorer -->
+        <section class="st-pane" id="st-tab-folio" hidden>
+          <div class="fr-root" id="ob-folio-room" aria-label="ONBOARDS Ahmedabad 3D Folio Explorer">
+            <div class="fr-topbar">
+              <div class="fr-counter">66 Ahmedabad Localities &middot; Verified</div>
+              <div class="fr-center-top">
+                <div class="fr-wordmark" title="ONBOARDS Hub"><span>ONBOARDS</span><span>Hub</span></div>
+                <div class="fr-search-wrap">
+                  <div class="fr-search-box">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input id="fr-search-input" type="search" placeholder="Search Ahmedabad tuitions, courses &amp; events" autocomplete="off" aria-label="Search Ahmedabad programs">
+                    <span class="fr-kbd">/</span>
+                  </div>
+                  <div class="fr-search-results" id="fr-search-results" hidden></div>
+                </div>
+              </div>
+              <div class="fr-top-right">
+                <button type="button" class="fr-jump-btn" data-st-tab="overview">&larr; Back to Workspace</button>
+                <button type="button" class="fr-shelf-btn" id="fr-shelf-btn">
+                  <span>Shortlist</span>
+                  <span class="fr-shelf-count" id="fr-shelf-count">0</span>
+                </button>
+                <div class="fr-shelf-dropdown" id="fr-shelf-dropdown" hidden>
+                  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#5C6F69;">Your Ahmedabad Shortlist</div>
+                  <div class="fr-shelf-grid" id="fr-shelf-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="fr-stage" id="fr-stage"></div>
+
+            <div class="fr-hero-copy">
+              <h2 class="fr-headline">
+                <span class="fr-line"><span class="fr-line-in">One Hub for</span></span>
+                <span class="fr-line">
+                  <span class="fr-line-in">
+                    Every
+                    <span class="fr-mini-book" id="fr-mini-book" title="Click to shuffle Ahmedabad programs">
+                      <span class="fr-mini-book__inner" id="fr-mini-book-inner"></span>
+                    </span>
+                    Curious Mind.
+                  </span>
+                </span>
+              </h2>
+              <p class="fr-subline">Interactive 3D showcase of verified Ahmedabad tuitions, courses, institutes &amp; weekend events.</p>
+              <button type="button" class="fr-cta" id="fr-cta-btn">View All Programs <span class="fr-cta__arr" aria-hidden="true">&rarr;</span></button>
+              <div class="fr-chips" role="group" aria-label="Filter Ahmedabad programs">
+                <button type="button" class="fr-chip" data-fr-cat="Tuitions">Tuitions <span>3</span></button>
+                <button type="button" class="fr-chip" data-fr-cat="Courses">Courses <span>3</span></button>
+                <button type="button" class="fr-chip" data-fr-cat="Events">Events <span>3</span></button>
+                <button type="button" class="fr-chip" data-fr-cat="Institutes">Institutes <span>3</span></button>
+              </div>
+            </div>
+
+            <button type="button" class="fr-close-btn" id="fr-close-btn" aria-label="Close program view">&times;</button>
+
+            <aside class="fr-focus-panel" aria-live="polite">
+              <div class="fr-fp-kicker" id="fr-fp-kicker">TUITIONS &middot; AHMEDABAD</div>
+              <h3 class="fr-fp-title" id="fr-fp-title">Navrangpura Foundation</h3>
+              <p class="fr-fp-author" id="fr-fp-author">Navrangpura, Ahmedabad</p>
+              <div class="fr-fp-meta">
+                <div><span>Fee</span><strong id="fr-fp-pages">₹1,800/mo</strong></div>
+                <div><span>Availability</span><strong id="fr-fp-edition">8 seats left</strong></div>
+                <div><span>Rating</span><strong id="fr-fp-score">4.9 / 5</strong></div>
+              </div>
+              <p class="fr-fp-note" id="fr-fp-note"></p>
+              <div class="fr-fp-actions">
+                <button type="button" class="fr-btn-black" id="fr-fp-read">View &amp; Book &rarr;</button>
+                <button type="button" class="fr-btn-outline" id="fr-fp-save">Save to Shortlist</button>
+              </div>
+            </aside>
+
+            <div class="fr-nav-arrows">
+              <button type="button" id="fr-prev-btn" aria-label="Previous program">&larr;</button>
+              <button type="button" id="fr-next-btn" aria-label="Next program">&rarr;</button>
+            </div>
+
+            <div class="fr-hints">Drag to spin &middot; Scroll to orbit &middot; Click any card to inspect</div>
+
+            <div class="fr-switch" role="group" aria-label="Switch layout">
+              <button type="button" class="is-active" data-fr-layout="orbit">Orbit</button>
+              <button type="button" data-fr-layout="grid">Grid</button>
+            </div>
+
+            <div class="fr-tooltip" id="fr-tooltip" role="status" aria-live="polite"></div>
+            <div class="fr-toast" id="fr-toast" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: Saved Listings -->
+        <section class="st-pane" id="st-tab-saved" hidden>
+          <div class="st-panel-card">
+            <div class="nx-center-head">
+              <h2 class="nx-center-title">Saved Listings</h2>
+              <span style="font-size:0.82rem;color:#5C6F69;">Your Ahmedabad Shortlist</span>
+            </div>
+            <div id="st-favs-list" class="admin-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: My Enquiries -->
+        <section class="st-pane" id="st-tab-enquiries" hidden>
+          <div class="st-panel-card">
+            <div class="nx-center-head">
+              <h2 class="nx-center-title">My Enquiries</h2>
+              <span style="font-size:0.82rem;color:#5C6F69;">Direct Institute Messages</span>
+            </div>
+            <div id="st-enquiries-list" class="admin-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: Notifications -->
+        <section class="st-pane" id="st-tab-notifications" hidden>
+          <div class="st-panel-card">
+            <div class="nx-center-head">
+              <h2 class="nx-center-title">Notifications</h2>
+              <button type="button" class="st-fpill" id="st-read-all-btn">Mark All Read</button>
+            </div>
+            <div id="st-notifs-list" class="admin-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 6: Recently Searched -->
+        <section class="st-pane" id="st-tab-searches" hidden>
+          <div class="st-panel-card">
+            <div class="nx-center-head">
+              <h2 class="nx-center-title">Recently Searched</h2>
+              <button type="button" class="st-fpill" id="st-clear-searches-btn">Clear History</button>
+            </div>
+            <div id="st-searches-list" class="ob-activity-grid"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: Profile, Security & Privacy -->
+        <section class="st-pane" id="st-tab-profile" hidden>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+            <div class="st-panel-card">
+              <h2 style="margin:0 0 14px;font-size:1.08rem;color:#051F20;">My Profile</h2>
+              <form id="st-profile-form" class="admin-form">
+                <label><span>Full Name</span><input type="text" id="st-name" required></label>
+                <label><span>Phone</span><input type="tel" id="st-phone"></label>
+                <label><span>Preferred Locality</span><input type="text" id="st-loc" placeholder="e.g., Navrangpura, Satellite"></label>
+                <label><span>Grade / Stage</span><input type="text" id="st-grade" placeholder="e.g., Std 10 CBSE, College, Parent"></label>
+                <button type="submit" class="st-new-btn" style="margin-top:6px;">Save Profile</button>
+                <p id="st-prof-msg" class="form-feedback-box" role="status"></p>
+              </form>
+            </div>
+
+            <div class="st-panel-card">
+              <h2 style="margin:0 0 14px;font-size:1.08rem;color:#051F20;">Email Verification &amp; Password</h2>
+              <div style="margin:0 0 16px;padding:12px;border-radius:14px;background:#F4F7F5;border:1px solid rgba(5,31,32,0.08);">
+                <p style="font-size:0.86rem;margin:0 0 8px;">Email Status: <strong id="st-email-status">Checking...</strong></p>
+                <div id="st-otp-box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" hidden>
+                  <button type="button" class="st-fpill" id="st-send-otp-btn">Send OTP</button>
+                  <input type="text" id="st-otp-input" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="width:110px;padding:6px 10px;border:1px solid rgba(5,31,32,0.16);border-radius:10px;">
+                  <button type="button" class="st-fpill is-active" id="st-verify-otp-btn">Verify</button>
+                </div>
+                <p id="st-otp-msg" class="form-feedback-box" role="status" style="margin-top:6px;"></p>
+              </div>
+
+              <form id="st-change-pw-form" class="admin-form">
+                <label><span>Current Password</span><input type="password" id="st-cur-pw" required></label>
+                <label><span>New Password (min 8 chars)</span><input type="password" id="st-new-pw" minlength="8" required></label>
+                <label><span>Confirm New Password</span><input type="password" id="st-conf-pw" minlength="8" required></label>
+                <button type="submit" class="st-new-btn" style="margin-top:6px;">Update Password</button>
+                <p id="st-pw-msg" class="form-feedback-box" role="status"></p>
+              </form>
+            </div>
+          </div>
+
+          <div class="st-panel-card" id="student-privacy-preferences" style="margin-top:16px;" hidden>
+            <p class="label" style="color:#235347;margin:0;">Privacy &amp; Communication Controls</p>
+            <h3 style="margin:6px 0 8px;font-size:1.08rem;color:#051F20;">Account Consent &amp; Email Preferences</h3>
+            <p id="pref-guardian-status" style="font-size:0.86rem;color:#5C6F69;margin:0 0 12px;"></p>
+            <div class="ob-consent-box">
+              <label class="ob-consent-check">
+                <input type="checkbox" id="pref-marketing-optin">
+                <span><strong>Promotional Updates:</strong> Receive Ahmedabad course &amp; workshop announcements by email (transactional booking notices stay active regardless).</span>
+              </label>
+              <label class="ob-consent-check" id="pref-analytics-row">
+                <input type="checkbox" id="pref-analytics-optin">
+                <span><strong>Optional Discovery Analytics (18+ Adults Only):</strong> Allow anonymized, PII-free click and scroll summaries on public discovery pages (30-day retention).</span>
+              </label>
+            </div>
+            <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="st-new-btn" id="pref-save-btn">Save Preferences</button>
+              <span id="pref-save-status" role="status" aria-live="polite" style="font-size:0.85rem;color:#15803D;"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Parent-only Kids Safety Module (hidden automatically for Student accounts) -->
+        <section id="kc-parent-module" class="st-panel-card" style="margin-top:18px;" hidden>
+          <span class="kc-pill">ONBOARDS Parent &amp; Kids Safety &bull; Ahmedabad</span>
+          <h2 style="margin:8px 0 14px;font-size:1.12rem;color:#051F20;">My Children, QR Pickup Passes &amp; Birthday Inquiries</h2>
+          <div class="kc-grid-2">
+            <div>
+              <h3>My Children</h3>
+              <div id="kc-children-list"></div>
+              <form id="kc-add-child-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <input id="kc-child-name" class="kc-input" type="text" placeholder="Child Name" required>
+                <input id="kc-child-dob" class="kc-input" type="date" required>
+                <button type="submit" class="kc-btn">Add Child</button>
+              </form>
+            </div>
+            <div>
+              <h3>My QR Pickup Passes</h3>
+              <div id="kc-qr-passes-list"></div>
+              <h3 style="margin-top:18px;">My Birthday Inquiries</h3>
+              <div id="kc-bday-my-list"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Fast Commands + 3D Folio Explorer Card (Reference #1) -->
+      <aside class="nx-right" aria-label="Fast Commands and 3D Explorer">
+        <div>
+          <div class="nx-cmd-head" style="margin-bottom:12px;">
+            <h2>Fast commands</h2>
+            <a href="category.html" style="font-size:0.78rem;font-weight:700;color:#235347;text-decoration:none;">+ Browse All</a>
+          </div>
+          <div class="nx-cmd-list">
+            <button type="button" class="nx-cmd-row" data-st-tab="folio" id="st-open-folio-btn">
+              <span>Launch 3D Folio Explorer for verified Ahmedabad programmes</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <a href="category.html?id=event" class="nx-cmd-row">
+              <span>Find free ₹0 weekend workshops &amp; seminars in Ahmedabad</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </a>
+            <button type="button" class="nx-cmd-row" data-st-tab="profile">
+              <span>Update your preferred Ahmedabad locality &amp; consent settings</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="nx-voice-card">
+          <span class="nx-voice-pill">Interactive 3D Hub</span>
+          <h3>Explore Ahmedabad in 3D Orbit</h3>
+          <p id="st-note-bookings">Spin, drag &amp; inspect 12 verified Ahmedabad tuitions, courses, institutes, and weekend workshops.</p>
+          <div class="st-hub-thumbs">
+            <img src="/assets/images/stream-tuition.webp" alt="Ahmedabad Tuition">
+            <img src="/assets/images/illus-maker-labs.webp" alt="Ahmedabad STEM Lab">
+            <img src="/assets/images/photo-coding-bootcamp.webp" alt="Ahmedabad Coding Track">
+          </div>
+          <button type="button" class="st-mint-btn" data-st-tab="folio">Open 3D Explorer &nearr;</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script defer src="js/api.js"></script>
+<script defer src="js/realtime-client.js"></script>
+<script defer src="js/password-toggle.js"></script>
+<script defer src="/js/kidzcamp-enhancements.js"></script>
+<script defer src="/js/folio-room.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async function () {
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function mapCat(raw) {
+    const c = String(raw || '').toLowerCase();
+    if (c.includes('tuition')) return 'Tuitions';
+    if (c.includes('course')) return 'Courses';
+    if (c.includes('event') || c.includes('camp') || c.includes('playzone') || c.includes('workshop')) return 'Events';
+    return 'Institutes';
+  }
+
+  const FALLBACK_RECS = [
+    { id: 'rec-1', name: 'Navrangpura Maths & Science Batch', locality: 'Navrangpura', category: 'Tuitions', fee: '₹1,800/mo', img: '/assets/images/stream-tuition.webp', href: 'category.html?id=tuition' },
+    { id: 'rec-2', name: 'Full-Stack Web & UI Studio Track', locality: 'Satellite', category: 'Courses', fee: '₹3,500/term', img: '/assets/images/photo-coding-bootcamp.webp', href: 'category.html?id=course' },
+    { id: 'rec-3', name: 'Weekend Robotics & Mini-Rover Lab', locality: 'Vastrapur', category: 'Events', fee: '₹499', img: '/assets/images/illus-maker-labs.webp', href: '/kids' },
+    { id: 'rec-4', name: 'Ellisbridge Heritage Study Library', locality: 'Ellisbridge', category: 'Institutes', fee: '₹900/mo', img: '/assets/images/photo-library-reading.webp', href: 'category.html?id=other' }
+  ];
+
+  let allRecs = FALLBACK_RECS.slice();
+  let activeRecFilter = 'all';
+
+  function renderRecommendations() {
+    const grid = document.getElementById('st-recommended-grid');
+    if (!grid) return;
+    const list = activeRecFilter === 'all' ? allRecs : allRecs.filter(r => r.category === activeRecFilter);
+    const shown = (list.length ? list : allRecs).slice(0, 4);
+    const countEl = document.getElementById('st-rec-count');
+    if (countEl) countEl.textContent = shown.length + ' Verified in Ahmedabad';
+
+    grid.innerHTML = shown.map(item => (
+      '<article class="nx-item-card">' +
+        '<div class="nx-item-top">' +
+          '<div class="nx-item-title-wrap">' +
+            '<div class="nx-item-thumb"><img src="' + esc(item.img) + '" alt="' + esc(item.name) + '"></div>' +
+            '<h3 class="nx-item-title">' + esc(item.name) + '</h3>' +
+          '</div>' +
+          '<span class="nx-badge nx-badge--mint">' + esc(item.category) + '</span>' +
+        '</div>' +
+        '<div class="nx-item-meta-grid">' +
+          '<div><span>Locality</span><strong>' + esc(item.locality) + '</strong></div>' +
+          '<div><span>Fee</span><strong>' + esc(item.fee) + '</strong></div>' +
+          '<div><span>Verification</span><strong>ONBOARDS Verified</strong></div>' +
+        '</div>' +
+        '<div class="nx-item-foot">' +
+          '<span class="nx-item-note">Ahmedabad, Gujarat &middot; Instant booking</span>' +
+          '<a class="nx-action-pill nx-action-pill--primary" href="' + esc(item.href) + '">View &amp; Book &rarr;</a>' +
+        '</div>' +
+      '</article>'
+    )).join('');
+  }
+
+  function activateTab(target) {
+    document.querySelectorAll('.nx-tab-btn[data-st-tab]').forEach(b => {
+      b.classList.toggle('is-active', b.getAttribute('data-st-tab') === target);
+    });
+    document.querySelectorAll('.st-pane').forEach(p => {
+      p.hidden = p.id !== 'st-tab-' + target;
+    });
+    const ws = document.getElementById('nx-workspace');
+    if (ws) ws.classList.toggle('is-folio-wide', target === 'folio');
+    if (target === 'folio') {
+      setTimeout(() => {
+        if (typeof window.ONBOARDS_FOLIO_RESIZE === 'function') window.ONBOARDS_FOLIO_RESIZE();
+      }, 40);
+    }
+  }
+
+  document.querySelectorAll('[data-st-tab]').forEach(btn => {
+    btn.addEventListener('click', () => activateTab(btn.getAttribute('data-st-tab')));
+  });
+
+  document.querySelectorAll('[data-rec-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeRecFilter = btn.getAttribute('data-rec-filter');
+      document.querySelectorAll('[data-rec-filter]').forEach(b => b.classList.toggle('is-active', b === btn));
+      renderRecommendations();
+    });
+  });
+
+  try {
+    const me = await window.ONBORDS_API.get('/api/auth/me');
+    if (!me || !me.user) {
+      document.getElementById('st-auth-gate').hidden = false;
+      return;
+    }
+
+    document.getElementById('st-dash-content').hidden = false;
+    const firstName = String(me.user.name || 'Learner').trim().split(/\s+/)[0];
+    const initials = String(me.user.name || 'ST').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+    const locLabel = me.profile?.preferred_locality || 'Ahmedabad';
+    const stageLabel = me.profile?.grade_or_stage || 'Student';
+
+    document.getElementById('st-avatar-initials').textContent = initials || 'ST';
+    document.getElementById('st-greet-name').textContent = 'Hey, ' + firstName + '!';
+    document.getElementById('st-locality-label').textContent = locLabel;
+    document.getElementById('st-stage-label').textContent = stageLabel + ' · Ahmedabad';
+    document.getElementById('st-welcome').textContent = 'Profile & Discovery Readiness';
+
+    document.getElementById('st-name').value = me.user.name || '';
+    document.getElementById('st-phone').value = me.user.phone || '';
+    document.getElementById('st-loc').value = me.profile?.preferred_locality || '';
+    document.getElementById('st-grade').value = me.profile?.grade_or_stage || '';
+
+    // Compute real profile readiness %
+    let filled = 1;
+    if (me.user.phone) filled++;
+    if (me.profile?.preferred_locality) filled++;
+    if (me.profile?.grade_or_stage) filled++;
+    if (me.user.emailVerified) filled++;
+    document.getElementById('st-readiness-pct').textContent = Math.round((filled / 5) * 100) + '%';
+
+    // Parent-only module visibility (MUST stay hidden for Student accounts)
+    (function syncParentModuleVisibility() {
+      const pm = document.getElementById('kc-parent-module');
+      if (!pm) return;
+      const stage = String(me.profile?.grade_or_stage || document.getElementById('st-grade')?.value || '').toLowerCase();
+      pm.hidden = !/parent|guardian|mother|father/.test(stage);
+      const gradeEl = document.getElementById('st-grade');
+      if (gradeEl && !gradeEl.dataset.parentBound) {
+        gradeEl.dataset.parentBound = '1';
+        gradeEl.addEventListener('input', function () {
+          pm.hidden = !/parent|guardian|mother|father/.test(String(gradeEl.value || '').toLowerCase());
+        });
+      }
+    })();
+
+    // Privacy & Consent Controls
+    (function setupPrivacy() {
       const box = document.getElementById('student-privacy-preferences');
       const gEl = document.getElementById('pref-guardian-status');
       const mChk = document.getElementById('pref-marketing-optin');
@@ -178,6 +536,7 @@
       const aRow = document.getElementById('pref-analytics-row');
       const btn = document.getElementById('pref-save-btn');
       const st = document.getElementById('pref-save-status');
+      if (!box) return;
       box.hidden = false;
       mChk.checked = Boolean(me.user.marketingOptIn);
       aChk.checked = Boolean(me.user.analyticsOptIn);
@@ -196,43 +555,36 @@
             marketingOptIn: mChk.checked,
             ...(me.user.ageGroup === 'adult' ? { analyticsOptIn: aChk.checked } : {})
           });
+          st.style.color = '#15803D';
           st.textContent = 'Preferences saved.';
         } catch (err) {
           st.style.color = '#B91C1C';
           st.textContent = err.message || 'Could not save preferences.';
         }
       });
-    } catch (_e) {}
-  });
-  </script>
-</main>
+    })();
 
-<script defer src="js/api.js"></script>
-<script defer src="js/realtime-client.js"></script>
-<script defer src="js/password-toggle.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', async function () {
-  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-  try {
-    const me = await window.ONBORDS_API.get('/api/auth/me');
-    if (!me.user) {
-      document.getElementById('st-auth-gate').hidden = false;
-      return;
-    }
-    document.getElementById('st-dash-content').hidden = false;
-    document.getElementById('st-welcome').textContent = 'Welcome, ' + me.user.name;
-    document.getElementById('st-name').value = me.user.name || '';
-    document.getElementById('st-phone').value = me.user.phone || '';
-    document.getElementById('st-loc').value = me.profile?.preferred_locality || '';
-    document.getElementById('st-grade').value = me.profile?.grade_or_stage || '';
-
-    document.querySelectorAll('[data-st-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-st-tab');
-        document.querySelectorAll('[data-st-tab]').forEach(b => b.classList.toggle('btn-ghost', b !== btn));
-        document.querySelectorAll('.admin-tab-pane').forEach(p => { p.hidden = p.id !== 'st-tab-' + target; });
-      });
-    });
+    // Load Recommended Ahmedabad Programs live
+    try {
+      const listRes = await window.ONBORDS_API.get('/api/listings?limit=12');
+      const items = (listRes && Array.isArray(listRes.items)) ? listRes.items : [];
+      if (items.length) {
+        allRecs = items.map((it, idx) => {
+          const fb = FALLBACK_RECS[idx % FALLBACK_RECS.length];
+          const feeNum = Number(it.fee_min ?? it.price ?? 0);
+          return {
+            id: String(it.id),
+            name: it.name || it.title || fb.name,
+            locality: it.locality_name || it.locality || 'Ahmedabad',
+            category: mapCat(it.category_id || it.category_name || it.category),
+            fee: feeNum === 0 ? 'Free ₹0' : '₹' + feeNum.toLocaleString('en-IN'),
+            img: it.image_url || it.cover_image || fb.img,
+            href: 'listing-details.html?id=' + encodeURIComponent(it.id)
+          };
+        });
+      }
+    } catch (_) {}
+    renderRecommendations();
 
     async function loadDashboardData() {
       const [bkRes, enqRes, notifRes] = await Promise.all([
@@ -244,43 +596,84 @@ document.addEventListener('DOMContentLoaded', async function () {
       const favs = bkRes.favourites || [];
       document.getElementById('st-favs-list').innerHTML = favs.length
         ? favs.map(f => '<div class="admin-list-item"><strong><a href="listing-details.html?id=' + encodeURIComponent(f.id) + '">' + esc(f.name) + '</a></strong><span>' + esc(f.category_name) + ' • ' + esc(f.locality_name) + '</span></div>').join('')
-        : '<p style="color:var(--text-secondary);">No saved listings yet.</p>';
+        : '<p style="color:#5C6F69;">No saved listings yet. Save any Ahmedabad program from the directory or 3D Explorer.</p>';
 
       const bks = bkRes.bookings || [];
-      document.getElementById('st-bookings-list').innerHTML = bks.length
-        ? bks.map(b => {
-            const canCancel = b.status === 'pending' || b.status === 'confirmed';
-            return '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">' +
-              '<div><strong><a href="listing-details.html?id=' + encodeURIComponent(b.listing_id) + '">' + esc(b.listing_name) + '</a> (' + esc(b.reference_code) + ')</strong><br>' +
-              '<span>Status: <b>' + esc(b.status.toUpperCase()) + '</b> • ' + esc(b.locality_name) + (b.batch_name ? ' • ' + esc(b.batch_name) : '') + (b.preferred_date ? ' • Date: ' + esc(b.preferred_date) : '') + '</span></div>' +
-              (canCancel ? '<button type="button" class="btn btn-sm btn-ghost" data-cancel-bk="' + b.id + '">Cancel</button>' : '') +
-            '</div>';
-          }).join('')
-        : '<p style="color:var(--text-secondary);">No booking requests yet.</p>';
+      const bkContainer = document.getElementById('st-bookings-list');
+      const noteBk = document.getElementById('st-note-bookings');
+
+      if (bks.length) {
+        if (noteBk) noteBk.textContent = bks.length + ' active booking(s) · Latest ref: ' + (bks[0].reference_code || 'Verified');
+        bkContainer.innerHTML = bks.map(b => {
+          const canCancel = b.status === 'pending' || b.status === 'confirmed';
+          const badgeClass = b.status === 'confirmed' ? 'nx-badge--mint' : 'nx-badge--amber';
+          return (
+            '<article class="nx-item-card">' +
+              '<div class="nx-item-top">' +
+                '<h3 class="nx-item-title"><a href="listing-details.html?id=' + encodeURIComponent(b.listing_id) + '" style="color:inherit;text-decoration:none;">' + esc(b.listing_name) + '</a></h3>' +
+                '<span class="nx-badge ' + badgeClass + '">' + esc(String(b.status || 'pending').toUpperCase()) + '</span>' +
+              '</div>' +
+              '<div class="nx-item-meta-grid">' +
+                '<div><span>Reference</span><strong>' + esc(b.reference_code) + '</strong></div>' +
+                '<div><span>Locality</span><strong>' + esc(b.locality_name || 'Ahmedabad') + '</strong></div>' +
+                '<div><span>Date / Batch</span><strong>' + esc(b.preferred_date || b.batch_name || 'Confirmed Slot') + '</strong></div>' +
+              '</div>' +
+              '<div class="nx-item-foot">' +
+                '<span class="nx-item-note">ONBOARDS Verified Seat</span>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                  '<a class="nx-action-pill" href="listing-details.html?id=' + encodeURIComponent(b.listing_id) + '">View Details</a>' +
+                  (canCancel ? '<button type="button" class="nx-action-pill" data-cancel-bk="' + esc(b.id) + '">Cancel</button>' : '') +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      } else {
+        bkContainer.innerHTML = (
+          '<article class="nx-item-card">' +
+            '<div class="nx-item-top">' +
+              '<h3 class="nx-item-title">Book Your First Ahmedabad Seat</h3>' +
+              '<span class="nx-badge nx-badge--forest">Quick Start</span>' +
+            '</div>' +
+            '<div class="nx-item-meta-grid">' +
+              '<div><span>Coverage</span><strong>66 Ahmedabad Areas</strong></div>' +
+              '<div><span>Streams</span><strong>Tuitions · Courses · Events</strong></div>' +
+              '<div><span>Confirmation</span><strong>Instant Seat Ref</strong></div>' +
+            '</div>' +
+            '<div class="nx-item-foot">' +
+              '<span class="nx-item-note">No bookings yet — pick a verified programme below or spin the 3D Explorer.</span>' +
+              '<a class="nx-action-pill nx-action-pill--primary" href="category.html">Explore Directory &rarr;</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }
 
       const enqs = enqRes.enquiries || [];
       document.getElementById('st-enquiries-list').innerHTML = enqs.length
         ? enqs.map(e => '<div class="admin-list-item"><strong>' + esc(e.listing_name || 'General Enquiry') + '</strong><span>Status: ' + esc(e.status) + ' • ' + esc(e.message) + '</span></div>').join('')
-        : '<p style="color:var(--text-secondary);">No enquiries submitted yet.</p>';
+        : '<p style="color:#5C6F69;">No enquiries submitted yet.</p>';
 
       const notifs = notifRes.notifications || [];
+      const unread = notifs.filter(n => !n.is_read).length;
       document.getElementById('st-notifs-list').innerHTML = notifs.length
         ? notifs.map(n => '<div class="admin-list-item"><strong>' + esc(n.title) + (n.is_read ? '' : ' (New)') + '</strong><span>' + esc(n.body) + '</span></div>').join('')
-        : '<p style="color:var(--text-secondary);">No notifications yet.</p>';
+        : '<p style="color:#5C6F69;">No notifications yet.</p>';
 
       document.getElementById('st-kpi-bookings').textContent = String(bks.length);
       document.getElementById('st-kpi-confirmed').textContent = String(bks.filter(b => b.status === 'confirmed' || b.status === 'completed').length);
       document.getElementById('st-kpi-saved').textContent = String(favs.length);
-      document.getElementById('st-kpi-notifs').textContent = String(notifs.filter(n => !n.is_read).length);
+      document.getElementById('st-top-saved-count').textContent = String(favs.length);
+      document.getElementById('st-kpi-notifs').textContent = String(unread);
+      const dot = document.getElementById('st-notif-dot');
+      if (dot) dot.hidden = unread === 0;
 
       try {
         const srRes = await window.ONBORDS_API.get('/api/search/history');
         const sItems = srRes.items || [];
         document.getElementById('st-searches-list').innerHTML = sItems.length
           ? sItems.map(s => '<div class="ob-activity-card"><div class="ob-activity-card__info"><a class="ob-activity-card__title" href="category.html?q=' + encodeURIComponent(s.query_text) + '">' + esc(s.query_text) + '</a><div class="ob-activity-card__meta"><span>' + esc(s.locality || 'Ahmedabad') + '</span></div></div></div>').join('')
-          : '<p style="color:var(--text-secondary);">No recent searches recorded yet.</p>';
+          : '<p style="color:#5C6F69;">No recent searches recorded yet.</p>';
       } catch (_e) {}
-
     }
 
     await loadDashboardData();
@@ -291,10 +684,11 @@ document.addEventListener('DOMContentLoaded', async function () {
     });
 
     if (window.ONBOARDS_REALTIME) {
-      const sp = document.getElementById('st-sse-pill');
       const sx = document.getElementById('st-sse-text');
       window.ONBOARDS_REALTIME.connect({
-        onStatus(s) { if (sp && sx) { sp.classList.toggle('is-reconnecting', s !== 'connected'); sx.textContent = s === 'connected' ? 'Live Sync Active' : 'Reconnecting...'; } },
+        onStatus(s) {
+          if (sx) sx.textContent = s === 'connected' ? 'Live Sync' : 'Syncing...';
+        },
         onEvent(evt) { if (evt && evt !== 'connected') loadDashboardData().catch(() => {}); },
         fallbackPoll() { loadDashboardData().catch(() => {}); }
       });
@@ -377,12 +771,18 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.getElementById('st-profile-form').addEventListener('submit', async function (e) {
       e.preventDefault();
       const msg = document.getElementById('st-prof-msg');
+      const newName = document.getElementById('st-name').value.trim();
+      const newLoc = document.getElementById('st-loc').value.trim();
+      const newGrade = document.getElementById('st-grade').value.trim();
       await window.ONBORDS_API.put('/api/auth/profile', {
-        name: document.getElementById('st-name').value.trim(),
+        name: newName,
         phone: document.getElementById('st-phone').value.trim(),
-        preferredLocality: document.getElementById('st-loc').value.trim(),
-        gradeOrStage: document.getElementById('st-grade').value.trim()
+        preferredLocality: newLoc,
+        gradeOrStage: newGrade
       });
+      document.getElementById('st-greet-name').textContent = 'Hey, ' + (newName.split(/\s+/)[0] || 'Learner') + '!';
+      document.getElementById('st-locality-label').textContent = newLoc || 'Ahmedabad';
+      document.getElementById('st-stage-label').textContent = (newGrade || 'Student') + ' · Ahmedabad';
       msg.textContent = 'Profile updated.';
       msg.className = 'form-feedback-box form-feedback-box--success is-visible';
     });
@@ -396,11 +796,5 @@ document.addEventListener('DOMContentLoaded', async function () {
   }
 });
 </script>
-<script defer src="/vendor/gsap/gsap.min.js"></script>
-<script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
-<script defer src="/js/motion-system.js"></script>
-<script defer src="js/framer-experience.js"></script>
-<script src="js/covilla-motion.js" defer></script>
-  <script src="js/smooth-transitions.js" defer></script>
 </body>
 </html>

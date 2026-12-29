@@ -1,0 +1,408 @@
+/* ============================================================================
+   ONBOARDS — Elo One Results Inspired 3-Card Showcase (Strict Forest & Mint)
+   3 tall portrait cards with 2-stat KPI split + 3 stacked translucent glass
+   sheets rising behind the rounded bottom photo. Zero Google Fonts.
+   ============================================================================ */
+
+.ob-elo-section {
+  position: relative;
+  padding: clamp(36px, 5vw, 68px) 0 clamp(44px, 6vw, 76px);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ob-elo-section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  width: min(1160px, 94%);
+  height: 74%;
+  border-radius: 48px;
+  background: radial-gradient(ellipse at center, rgba(218, 241, 222, 0.45) 0%, rgba(243, 246, 244, 0.25) 55%, transparent 100%);
+  filter: blur(28px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ob-elo-inner {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.ob-elo-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(26px, 3.6vw, 40px);
+}
+
+.ob-elo-title {
+  margin: 10px 0 10px;
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--jb-forest-950, #051F20);
+}
+
+.ob-elo-title strong {
+  color: var(--jb-forest-700, #235347);
+}
+
+.ob-elo-lead {
+  margin: 0 auto;
+  max-width: 60ch;
+  font-size: clamp(0.92rem, 1.2vw, 1.04rem);
+  line-height: 1.55;
+  color: var(--jb-ink-muted, #4A5E58);
+}
+
+.ob-elo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ob-elo-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: #FFFFFF;
+  width: 100%;
+  aspect-ratio: 249.3 / 288;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #051F20;
+  box-shadow: 0 18px 42px rgba(5, 31, 32, 0.14);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease;
+}
+
+.ob-elo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 56px rgba(5, 31, 32, 0.22);
+}
+
+.ob-elo-card__in {
+  position: absolute;
+  inset: 0;
+  padding: 20px 18px 0;
+  background: radial-gradient(ellipse 90% 130% at 82% 45%, #235347 0%, #051F20 100%);
+}
+
+.ob-elo-card--mint .ob-elo-card__in {
+  background: linear-gradient(135deg, #163832 0%, #235347 52%, #2F7A61 100%);
+}
+
+.ob-elo-card--pine .ob-elo-card__in {
+  background: radial-gradient(ellipse 90% 130% at 80% 42%, #1B4B3E 0%, #07221F 100%);
+}
+
+.ob-elo-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ob-elo-card__name {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.35vw, 1.24rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+}
+
+.ob-elo-card__sub {
+  margin: 5px 0 0;
+  font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+  color: rgba(218, 241, 222, 0.88);
+  font-weight: 400;
+}
+
+.ob-elo-card__icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(218, 241, 222, 0.14);
+  border: 1px solid rgba(218, 241, 222, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #DAF1DE;
+}
+
+.ob-elo-stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(16px, 2vw, 24px);
+}
+
+.ob-elo-vr {
+  width: 1px;
+  height: 44px;
+  background: rgba(218, 241, 222, 0.35);
+}
+
+.ob-elo-stat-num {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.ob-elo-stat-lab {
+  margin: 5px 0 0;
+  font-size: clamp(0.7rem, 0.86vw, 0.8rem);
+  line-height: 1.25;
+  color: rgba(218, 241, 222, 0.82);
+}
+
+/* Signature Elo One 3-Layer Stacked Translucent Glass Sheets */
+.ob-elo-sheet {
+  position: absolute;
+  bottom: 0;
+  border-radius: 14px 14px 0 0;
+  pointer-events: none;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-elo-sheet--3 {
+  left: 13.5%;
+  right: 13.5%;
+  top: 40.5%;
+  background: rgba(218, 241, 222, 0.20);
+}
+
+.ob-elo-sheet--2 {
+  left: 9%;
+  right: 9%;
+  top: 43.8%;
+  background: rgba(218, 241, 222, 0.32);
+}
+
+.ob-elo-sheet--1 {
+  left: 4.5%;
+  right: 4.5%;
+  top: 47.2%;
+  background: rgba(255, 255, 255, 0.50);
+}
+
+.ob-elo-card:hover .ob-elo-sheet--3 { transform: translateY(-5px); }
+.ob-elo-card:hover .ob-elo-sheet--2 { transform: translateY(-3px); }
+.ob-elo-card:hover .ob-elo-sheet--1 { transform: translateY(-1px); }
+
+.ob-elo-photo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: 50.8%;
+  border-radius: 16px 16px 0 0;
+  overflow: hidden;
+  background: #0B2B26;
+}
+
+.ob-elo-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-elo-card:hover .ob-elo-photo img {
+  transform: scale(1.05);
+}
+
+.ob-elo-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3.2vw, 36px);
+}
+
+.ob-elo-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--jb-forest-700, #235347);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 0 0 1px rgba(5, 31, 32, 0.08), 0 8px 22px rgba(5, 31, 32, 0.09);
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ob-elo-cta-btn:hover {
+  transform: translateY(-2px);
+  background: var(--jb-forest-950, #051F20);
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px rgba(5, 31, 32, 0.2);
+}
+
+/* Social Media Links in Footer (Image 8) */
+.jb-social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.jb-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(218, 241, 222, 0.10);
+  border: 1px solid rgba(218, 241, 222, 0.22);
+  color: #DAF1DE;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.jb-social-link:hover {
+  background: #DAF1DE;
+  color: #051F20;
+  border-color: #DAF1DE;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .ob-elo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ob-elo-grid > li:last-child {
+    grid-column: 1 / -1;
+    max-width: 440px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .ob-elo-grid {
+    grid-template-columns: 1fr;
+  }
+  .ob-elo-grid > li:last-child {
+    grid-column: auto;
+    max-width: none;
+  }
+  .ob-elo-card {
+    aspect-ratio: 249.3 / 275;
+  }
+}
+
+/* ============================================================================
+   ONBOARDS — 5-Card Age Bucket Illustration Grid (Image 8 Reference)
+   Clean white rounded cards + mint age pill + 3D character illustration
+   ============================================================================ */
+.ob-age-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 28px;
+}
+
+.ob-age-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  background: #FFFFFF;
+  border: 1px solid rgba(5, 31, 32, 0.08);
+  border-radius: 20px;
+  padding: 18px 12px 14px;
+  box-shadow: 0 8px 24px rgba(5, 31, 32, 0.14);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.ob-age-card:hover {
+  transform: translateY(-5px);
+  border-color: #8EB69B;
+  box-shadow: 0 18px 36px rgba(5, 31, 32, 0.24);
+}
+
+.ob-age-card__title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #051F20;
+}
+
+.ob-age-card__pill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #EDF5F0;
+  color: #235347;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ob-age-card__art {
+  margin-top: 12px;
+  width: 100%;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ob-age-card__art img {
+  max-width: 110px;
+  max-height: 110px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.28s ease;
+}
+
+.ob-age-card:hover .ob-age-card__art img {
+  transform: scale(1.07);
+}
+
+@media (max-width: 1024px) {
+  .ob-age-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .ob-age-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ob-age-card {
+    padding: 14px 10px 10px;
+  }
+  .ob-age-card__art {
+    height: 92px;
+  }
+  .ob-age-card__art img {
+    max-width: 88px;
+    max-height: 88px;
+  }
+}

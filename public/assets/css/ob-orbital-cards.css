@@ -1,0 +1,1054 @@
+/* ============================================================================
+   ONBOARDS — Orbital 3D Hardcover Card Stage (Strict Forest & Mint × Janeb Theme)
+   Inspired by Folio Room orbital card physics; 100% ONBOARDS Ahmedabad palette & data.
+   Zero Google Fonts. Zero external dependencies.
+   ============================================================================ */
+
+.ob-orbit-section {
+  position: relative;
+  padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 5vw, 64px);
+  background: var(--jb-bg, #FFFFFF);
+  overflow: hidden;
+}
+
+.ob-orbit-stage {
+  position: relative;
+  width: min(1280px, 100%);
+  height: clamp(600px, 78vh, 740px);
+  margin: 0 auto;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+/* Subtle decorative concentric orbital guides in Forest/Sage */
+.ob-orbit-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(86%, 940px);
+  height: min(82%, 560px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px dashed rgba(35, 83, 71, 0.14);
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.ob-orbit-stage.is-open::before {
+  opacity: 0;
+}
+
+/* Top bar chrome inside stage */
+.ob-orbit-chrome-top {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.ob-orbit-chrome-top > * {
+  pointer-events: auto;
+}
+
+.ob-orbit-stage.is-open .ob-orbit-stat {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ob-orbit-stat {
+  transition: opacity 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--jb-ink-muted, #4A5E58);
+}
+
+.ob-orbit-stat strong {
+  color: var(--jb-forest-950, #051F20);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.ob-orbit-shortlist-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  color: var(--jb-forest-950, #051F20);
+  font: 600 0.82rem/1 var(--jb-font, system-ui, -apple-system, sans-serif);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.ob-orbit-shortlist-btn:hover {
+  transform: translateY(-1px);
+  background: #FFFFFF;
+  border-color: var(--jb-forest-700, #235347);
+}
+
+.ob-orbit-shortlist-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--jb-forest-950, #051F20);
+  color: var(--jb-mint, #DAF1DE);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* Center Editorial Headline & Filter Chips */
+.ob-orbit-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(500px, 84%);
+  text-align: center;
+  z-index: 12;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-orbit-stage.is-open .ob-orbit-center {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  pointer-events: none;
+}
+
+.ob-orbit-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(218, 241, 222, 0.85);
+  color: var(--jb-forest-800, #163832);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.ob-orbit-headline {
+  margin: 0 auto 14px;
+  font-size: clamp(1.75rem, 3.3vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--jb-forest-950, #051F20);
+}
+
+.ob-orbit-headline strong {
+  color: var(--jb-forest-700, #235347);
+  font-weight: 700;
+}
+
+/* Dynamic Inline Miniature Card Thumbnail inside Headline */
+.ob-orbit-inline-thumb {
+  display: inline-block;
+  vertical-align: middle;
+  width: 34px;
+  height: 44px;
+  margin: -4px 4px 0;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 8px 18px rgba(5, 31, 32, 0.22);
+  transform: rotate(-4deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--jb-forest-900, #0B2B26);
+}
+
+.ob-orbit-inline-thumb.is-swapping {
+  transform: rotate(4deg) scale(1.12);
+}
+
+.ob-orbit-inline-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ob-orbit-inline-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(5, 31, 32, 0.16) 14%, transparent 26%);
+  pointer-events: none;
+}
+
+.ob-orbit-cta-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.ob-orbit-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--jb-forest-950, #051F20);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(5, 31, 32, 0.18);
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.ob-orbit-primary-cta:hover {
+  transform: translateY(-2px);
+  background: var(--jb-forest-700, #235347);
+}
+
+/* Category Filter Chips with Live Counts */
+.ob-orbit-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ob-orbit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--jb-forest-950, #051F20);
+  font: 600 0.78rem/1 var(--jb-font, system-ui, -apple-system, sans-serif);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.ob-orbit-chip:hover {
+  border-color: var(--jb-forest-700, #235347);
+  background: #FFFFFF;
+}
+
+.ob-orbit-chip.is-active {
+  background: var(--jb-forest-950, #051F20);
+  color: #FFFFFF;
+  border-color: var(--jb-forest-950, #051F20);
+  box-shadow: 0 8px 18px rgba(5, 31, 32, 0.18);
+}
+
+.ob-orbit-chip__count {
+  font-size: 0.7rem;
+  opacity: 0.72;
+  font-weight: 700;
+}
+
+.ob-orbit-chip.is-active .ob-orbit-chip__count {
+  color: var(--jb-mint, #DAF1DE);
+  opacity: 1;
+}
+
+/* Orbital Cards Layer */
+.ob-orbit-cards-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  perspective: 1400px;
+}
+
+.ob-orbit-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 112px;
+  height: 148px;
+  margin-left: -56px;
+  margin-top: -74px;
+  border-radius: 10px 12px 12px 10px;
+  cursor: grab;
+  pointer-events: auto;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: box-shadow 0.25s ease, filter 0.3s ease;
+  outline: none;
+}
+
+.ob-orbit-card:focus-visible {
+  box-shadow: 0 0 0 3px var(--jb-forest-700, #235347), 0 18px 34px rgba(5, 31, 32, 0.24);
+}
+
+.ob-orbit-card.is-dragging {
+  cursor: grabbing;
+  z-index: 40 !important;
+}
+
+.ob-orbit-card.is-dimmed {
+  pointer-events: none;
+}
+
+.ob-orbit-card__cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px 11px 11px 6px;
+  overflow: hidden;
+  background: var(--jb-forest-900, #0B2B26);
+  box-shadow:
+    -3px 0 0 rgba(5, 31, 32, 0.32),
+    0 14px 28px rgba(5, 31, 32, 0.18),
+    0 3px 8px rgba(5, 31, 32, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.ob-orbit-card:hover .ob-orbit-card__cover {
+  transform: scale(1.09) translateY(-4px);
+  box-shadow:
+    -4px 0 0 rgba(5, 31, 32, 0.38),
+    0 24px 44px rgba(5, 31, 32, 0.28),
+    0 0 0 2px rgba(218, 241, 222, 0.85);
+}
+
+.ob-orbit-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+/* Tactile hardcover book spine crease + glossy sheen */
+.ob-orbit-card__cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(5, 31, 32, 0.28) 5%,
+      rgba(255, 255, 255, 0.18) 8%,
+      transparent 16%),
+    linear-gradient(180deg, rgba(5, 31, 32, 0.12) 0%, rgba(5, 31, 32, 0.82) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ob-orbit-card__meta {
+  position: absolute;
+  left: 9px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  color: #FFFFFF;
+  text-align: left;
+  pointer-events: none;
+}
+
+.ob-orbit-card__tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(218, 241, 222, 0.92);
+  color: var(--jb-forest-950, #051F20);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.ob-orbit-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.ob-orbit-card__loc {
+  font-size: 0.6rem;
+  color: rgba(218, 241, 222, 0.88);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Floating Hover / Drag Tooltip Pill */
+.ob-orbit-tooltip {
+  position: absolute;
+  z-index: 50;
+  pointer-events: none;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--jb-forest-950, #051F20);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px rgba(5, 31, 32, 0.28);
+  opacity: 0;
+  transform: translate(-50%, -100%) translateY(-10px) scale(0.95);
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-orbit-tooltip.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -100%) translateY(-14px) scale(1);
+}
+
+.ob-orbit-tooltip span {
+  color: var(--jb-mint, #DAF1DE);
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+/* Bottom-Left Interaction Legend */
+.ob-orbit-legend {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: var(--jb-ink-muted, #4A5E58);
+  transition: opacity 0.35s ease;
+}
+
+.ob-orbit-stage.is-open .ob-orbit-legend {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ob-orbit-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(5, 31, 32, 0.08);
+  font-weight: 600;
+  color: var(--jb-forest-900, #0B2B26);
+}
+
+/* Bottom-Center Toast Pill ("It always comes back." / Filter count) */
+.ob-orbit-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 60;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--jb-forest-950, #051F20);
+  color: var(--jb-mint, #DAF1DE);
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(5, 31, 32, 0.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-orbit-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================================
+   CLICK-TO-OPEN 3D HARDCOVER FLIP OVERLAY
+   ============================================================================ */
+.ob-book-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(280px, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  padding: 64px clamp(24px, 5vw, 68px) 76px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-orbit-stage.is-open .ob-book-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ob-book-close {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--jb-forest-950, #051F20);
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(5, 31, 32, 0.24);
+  transition: transform 0.22s ease, background 0.22s ease;
+  z-index: 50;
+}
+
+.ob-book-close:hover {
+  transform: scale(1.08);
+  background: var(--jb-forest-700, #235347);
+}
+
+/* 3D Opening Book Stage (Left Column) */
+.ob-book-3d-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  min-height: 330px;
+}
+
+.ob-book-3d {
+  position: relative;
+  width: 224px;
+  height: 300px;
+  transform-style: preserve-3d;
+  transform: translateX(0) rotateY(0deg);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ob-orbit-stage.is-book-flipped .ob-book-3d {
+  transform: translateX(76px) rotateY(-8deg);
+}
+
+/* White Title Page (Right Half inside the Open Book) */
+.ob-book-page {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px 12px 12px 4px;
+  background: #FFFFFF;
+  border: 1px solid rgba(5, 31, 32, 0.1);
+  box-shadow:
+    inset 14px 0 22px -12px rgba(5, 31, 32, 0.18),
+    0 22px 48px rgba(5, 31, 32, 0.16);
+  padding: 22px 20px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.ob-book-page__kicker {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--jb-forest-700, #235347);
+}
+
+.ob-book-page__title {
+  margin: 10px 0 8px;
+  font-size: 1.18rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--jb-forest-950, #051F20);
+}
+
+.ob-book-page__excerpt {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  color: var(--jb-ink-muted, #4A5E58);
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ob-book-page__foot {
+  padding-top: 10px;
+  border-top: 1px solid rgba(5, 31, 32, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--jb-forest-800, #163832);
+}
+
+/* Front Cover + Mint Inside Cover (Flips along left spine) */
+.ob-book-front-leaf {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 3;
+}
+
+.ob-orbit-stage.is-book-flipped .ob-book-front-leaf {
+  transform: rotateY(-156deg);
+}
+
+.ob-book-front-face,
+.ob-book-inside-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 4px 12px 12px 4px;
+  overflow: hidden;
+}
+
+.ob-book-front-face {
+  background: var(--jb-forest-900, #0B2B26);
+  box-shadow: 0 22px 44px rgba(5, 31, 32, 0.25);
+}
+
+.ob-book-front-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Solid Mint/Forest Accent Inside Cover (ONBOARDS Theme) */
+.ob-book-inside-face {
+  transform: rotateY(180deg);
+  background: linear-gradient(150deg, #DAF1DE 0%, #BCE3C6 100%);
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  box-shadow: inset -14px 0 20px -12px rgba(5, 31, 32, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  color: var(--jb-forest-950, #051F20);
+}
+
+.ob-book-inside-face__seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(5, 31, 32, 0.1);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.ob-book-inside-face__note {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--jb-forest-900, #0B2B26);
+  font-weight: 600;
+}
+
+/* Right Column Editorial Metadata Panel */
+.ob-book-details {
+  text-align: left;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.48s ease 0.16s, transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.ob-orbit-stage.is-book-flipped .ob-book-details {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ob-book-details__kicker {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--jb-forest-700, #235347);
+  margin-bottom: 8px;
+}
+
+.ob-book-details__title {
+  margin: 0 0 6px;
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--jb-forest-950, #051F20);
+}
+
+.ob-book-details__org {
+  margin: 0 0 18px;
+  font-size: 0.94rem;
+  color: var(--jb-ink-muted, #4A5E58);
+  font-weight: 500;
+}
+
+.ob-book-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(5, 31, 32, 0.12);
+  border-bottom: 1px solid rgba(5, 31, 32, 0.12);
+  margin-bottom: 16px;
+}
+
+.ob-book-stat-item span {
+  display: block;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--jb-ink-muted, #4A5E58);
+  margin-bottom: 3px;
+}
+
+.ob-book-stat-item strong {
+  font-size: 0.92rem;
+  color: var(--jb-forest-950, #051F20);
+  font-weight: 700;
+}
+
+.ob-book-details__desc {
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+  line-height: 1.56;
+  color: var(--jb-ink-muted, #4A5E58);
+}
+
+.ob-book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.ob-book-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: var(--jb-forest-950, #051F20);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ob-book-btn-primary:hover {
+  transform: translateY(-2px);
+  background: var(--jb-forest-700, #235347);
+}
+
+.ob-book-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 31, 32, 0.18);
+  background: #FFFFFF;
+  color: var(--jb-forest-950, #051F20);
+  font: 600 0.84rem/1 var(--jb-font, system-ui, -apple-system, sans-serif);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ob-book-btn-secondary:hover,
+.ob-book-btn-secondary.is-saved {
+  background: var(--jb-mint, #DAF1DE);
+  border-color: var(--jb-forest-700, #235347);
+}
+
+.ob-book-bday-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--jb-forest-700, #235347);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 4px;
+}
+
+/* Bottom-Center Prev / Next Circular Navigation */
+.ob-book-nav {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 50;
+}
+
+.ob-book-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(5, 31, 32, 0.16);
+  background: #FFFFFF;
+  color: var(--jb-forest-950, #051F20);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(5, 31, 32, 0.1);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.ob-book-nav-btn:hover {
+  transform: scale(1.08);
+  background: var(--jb-forest-950, #051F20);
+  color: #FFFFFF;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 900px) {
+  .ob-orbit-stage {
+    height: 660px;
+  }
+  .ob-orbit-card {
+    width: 88px;
+    height: 118px;
+    margin-left: -44px;
+    margin-top: -59px;
+  }
+  .ob-book-overlay {
+    grid-template-columns: 1fr;
+    align-content: center;
+    padding: 64px 20px 72px;
+    overflow-y: auto;
+  }
+  .ob-book-3d-wrap {
+    min-height: 220px;
+  }
+  .ob-book-3d {
+    width: 156px;
+    height: 210px;
+  }
+  .ob-orbit-stage.is-book-flipped .ob-book-3d {
+    transform: translateX(48px) rotateY(-6deg);
+  }
+  .ob-book-page {
+    padding: 14px 12px 12px 16px;
+  }
+  .ob-book-page__title {
+    font-size: 0.9rem;
+  }
+  .ob-book-page__excerpt {
+    -webkit-line-clamp: 3;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .ob-orbit-stage {
+    width: calc(100% - 20px);
+    height: 620px;
+    border-radius: 0;
+  }
+  .ob-orbit-chrome-top {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  .ob-orbit-card {
+    width: 72px;
+    height: 96px;
+    margin-left: -36px;
+    margin-top: -48px;
+  }
+  .ob-orbit-card__title {
+    font-size: 0.6rem;
+  }
+  .ob-orbit-card__loc {
+    display: none;
+  }
+  .ob-orbit-legend {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    justify-content: center;
+    gap: 6px;
+  }
+  .ob-orbit-legend span {
+    font-size: 0.66rem;
+    padding: 4px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-orbit-card,
+  .ob-book-3d,
+  .ob-book-front-leaf,
+  .ob-book-details {
+    transition-duration: 0.1s !important;
+  }
+}
+
+
+@media (max-width: 640px) {
+  .ob-orbit-stage {
+    width: calc(100% - 20px);
+    height: auto;
+    min-height: 620px;
+    border-radius: 0;
+    padding: 64px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+  .ob-orbit-stage::before {
+    display: none;
+  }
+  .ob-orbit-center {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    z-index: 12;
+  }
+  .ob-orbit-stage.is-open .ob-orbit-center {
+    transform: scale(0.95);
+  }
+  .ob-orbit-cards-layer {
+    position: relative;
+    inset: auto;
+    height: 290px;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .ob-orbit-card {
+    width: 82px;
+    height: 110px;
+    margin-left: -41px;
+    margin-top: -55px;
+  }
+  .ob-orbit-card__title {
+    font-size: 0.62rem;
+  }
+  .ob-orbit-card__loc {
+    display: none;
+  }
+  .ob-orbit-chrome-top {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  .ob-orbit-stat span {
+    display: none;
+  }
+  .ob-orbit-legend {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    justify-content: center;
+    gap: 6px;
+  }
+  .ob-orbit-legend span {
+    font-size: 0.66rem;
+    padding: 4px 8px;
+  }
+}
+
+
+/* Dedicated 2-Button Education / Events Switcher in Center */
+.ob-orbit-mode-btns {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ob-orbit-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 142px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(5, 31, 32, 0.18);
+  background: #FFFFFF;
+  color: var(--jb-forest-950, #051F20);
+  font: 700 0.92rem/1 var(--jb-font, system-ui, -apple-system, sans-serif);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(5, 31, 32, 0.06);
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ob-orbit-mode-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--jb-forest-700, #235347);
+  background: var(--jb-surface, #F3F6F4);
+}
+
+.ob-orbit-mode-btn.is-active {
+  background: var(--jb-forest-950, #051F20);
+  color: #FFFFFF;
+  border-color: var(--jb-forest-950, #051F20);
+  box-shadow: 0 12px 26px rgba(5, 31, 32, 0.22);
+}
+
+.ob-orbit-mode-btn.is-active .ob-orbit-mode-dot {
+  background: var(--jb-mint, #DAF1DE);
+}
+
+.ob-orbit-mode-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--jb-forest-700, #235347);
+  transition: background 0.2s ease;
+}
+
+.ob-book-bday-link[hidden] { display: none !important; }

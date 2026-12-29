@@ -3,193 +3,383 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Institute Partner Dashboard — ONBOARDS Ahmedabad</title>
+<title>Institute Monitor — ONBOARDS Ahmedabad</title>
 <link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <link rel="stylesheet" href="assets/css/onboards-theme.css">
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/css/framer-experience.css">
-<link rel="stylesheet" href="assets/css/premium-refresh.css">
-<link rel="stylesheet" href="assets/css/covilla-master.css">
-
-
-
-<link rel="stylesheet" href="/assets/css/editorial.css">
-<script defer src="/js/editorial.js"></script>
 <link rel="stylesheet" href="assets/css/onboards-2026.css">
 <link rel="stylesheet" href="assets/css/forest-master.css">
+<link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
+<link rel="stylesheet" href="/assets/css/institute-ops.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
-<header class="bms-header">
-  <div class="wrap bms-header__top">
-    <a class="bms-brand" href="index.html">
-      <img src="assets/icons/onbord-logo.png" alt="ONBOARDS Official Logo" width="52" height="36">
-      <span class="wordmark">ONBOARDS</span>
-    </a>
-    <div class="bms-header__right" style="margin-left:auto;">
-      <a href="index.html" class="btn btn-sm btn-ghost">Public Site</a>
-      <button type="button" class="btn btn-sm" id="inst-logout-btn">Logout</button>
+<body class="inst-ops-body">
+
+<main class="inst-ops-shell">
+  <!-- Auth Gate -->
+  <section id="inst-auth-gate" hidden class="inst-auth-card" aria-label="Institute Sign In Required">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+      <img src="assets/icons/onbord-logo.png" alt="ONBOARDS Logo" width="40" height="28">
+      <strong style="color:#051F20;">ONBOARDS Partner Portal</strong>
     </div>
-  </div>
-</header>
-
-<main class="admin-page">
-  <div class="wrap" style="padding-block:36px 72px;">
-    <div id="inst-auth-gate" hidden class="admin-login-card">
-      <p class="label">Institute / Partner Portal</p>
-      <h1 class="wide" style="margin-top:6px;">Institute Sign In Required</h1>
-      <p style="color:var(--text-secondary);margin-top:8px;">Sign in as an Institute Partner to submit new listings, manage batches &amp; schedules, and confirm bookings.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
-        <a href="institute-login.html" class="btn">Institute Login</a>
-        <a href="institute-register.html" class="btn btn-ghost">Register Institute</a>
-      </div>
+    <p class="label" style="margin:0;color:#235347;">Institute Operations Monitor</p>
+    <h1 style="margin:6px 0 8px;font-size:1.65rem;color:#051F20;">Partner Sign-In Required</h1>
+    <p style="color:#5C6F69;margin:0 0 20px;line-height:1.5;">Please sign in with an institute partner account to manage your Ahmedabad listings, batches, bookings, and safety ops.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="institute-login.html" class="inst-pill-btn inst-pill-btn--primary">Institute Login</a>
+      <a href="institute-register.html" class="inst-pill-btn">Register Partner</a>
+      <a href="index.html" class="inst-pill-btn">Back to Home</a>
     </div>
+  </section>
 
-    <div id="inst-dash-content" hidden>
-      <div class="admin-dash-head">
-        <div>
-          <p class="label">Institute Management Portal</p>
-          <h1 class="wide" id="inst-welcome">Institute Dashboard</h1>
-        </div>
-        <div class="admin-tabs" role="tablist">
-          <button type="button" class="btn btn-sm" data-inst-tab="listings">Listings &amp; Batches</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-inst-tab="bookings">Bookings</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-inst-tab="enquiries">Enquiries</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-inst-tab="reviews">Reviews</button>
-          <button type="button" class="btn btn-sm btn-ghost" data-inst-tab="security">Security &amp; OTP</button>
-        </div>
-      </div>
-
-      <!-- TAB 1: LISTINGS & BATCHES -->
-      <div class="admin-tab-pane" id="inst-tab-listings">
-        <div class="admin-grid">
-          <div class="admin-panel-box">
-            <h2 style="font:700 1.15rem/1.3 var(--display);">Submit New Listing (Admin Approval Required)</h2>
-            <form id="inst-add-form" class="admin-form" style="margin-top:14px;">
-              <label><span>Program / Course Name</span><input type="text" id="il-name" required placeholder="e.g., Navrangpura JEE Physics Foundation"></label>
-              <div class="admin-form-row">
-                <label><span>Category</span>
-                  <select id="il-cat">
-                    <option value="tuition">Tuition</option>
-                    <option value="course">Course</option>
-                    <option value="event">Event</option>
-                    <option value="institution">Institution</option>
-                    <option value="other">Other</option>
-                  </select>
-                </label>
-                <label><span>Locality</span><select id="il-loc"></select></label>
-              </div>
-              <div class="admin-form-row">
-                <label><span>Fee (INR)</span><input type="number" id="il-price" value="2500" min="0" required></label>
-                <label><span>Mode</span>
-                  <select id="il-mode">
-                    <option value="offline">Offline</option>
-                    <option value="online">Online</option>
-                    <option value="hybrid">Hybrid</option>
-                  </select>
-                </label>
-              </div>
-              <div class="admin-form-row">
-                <label><span>Duration</span><input type="text" id="il-duration" value="12 Weeks"></label>
-                <label><span>Initial Batch Seats</span><input type="number" id="il-seats" value="30" min="1"></label>
-              </div>
-              <label><span>Schedule Summary</span><input type="text" id="il-sched" value="Mon–Sat • Morning &amp; Evening Batches" required></label>
-              <label><span>Curriculum / Syllabus (use | between modules)</span><input type="text" id="il-syllabus" placeholder="Module 1: Foundations | Module 2: Practice | Module 3: Mock Tests"></label>
-              <label><span>Short Description</span><textarea id="il-desc" rows="2" required placeholder="Describe curriculum, faculty, and outcomes..."></textarea></label>
-              <label><span>Upload Cover Image (Optional)</span><input type="file" id="il-image" accept="image/*"></label>
-              <button type="submit" class="btn btn-sm">Submit for Admin Approval</button>
-              <p id="il-msg" class="form-feedback-box" role="status"></p>
-            </form>
-          </div>
-
-          <div class="admin-panel-box">
-            <h2 style="font:700 1.15rem/1.3 var(--display);">My Submitted Listings</h2>
-            <div id="inst-listings-list" class="admin-list" style="margin-top:14px;"></div>
-
-            <hr style="border:0;border-top:1px solid var(--line);margin:20px 0;">
-            <h3 style="font:700 1rem/1.3 var(--display);">Add Extra Batch to Listing</h3>
-            <form id="inst-batch-form" class="admin-form" style="margin-top:10px;">
-              <label><span>Select Listing</span><select id="ib-listing"></select></label>
-              <div class="admin-form-row">
-                <label><span>Batch Name</span><input type="text" id="ib-name" placeholder="Weekend Batch C" required></label>
-                <label><span>Time Slot</span><input type="text" id="ib-slot" placeholder="10:00 AM – 01:00 PM" required></label>
-              </div>
-              <div class="admin-form-row">
-                <label><span>Days</span><input type="text" id="ib-days" value="Sat – Sun"></label>
-                <label><span>Seats</span><input type="number" id="ib-seats" value="25" min="1"></label>
-              </div>
-              <button type="submit" class="btn btn-sm btn-ghost">Add Batch</button>
-              <p id="ib-msg" class="form-feedback-box" role="status"></p>
-            </form>
+  <!-- Logged-in Operations & Batch Monitor (Reference #3 in ONBOARDS Forest & Mint) -->
+  <div id="inst-dash-content" hidden>
+    <!-- 1. Top Operations Header -->
+    <header class="inst-ops-topbar">
+      <div class="inst-ops-brand">
+        <a href="index.html" class="inst-ops-back" title="Back to ONBOARDS Home" aria-label="Back to ONBOARDS Home">&larr;</a>
+        <div class="inst-ops-title-block">
+          <h1 id="inst-welcome">ONBOARDS INSTITUTE MONITOR</h1>
+          <div class="inst-ops-status-bar">
+            <span class="inst-ops-status-dot"></span>
+            <span>PARTNER OPS &bull; ACTIVE</span>
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: BOOKINGS -->
-      <div class="admin-tab-pane" id="inst-tab-bookings" hidden>
-        <div class="admin-panel-box">
-          <h2 style="font:700 1.15rem/1.3 var(--display);">Incoming Booking Requests</h2>
-          <div id="inst-bookings-list" class="admin-list" style="margin-top:14px;"></div>
-        </div>
+      <div class="inst-ops-center-pill">
+        <div class="inst-ops-clock" id="inst-live-clock">Ahmedabad, Gujarat &bull; Live</div>
+        <div class="inst-ops-alert-pill" id="inst-status-banner">66 Localities &middot; Real-time Booking &amp; Batch Sync</div>
       </div>
 
-      <!-- TAB 3: ENQUIRIES -->
-      <div class="admin-tab-pane" id="inst-tab-enquiries" hidden>
-        <div class="admin-panel-box">
-          <h2 style="font:700 1.15rem/1.3 var(--display);">Incoming Enquiries</h2>
-          <div id="inst-enquiries-list" class="admin-list" style="margin-top:14px;"></div>
-        </div>
+      <div class="inst-ops-actions">
+        <a href="category.html" class="inst-pill-btn">View Directory</a>
+        <button type="button" class="inst-pill-btn inst-pill-btn--primary" id="inst-logout-btn">Logout</button>
       </div>
+    </header>
 
-      <!-- TAB 4: REVIEWS -->
-      <div class="admin-tab-pane" id="inst-tab-reviews" hidden>
-        <div class="admin-panel-box">
-          <h2 style="font:700 1.15rem/1.3 var(--display);">Student Reviews</h2>
-          <div id="inst-reviews-list" class="admin-list" style="margin-top:14px;"></div>
+    <!-- 2. 3-Zone Operations Monitor Grid -->
+    <div class="inst-ops-grid">
+      <!-- LEFT ZONE: DATA OVERVIEW TELEMETRY -->
+      <aside class="inst-ops-left" aria-label="Institute Telemetry Overview">
+        <div class="inst-ops-kicker">DATA OVERVIEW</div>
+
+        <div class="inst-metric-card">
+          <div>
+            <div class="inst-metric-val" id="inst-kpi-listings">0</div>
+            <div class="inst-metric-sub">Active Listings</div>
+          </div>
+          <span class="inst-state-pill inst-state-pill--ok">LIVE</span>
         </div>
-      </div>
 
-      <!-- TAB 5: SECURITY & OTP -->
-      <div class="admin-tab-pane" id="inst-tab-security" hidden>
-        <div class="admin-panel-box" style="max-width:560px;">
-          <h2 style="font:700 1.15rem/1.3 var(--display);">Email Verification &amp; Password</h2>
-          <div style="margin:12px 0 18px;padding:12px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--line);">
-            <p style="font-size:.88rem;margin:0 0 8px;">Email Status: <strong id="inst-email-status">Checking...</strong></p>
-            <div id="inst-otp-box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" hidden>
-              <button type="button" class="btn btn-sm btn-ghost" id="inst-send-otp-btn">Send Verification OTP</button>
-              <input type="text" id="inst-otp-input" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="width:120px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;">
-              <button type="button" class="btn btn-sm" id="inst-verify-otp-btn">Verify Email</button>
+        <div class="inst-metric-card">
+          <div>
+            <div class="inst-metric-val" id="inst-kpi-fill-label">0%</div>
+            <div class="inst-metric-sub">Confirmed Rate</div>
+          </div>
+          <div class="inst-ring-wrap" aria-label="Confirmed booking rate">
+            <svg width="52" height="52" viewBox="0 0 52 52">
+              <circle cx="26" cy="26" r="21" fill="none" stroke="#EDF5F0" stroke-width="5"></circle>
+              <circle id="inst-ring-arc" cx="26" cy="26" r="21" fill="none" stroke="#235347" stroke-width="5" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="132"></circle>
+            </svg>
+            <span class="inst-ring-val" id="inst-ring-pct">0%</span>
+          </div>
+        </div>
+
+        <div class="inst-metric-card">
+          <div>
+            <div class="inst-metric-val" id="inst-kpi-bookings">0</div>
+            <div class="inst-metric-sub">Total Bookings</div>
+          </div>
+          <span class="inst-state-pill inst-state-pill--ok">SYNC</span>
+        </div>
+
+        <div class="inst-metric-card">
+          <div>
+            <div class="inst-metric-val" id="inst-kpi-enquiries">0</div>
+            <div class="inst-metric-sub">Open Enquiries</div>
+          </div>
+          <span class="inst-state-pill inst-state-pill--warn" id="inst-kpi-enq-pill">QUEUE</span>
+        </div>
+
+        <div class="inst-campus-thumb">
+          <img src="/assets/images/forest-education-studio.webp" alt="ONBOARDS Ahmedabad Partner Campus">
+          <span>Ahmedabad Partner Network</span>
+        </div>
+      </aside>
+
+      <!-- CENTER ZONE: ACTIVE WORKSPACE INSPECTOR -->
+      <section class="inst-ops-center" aria-label="Institute Workspace">
+        <!-- TAB 1: My Listings & Add Listing -->
+        <div class="admin-tab-pane" id="inst-tab-listings">
+          <div class="inst-inspector-card" style="margin-bottom:16px;">
+            <div class="inst-inspector-head">
+              <h2>My Listings &amp; Courses</h2>
+              <span class="inst-inspector-badge">Ahmedabad Directory</span>
             </div>
-            <p id="inst-otp-msg" class="form-feedback-box" role="status" style="margin-top:8px;"></p>
+            <div class="inst-inspector-body">
+              <div id="inst-listings-list" class="admin-list"></div>
+            </div>
           </div>
 
-          <form id="inst-change-pw-form" class="admin-form">
-            <label><span>Current Password</span><input type="password" id="inst-cur-pw" required></label>
-            <label><span>New Password (min 8 chars)</span><input type="password" id="inst-new-pw" minlength="8" required></label>
-            <label><span>Confirm New Password</span><input type="password" id="inst-conf-pw" minlength="8" required></label>
-            <button type="submit" class="btn btn-sm">Update Password</button>
-            <p id="inst-pw-msg" class="form-feedback-box" role="status"></p>
-          </form>
+          <div class="inst-inspector-card">
+            <div class="inst-inspector-head">
+              <h2>Submit New Listing / Event</h2>
+              <span class="inst-inspector-badge">Admin Reviewed</span>
+            </div>
+            <div class="inst-inspector-body">
+              <form id="inst-add-form" class="admin-form">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">
+                  <label><span>Listing Name</span><input type="text" id="il-name" required placeholder="e.g., Robotics &amp; Coding Bootcamp"></label>
+                  <label><span>Category</span>
+                    <select id="il-cat">
+                      <option value="tuition">Tuition</option>
+                      <option value="course">Course</option>
+                      <option value="event">Event / Workshop</option>
+                      <option value="institution">Institution</option>
+                      <option value="other">Study Library / Other</option>
+                    </select>
+                  </label>
+                  <label><span>Ahmedabad Locality</span><select id="il-loc"></select></label>
+                  <label><span>Fee (INR)</span><input type="number" id="il-price" value="2500" min="0" required></label>
+                  <label><span>Mode</span>
+                    <select id="il-mode">
+                      <option value="offline">Offline (In-Person)</option>
+                      <option value="hybrid">Hybrid</option>
+                      <option value="online">Online</option>
+                    </select>
+                  </label>
+                  <label><span>Duration</span><input type="text" id="il-duration" value="8 Weeks"></label>
+                  <label><span>Total Seats</span><input type="number" id="il-seats" value="30" min="1"></label>
+                  <label><span>Schedule Summary</span><input type="text" id="il-sched" value="Mon–Fri • 6:00 PM – 7:30 PM"></label>
+                </div>
+                <label style="margin-top:10px;"><span>Syllabus / Highlights</span><textarea id="il-syllabus" rows="2" placeholder="Key topics, standards covered, or event agenda"></textarea></label>
+                <label><span>Short Description</span><textarea id="il-desc" rows="2" required placeholder="Clear overview for Ahmedabad students and parents"></textarea></label>
+                <label><span>Cover Image (Optional)</span><input type="file" id="il-image" accept="image/png,image/jpeg,image/webp"></label>
+                <button type="submit" class="inst-pill-btn inst-pill-btn--primary" style="margin-top:8px;">Submit Listing for Approval</button>
+                <p id="il-msg" class="form-feedback-box" role="status"></p>
+              </form>
+            </div>
+          </div>
         </div>
-      </div>
+
+        <!-- TAB 2: Manage Batches -->
+        <div class="admin-tab-pane" id="inst-tab-batches" hidden>
+          <div class="inst-inspector-card">
+            <div class="inst-inspector-head">
+              <h2>Add New Batch Slot</h2>
+              <span class="inst-inspector-badge">Seat Inventory</span>
+            </div>
+            <div class="inst-inspector-body">
+              <form id="inst-batch-form" class="admin-form">
+                <label><span>Select Listing</span><select id="ib-listing"></select></label>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;">
+                  <label><span>Batch Name</span><input type="text" id="ib-name" required placeholder="e.g., Morning Batch A"></label>
+                  <label><span>Time Slot</span><input type="text" id="ib-slot" required placeholder="e.g., 8:00 AM – 9:30 AM"></label>
+                  <label><span>Days</span><input type="text" id="ib-days" required placeholder="e.g., Mon–Sat"></label>
+                  <label><span>Seats Total</span><input type="number" id="ib-seats" value="25" min="1" required></label>
+                </div>
+                <button type="submit" class="inst-pill-btn inst-pill-btn--primary" style="margin-top:8px;">Add Batch</button>
+                <p id="ib-msg" class="form-feedback-box" role="status"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Bookings -->
+        <div class="admin-tab-pane" id="inst-tab-bookings" hidden>
+          <div class="inst-inspector-card">
+            <div class="inst-inspector-head">
+              <h2>Student Seat Bookings</h2>
+              <span class="inst-inspector-badge">Confirm / Manage</span>
+            </div>
+            <div class="inst-inspector-body">
+              <div id="inst-bookings-list" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Enquiries -->
+        <div class="admin-tab-pane" id="inst-tab-enquiries" hidden>
+          <div class="inst-inspector-card">
+            <div class="inst-inspector-head">
+              <h2>Student &amp; Parent Enquiries</h2>
+              <span class="inst-inspector-badge">Lead Response</span>
+            </div>
+            <div class="inst-inspector-body">
+              <div id="inst-enquiries-list" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Reviews -->
+        <div class="admin-tab-pane" id="inst-tab-reviews" hidden>
+          <div class="inst-inspector-card">
+            <div class="inst-inspector-head">
+              <h2>Verified Learner Reviews</h2>
+              <span class="inst-inspector-badge">Feedback</span>
+            </div>
+            <div class="inst-inspector-body">
+              <div id="inst-reviews-list" class="admin-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: Kids Safety Ops & Security -->
+        <div class="admin-tab-pane" id="inst-tab-security" hidden>
+          <div class="inst-inspector-card" style="margin-bottom:16px;">
+            <div class="inst-inspector-head">
+              <h2>Email Verification &amp; Password</h2>
+              <span class="inst-inspector-badge">Account Security</span>
+            </div>
+            <div class="inst-inspector-body">
+              <div style="margin-bottom:16px;padding:12px;border-radius:14px;background:#F4F7F5;border:1px solid rgba(5,31,32,0.08);">
+                <p style="font-size:0.86rem;margin:0 0 8px;">Email Status: <strong id="inst-email-status">Checking...</strong></p>
+                <div id="inst-otp-box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" hidden>
+                  <button type="button" class="inst-pill-btn" id="inst-send-otp-btn">Send OTP</button>
+                  <input type="text" id="inst-otp-input" maxlength="6" inputmode="numeric" placeholder="6-digit OTP" style="width:120px;padding:7px 10px;border:1px solid rgba(5,31,32,0.16);border-radius:10px;">
+                  <button type="button" class="inst-pill-btn inst-pill-btn--primary" id="inst-verify-otp-btn">Verify</button>
+                </div>
+                <p id="inst-otp-msg" class="form-feedback-box" role="status" style="margin-top:6px;"></p>
+              </div>
+              <form id="inst-change-pw-form" class="admin-form">
+                <label><span>Current Password</span><input type="password" id="inst-cur-pw" required></label>
+                <label><span>New Password (min 8 chars)</span><input type="password" id="inst-new-pw" minlength="8" required></label>
+                <label><span>Confirm New Password</span><input type="password" id="inst-conf-pw" minlength="8" required></label>
+                <button type="submit" class="inst-pill-btn inst-pill-btn--primary" style="margin-top:8px;">Update Password</button>
+                <p id="inst-pw-msg" class="form-feedback-box" role="status"></p>
+              </form>
+            </div>
+          </div>
+
+          <section id="kc-institute-ops" class="inst-inspector-card">
+            <div class="inst-inspector-head">
+              <h2>Kids Safety Ops &amp; Birthday Leads</h2>
+              <span class="inst-inspector-badge">24-Hr SLA</span>
+            </div>
+            <div class="inst-inspector-body">
+              <div class="kc-grid-2">
+                <div>
+                  <h3>Verify Parent QR Check-In / Pick-Up</h3>
+                  <form id="kc-qr-verify-form" style="display:grid;gap:8px;">
+                    <input id="kc-qr-token" class="kc-input" type="text" placeholder="Enter QR Token (e.g., KCQR-...)" required>
+                    <input id="kc-qr-pin" class="kc-input" type="text" maxlength="4" placeholder="4-Digit Pickup PIN">
+                    <div style="display:flex;gap:8px;">
+                      <button type="submit" data-action="check_in" class="kc-btn">Check-In</button>
+                      <button type="button" id="kc-qr-pickup-btn" class="kc-btn" style="background:#163832;">Confirm Pick-Up</button>
+                    </div>
+                  </form>
+                  <div id="kc-qr-verify-status" style="margin-top:8px;font-size:.86rem;"></div>
+                </div>
+                <div>
+                  <h3>24-Hr Listing Removal &amp; Birthday Leads</h3>
+                  <form id="kc-removal-form" style="display:grid;gap:8px;margin-bottom:14px;">
+                    <input id="kc-rem-lid" class="kc-input" type="text" placeholder="Listing ID" required>
+                    <input id="kc-rem-reason" class="kc-input" type="text" placeholder="Reason for 24-hour removal" required>
+                    <button type="submit" class="kc-btn">Request 24-Hr Removal</button>
+                  </form>
+                  <div id="kc-rem-status" style="font-size:.85rem;margin-bottom:12px;"></div>
+                  <div id="kc-inst-bday-leads"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- RIGHT ZONE: OPERATIONS PIPELINE & ACTIVITY CURVE (Reference #3) -->
+      <aside class="inst-ops-right" aria-label="Booking and Listing Pipeline">
+        <div class="inst-pipe-head">
+          <h2>PROCESS PIPELINE</h2>
+          <span style="font-size:0.74rem;font-weight:700;color:#DAF1DE;">LIVE</span>
+        </div>
+        <div class="inst-pipe-body">
+          <div>
+            <div class="inst-ops-kicker" style="margin-bottom:8px;">WORKFLOW STAGES</div>
+            <div class="inst-pipe-steps">
+              <span class="inst-step-pill">Draft</span>
+              <span class="inst-step-pill">Review</span>
+              <span class="inst-step-pill is-live">Published</span>
+              <span class="inst-step-pill">Booked</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="inst-ops-kicker" style="margin-bottom:8px;">RECENT BOOKINGS &amp; BATCHES</div>
+            <table class="inst-mini-table">
+              <thead>
+                <tr><th>Ref / Date</th><th>Item</th><th>State</th></tr>
+              </thead>
+              <tbody id="inst-pipeline-tbody">
+                <tr><td colspan="3" style="color:#5C6F69;">Loading live pipeline...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="inst-curve-box">
+            <div class="inst-ops-kicker" style="margin-bottom:8px;">WEEKLY ENROLMENT VELOCITY</div>
+            <svg viewBox="0 0 280 110" aria-label="Weekly enrolment velocity chart">
+              <defs>
+                <linearGradient id="instAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#8EB69B" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#DAF1DE" stop-opacity="0.05"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="20" width="280" height="44" fill="#DAF1DE" fill-opacity="0.35" rx="6"></rect>
+              <line x1="0" y1="20" x2="280" y2="20" stroke="#8EB69B" stroke-dasharray="4 4" stroke-width="1"></line>
+              <path d="M 8 82 C 48 64, 82 70, 120 52 C 158 34, 196 48, 232 32 C 252 24, 266 28, 274 22 L 274 102 L 8 102 Z" fill="url(#instAreaGrad)"></path>
+              <path d="M 8 82 C 48 64, 82 70, 120 52 C 158 34, 196 48, 232 32 C 252 24, 266 28, 274 22" fill="none" stroke="#051F20" stroke-width="2.4" stroke-linecap="round"></path>
+              <circle cx="274" cy="22" r="4" fill="#235347" stroke="#FFFFFF" stroke-width="1.5"></circle>
+            </svg>
+            <div style="display:flex;justify-content:space-between;font-size:0.70rem;color:#5C6F69;margin-top:4px;">
+              <span>Target Capacity Zone (65–95%)</span>
+              <strong style="color:#051F20;">Ahmedabad Live</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
+
+    <!-- 3. Bottom Floating Pill Navigation (Reference #3) -->
+    <nav class="inst-bottom-nav" aria-label="Institute Dashboard Views">
+      <button type="button" class="inst-bnav-btn is-active" data-inst-tab="listings">Listings &amp; Add</button>
+      <button type="button" class="inst-bnav-btn" data-inst-tab="batches">Batches</button>
+      <button type="button" class="inst-bnav-btn" data-inst-tab="bookings">Bookings</button>
+      <button type="button" class="inst-bnav-btn" data-inst-tab="enquiries">Enquiries</button>
+      <button type="button" class="inst-bnav-btn" data-inst-tab="reviews">Reviews</button>
+      <button type="button" class="inst-bnav-btn" data-inst-tab="security">Safety &amp; Security</button>
+    </nav>
   </div>
 </main>
 
 <script defer src="js/api.js"></script>
-<script defer src="js/realtime-client.js"></script>
 <script defer src="js/password-toggle.js"></script>
+<script defer src="/js/kidzcamp-enhancements.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', async function () {
-  function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  // Live clock in topbar
+  function updateClock() {
+    const el = document.getElementById('inst-live-clock');
+    if (el) {
+      el.textContent = new Date().toLocaleString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) + ' · Ahmedabad';
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 30000);
+
   try {
     const me = await window.ONBORDS_API.get('/api/auth/me');
-    if (!me.user || (me.user.role !== 'institute' && me.user.role !== 'admin')) {
+    if (!me || !me.user || me.user.role !== 'institute') {
       document.getElementById('inst-auth-gate').hidden = false;
       return;
     }
+
     document.getElementById('inst-dash-content').hidden = false;
-    document.getElementById('inst-welcome').textContent = me.profile?.institute_name || me.user.name;
+    const instName = me.institute?.institute_name || me.user.name || 'ONBOARDS Partner';
+    document.getElementById('inst-welcome').textContent = instName + ' — MONITOR';
+    document.getElementById('inst-status-banner').textContent = (me.institute?.locality_name || 'Ahmedabad') + ' · Verified Partner Portal';
 
     if (window.ONBORDS_PW_TOGGLE) window.ONBORDS_PW_TOGGLE.enhance(document);
     const instEmailStatus = document.getElementById('inst-email-status');
@@ -255,7 +445,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     document.querySelectorAll('[data-inst-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-inst-tab');
-        document.querySelectorAll('[data-inst-tab]').forEach(b => b.classList.toggle('btn-ghost', b !== btn));
+        document.querySelectorAll('[data-inst-tab]').forEach(b => b.classList.toggle('is-active', b === btn));
         document.querySelectorAll('.admin-tab-pane').forEach(p => { p.hidden = p.id !== 'inst-tab-' + target; });
       });
     });
@@ -278,36 +468,67 @@ document.addEventListener('DOMContentLoaded', async function () {
       ]);
 
       const listings = lRes.listings || [];
+      const bookings = bRes.bookings || [];
+      const enquiries = eRes.enquiries || [];
+      const reviews = rRes.reviews || [];
+
+      // Telemetry updates
+      document.getElementById('inst-kpi-listings').textContent = String(listings.length);
+      document.getElementById('inst-kpi-bookings').textContent = String(bookings.length);
+      document.getElementById('inst-kpi-enquiries').textContent = String(enquiries.length);
+      const confirmedCount = bookings.filter(b => b.status === 'confirmed' || b.status === 'completed').length;
+      const pct = bookings.length ? Math.round((confirmedCount / bookings.length) * 100) : (listings.length ? 100 : 0);
+      document.getElementById('inst-kpi-fill-label').textContent = pct + '%';
+      document.getElementById('inst-ring-pct').textContent = pct + '%';
+      const arc = document.getElementById('inst-ring-arc');
+      if (arc) arc.setAttribute('stroke-dashoffset', String(Math.round(132 - (132 * pct) / 100)));
+
+      // Pipeline mini-table
+      const pipeTbody = document.getElementById('inst-pipeline-tbody');
+      if (bookings.length) {
+        pipeTbody.innerHTML = bookings.slice(0, 5).map(b => {
+          const ok = b.status === 'confirmed' || b.status === 'completed';
+          return '<tr><td>' + esc(b.reference_code) + '</td><td>' + esc(b.participant_name) + '</td><td><span class="inst-state-pill ' + (ok ? 'inst-state-pill--ok' : 'inst-state-pill--warn') + '">' + esc(b.status) + '</span></td></tr>';
+        }).join('');
+      } else if (listings.length) {
+        pipeTbody.innerHTML = listings.slice(0, 5).map(l => {
+          const ok = l.status === 'published';
+          return '<tr><td>' + esc(l.locality_name || 'AHM') + '</td><td>' + esc(l.name) + '</td><td><span class="inst-state-pill ' + (ok ? 'inst-state-pill--ok' : 'inst-state-pill--warn') + '">' + esc(l.status) + '</span></td></tr>';
+        }).join('');
+      } else {
+        pipeTbody.innerHTML = '<tr><td colspan="3" style="color:#5C6F69;">Submit your first Ahmedabad listing to populate the live pipeline.</td></tr>';
+      }
+
       document.getElementById('inst-listings-list').innerHTML = listings.length
         ? listings.map(l => '<div class="admin-list-item"><strong>' + esc(l.name) + '</strong><span>' + esc(l.category_name) + ' • ' + esc(l.locality_name) + ' • ' + (l.seats_available || 0) + ' seats • Status: <b>' + esc(l.status.toUpperCase()) + '</b></span></div>').join('')
-        : '<p style="color:var(--text-secondary);">No listings submitted yet.</p>';
+        : '<p style="color:#5C6F69;">No listings submitted yet.</p>';
 
       const ibSel = document.getElementById('ib-listing');
       ibSel.innerHTML = listings.map(l => '<option value="' + esc(l.id) + '">' + esc(l.name) + '</option>').join('');
 
-      document.getElementById('inst-bookings-list').innerHTML = (bRes.bookings || []).length
-        ? bRes.bookings.map(b =>
+      document.getElementById('inst-bookings-list').innerHTML = bookings.length
+        ? bookings.map(b =>
             '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
               '<div><strong>' + esc(b.participant_name) + ' (' + esc(b.reference_code) + ')</strong><br><span>' + esc(b.listing_name) + (b.batch_name ? ' • ' + esc(b.batch_name) : '') + ' • Status: <b>' + esc(b.status.toUpperCase()) + '</b></span></div>' +
               (b.status === 'pending'
-                ? '<div style="display:flex;gap:6px;"><button type="button" class="btn btn-sm" data-bk-act="confirmed" data-bk-id="' + b.id + '">Confirm</button><button type="button" class="btn btn-sm btn-ghost" data-bk-act="rejected" data-bk-id="' + b.id + '">Reject</button></div>'
+                ? '<div style="display:flex;gap:6px;"><button type="button" class="inst-pill-btn inst-pill-btn--primary" data-bk-act="confirmed" data-bk-id="' + b.id + '">Confirm</button><button type="button" class="inst-pill-btn" data-bk-act="rejected" data-bk-id="' + b.id + '">Reject</button></div>'
                 : '') +
             '</div>'
           ).join('')
-        : '<p style="color:var(--text-secondary);">No booking requests yet.</p>';
+        : '<p style="color:#5C6F69;">No booking requests yet.</p>';
 
-      document.getElementById('inst-enquiries-list').innerHTML = (eRes.enquiries || []).length
-        ? eRes.enquiries.map(e =>
+      document.getElementById('inst-enquiries-list').innerHTML = enquiries.length
+        ? enquiries.map(e =>
             '<div class="admin-list-item" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
               '<div><strong>' + esc(e.name) + ' • ' + esc(e.phone) + '</strong><br><span>' + esc(e.listing_name) + ': ' + esc(e.message) + ' (' + esc(e.status) + ')</span></div>' +
-              (e.status === 'new' ? '<button type="button" class="btn btn-sm btn-ghost" data-enq-done="' + e.id + '">Mark Contacted</button>' : '') +
+              (e.status === 'new' ? '<button type="button" class="inst-pill-btn" data-enq-done="' + e.id + '">Mark Contacted</button>' : '') +
             '</div>'
           ).join('')
-        : '<p style="color:var(--text-secondary);">No enquiries yet.</p>';
+        : '<p style="color:#5C6F69;">No enquiries yet.</p>';
 
-      document.getElementById('inst-reviews-list').innerHTML = (rRes.reviews || []).length
-        ? rRes.reviews.map(r => '<div class="admin-list-item"><strong>' + esc(r.listing_name) + ' • ★ ' + r.rating + '/5</strong><span>' + esc(r.author_name) + ': ' + esc(r.comment) + '</span></div>').join('')
-        : '<p style="color:var(--text-secondary);">No reviews yet.</p>';
+      document.getElementById('inst-reviews-list').innerHTML = reviews.length
+        ? reviews.map(r => '<div class="admin-list-item"><strong>' + esc(r.listing_name) + ' • ★ ' + r.rating + '/5</strong><span>' + esc(r.author_name) + ': ' + esc(r.comment) + '</span></div>').join('')
+        : '<p style="color:#5C6F69;">No reviews yet.</p>';
     }
 
     await loadInstData();
@@ -392,11 +613,5 @@ document.addEventListener('DOMContentLoaded', async function () {
   }
 });
 </script>
-<script defer src="/vendor/gsap/gsap.min.js"></script>
-<script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
-<script defer src="/js/motion-system.js"></script>
-<script defer src="js/framer-experience.js"></script>
-<script src="js/covilla-motion.js" defer></script>
-  <script src="js/smooth-transitions.js" defer></script>
 </body>
 </html>

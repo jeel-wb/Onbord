@@ -51,7 +51,8 @@ main {
 }
 
 /* Global legacy electric-blue eradication */
-a:not(.btn):not(.ob-subnav-pill):not(.ob-primary-dest-pills a):not(.ob-cat-pill) {
+/* Scoped link color only inside light content areas — never override dark surfaces or buttons */
+main a:not(.btn):not(.kc-btn):not(.jb-pill-link):not(.jb-social-link):not(.jb-footer__email):not(.ob-subnav-pill):not(.ob-cat-pill):not(.nx-action-pill):not(.inst-pill-btn):not(.ob-split-back):not(.ob-split-brand) {
   color: var(--forest-700);
 }
 .label,
@@ -1332,4 +1333,412 @@ nav.ob-fx-pill, div.ob-fx-pill, .ob-fx-pill.is-visible { background: rgba(5, 31,
 }
 #ob-fx-compare-stage.is-dragging #ob-reveal-mask-layer {
   transition: none !important;
+}
+
+/* Fix .foot-stamps high contrast on light mint/white stage */
+.foot-stamps {
+  background: radial-gradient(circle at 50% 45%, #EBF6EE 0%, #FFFFFF 100%) !important;
+  color: #051F20 !important;
+}
+.foot-stamps .foot-stamp {
+  color: #051F20 !important;
+  border: 2px solid #235347 !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  opacity: 0.58 !important;
+}
+.foot-stamps .foot-stamp.is-main {
+  opacity: 1 !important;
+  background: #DAF1DE !important;
+  border-color: #051F20 !important;
+  box-shadow: 0 10px 26px rgba(5, 31, 32, 0.10);
+}
+.foot-stamps .foot-stamp .wordmark {
+  color: #051F20 !important;
+}
+.foot-stamps .foot-stamp .wordmark i {
+  color: #235347 !important;
+}
+.foot-stamps .foot-cta .btn-ghost {
+  color: #051F20 !important;
+  background: #FFFFFF !important;
+  border: 1.5px solid #235347 !important;
+}
+.foot-stamps .foot-cta .btn-ghost:hover {
+  background: #DAF1DE !important;
+  color: #051F20 !important;
+}
+
+/* Compact Auth Pages: Show Registration / Sign In Form First */
+body.ob-auth-compact .phead {
+  padding: 78px 0 14px !important;
+  min-height: auto !important;
+  border-bottom: none !important;
+  background: transparent !important;
+}
+body.ob-auth-compact .phead-inner {
+  padding-block: 6px 8px !important;
+}
+body.ob-auth-compact .phead .mega {
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem) !important;
+  margin: 6px auto 4px !important;
+  line-height: 1.15 !important;
+}
+body.ob-auth-compact .phead-lead {
+  margin-top: 4px !important;
+  font-size: 0.94rem !important;
+}
+body.ob-auth-compact .section-pad {
+  padding-top: 10px !important;
+  padding-bottom: 48px !important;
+}
+
+/* Unified high-contrast white text on primary Forest pills across all pages */
+a.jb-pill-link--primary,
+a.jb-pill-link--primary:visited,
+.jb-pill-link--primary {
+  background: #051F20 !important;
+  color: #FFFFFF !important;
+  border-color: #051F20 !important;
+}
+a.jb-pill-link--primary:hover {
+  background: #235347 !important;
+  color: #FFFFFF !important;
+}
+
+/* Ensure centered hero & section alignment across homepage */
+.jb-hero__inner {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto !important;
+  text-align: center !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.jb-wind-cue,
+.jb-hero-sub,
+.jb-hero-quick {
+  margin-inline: auto !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+.jb-section-head,
+.jb-section-head h2,
+.jb-section-head p,
+.jb-marquee-label {
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+
+/* ==========================================================================
+   HIGH-CONTRAST ACCESSIBILITY PATCH (White on Dark Forest, Black on Light)
+   ========================================================================== */
+.jb-footer,
+.jb-footer p,
+.jb-footer span,
+.jb-footer h4,
+.jb-footer li {
+  color: #EBF5EE !important;
+}
+.jb-footer a,
+.jb-footer a:visited,
+.jb-footer__col a,
+.jb-footer__col a:visited,
+.jb-footer__bottom a,
+.jb-footer__bottom a:visited {
+  color: #FFFFFF !important;
+  opacity: 0.92;
+}
+.jb-footer a:hover,
+.jb-footer__col a:hover,
+.jb-footer__bottom a:hover {
+  color: #DAF1DE !important;
+  opacity: 1;
+}
+.jb-footer__email,
+.jb-footer__email:visited {
+  color: #FFFFFF !important;
+  border-bottom-color: rgba(218, 241, 222, 0.45) !important;
+}
+.jb-social-link,
+.jb-social-link:visited {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(218, 241, 222, 0.38) !important;
+}
+.jb-social-link svg,
+.jb-footer svg {
+  color: #FFFFFF !important;
+}
+.jb-social-link:hover {
+  background: #235347 !important;
+  border-color: #DAF1DE !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark Forest buttons: ALWAYS crisp white text & icons */
+a.kc-btn:not(.kc-btn-ghost):not(.kc-btn--ghost):not(.kc-btn-outline):not(.kc-btn--outline):not(.kc-btn-secondary):not(.kc-btn-outline):not(.kc-btn--outline):not(.kc-btn-secondary),
+a.kc-btn:not(.kc-btn-ghost):not(.kc-btn--ghost):not(.kc-btn-outline):not(.kc-btn--outline):not(.kc-btn-secondary):not(.kc-btn-outline):not(.kc-btn--outline):not(.kc-btn-secondary):visited,
+button.kc-btn:not(.kc-btn-ghost):not(.kc-btn--ghost):not(.kc-btn-outline):not(.kc-btn--outline):not(.kc-btn-secondary):not(.kc-btn-outline):not(.kc-btn--outline):not(.kc-btn-secondary),
+.kc-btn:not(.kc-btn-ghost):not(.kc-btn--ghost):not(.kc-btn-outline):not(.kc-btn--outline):not(.kc-btn-secondary),
+a.btn:not(.btn-ghost),
+button.btn:not(.btn-ghost),
+.btn:not(.btn-ghost),
+.jb-btn--primary,
+.jb-btn--dark,
+.ob-btn-dark {
+  color: #FFFFFF !important;
+}
+
+/* Light Mint Hero (.kc-hero) & Light/White/Ghost buttons: ALWAYS crisp dark forest-black text */
+.kc-hero h1,
+.kc-hero h2,
+.kc-hero p,
+.kc-hero .kc-pill,
+a.kc-btn-ghost,
+a.kc-btn-ghost:visited,
+button.kc-btn-ghost,
+.kc-btn-ghost,
+a.kc-btn--ghost,
+a.kc-btn--ghost:visited,
+button.kc-btn--ghost,
+.kc-btn--ghost,
+a.btn-ghost,
+button.btn-ghost,
+.btn-ghost,
+.jb-pill-link:not(.jb-pill-link--primary) {
+  color: #051F20 !important;
+}
+
+/* Outline / secondary white buttons: ALWAYS crisp dark forest-black text */
+a.kc-btn-outline,
+a.kc-btn-outline:visited,
+button.kc-btn-outline,
+.kc-btn-outline,
+a.kc-btn--outline,
+.kc-btn--outline,
+a.kc-btn-secondary,
+.kc-btn-secondary {
+  color: #051F20 !important;
+}
+
+/* ==========================================================================
+   COMPACT ABOVE-THE-FOLD SUBPAGE HEADERS (Contact Us, Account Type, etc.)
+   ========================================================================== */
+body .phead {
+  padding: 84px 0 14px !important;
+  min-height: auto !important;
+}
+body .phead .phead-inner {
+  padding-block: 4px 8px !important;
+}
+body .phead .crumbs {
+  margin-bottom: 4px !important;
+}
+body .phead .label {
+  margin-bottom: 4px !important;
+}
+body .phead .mega,
+body main .phead .mega {
+  font-size: clamp(1.85rem, 3.1vw, 2.6rem) !important;
+  line-height: 1.12 !important;
+  margin: 4px auto 6px !important;
+}
+body .phead-lead {
+  margin-top: 4px !important;
+  font-size: 0.96rem !important;
+  line-height: 1.45 !important;
+  max-width: 60ch !important;
+}
+body .phead + .section-pad {
+  padding-top: 18px !important;
+  padding-bottom: 48px !important;
+}
+body.ob-contact-page .contact-grid {
+  gap: 24px !important;
+}
+body.ob-contact-page .contact-grid .pcard,
+body.ob-contact-page .contact-grid .auth-card {
+  padding: 22px 26px !important;
+}
+body.ob-contact-page .contact-grid h2 {
+  font-size: clamp(1.3rem, 2vw, 1.65rem) !important;
+  margin-bottom: 12px !important;
+}
+body.ob-contact-page .contact-grid .form-stack {
+  gap: 10px !important;
+}
+body.ob-contact-page .contact-grid textarea.form-control {
+  min-height: 82px !important;
+}
+
+/* ==========================================================================
+   SUBPAGE DARK FOOTER (.foot): FULL HIGH-CONTRAST & CURSOR-REVEAL STAGE
+   ========================================================================== */
+footer.foot {
+  background: #051F20 !important;
+  color: #EBF5EE !important;
+  padding-top: 24px !important;
+}
+footer.foot .ob-fx-foot-banner {
+  padding: 14px 28px 16px !important;
+  margin-bottom: 0 !important;
+  border-bottom: 1px solid rgba(218, 241, 222, 0.16) !important;
+}
+footer.foot .ob-foot-support-kicker {
+  color: #8EB69B !important;
+  font-weight: 700 !important;
+}
+footer.foot .ob-foot-support-hint {
+  color: #DAF1DE !important;
+  opacity: 0.92 !important;
+}
+
+/* Interactive Cursor-Reveal Logo Banner */
+.ob-spotlight-stage {
+  position: relative;
+  width: 100%;
+  min-height: 132px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: crosshair;
+  border-bottom: 1px solid rgba(218, 241, 222, 0.14);
+  background: radial-gradient(ellipse 70% 100% at 50% 50%, rgba(22, 56, 50, 0.45), rgba(5, 31, 32, 0.98));
+  user-select: none;
+}
+.ob-spotlight-base,
+.ob-spotlight-reveal {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 28px;
+  pointer-events: none;
+}
+.ob-spotlight-base {
+  opacity: 0.24;
+  filter: grayscale(0.4);
+}
+.ob-spotlight-reveal {
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  background: radial-gradient(circle 210px at var(--spot-x, 50%) var(--spot-y, 50%), rgba(218, 241, 222, 0.22) 0%, rgba(142, 182, 155, 0.08) 52%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 210px at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, rgba(0, 0, 0, 0.92) 48%, transparent 100%);
+  mask-image: radial-gradient(circle 210px at var(--spot-x, 50%) var(--spot-y, 50%), #000 0%, rgba(0, 0, 0, 0.92) 48%, transparent 100%);
+}
+.ob-spotlight-stage.is-active .ob-spotlight-reveal,
+.ob-spotlight-stage:hover .ob-spotlight-reveal {
+  opacity: 1;
+}
+.ob-spotlight-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.ob-spotlight-mark {
+  height: 54px;
+  width: auto;
+  filter: drop-shadow(0 4px 16px rgba(218, 241, 222, 0.45));
+}
+.ob-spotlight-wordmark {
+  font-size: clamp(2.1rem, 5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #FFFFFF !important;
+  line-height: 1;
+  text-shadow: 0 0 28px rgba(218, 241, 222, 0.45);
+}
+.ob-spotlight-sub {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #DAF1DE !important;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 241, 222, 0.42);
+  background: rgba(35, 83, 71, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-spotlight-reveal {
+    opacity: 0.92 !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+}
+
+/* Dark Footer Ticker — Crisp White-Mint Text */
+footer.foot .ticker,
+footer.foot .ticker--foot {
+  background: #0B2B26 !important;
+  border-top: 1px solid rgba(218, 241, 222, 0.14) !important;
+  border-bottom: 1px solid rgba(218, 241, 222, 0.14) !important;
+  margin-bottom: 24px !important;
+}
+footer.foot .ticker-track span {
+  color: #FFFFFF !important;
+  opacity: 0.94 !important;
+  font-weight: 600 !important;
+}
+footer.foot .ticker-track i {
+  color: #8EB69B !important;
+}
+
+/* Dark Footer Grid, Newsletter & Legal Bar — Crisp White/Mint Contrast */
+footer.foot .foot-grid h3 {
+  color: #DAF1DE !important;
+}
+footer.foot .foot-grid p {
+  color: #EBF5EE !important;
+}
+footer.foot .newsletter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+footer.foot .newsletter input {
+  background: #FFFFFF !important;
+  color: #051F20 !important;
+  border: 1px solid #8EB69B !important;
+}
+footer.foot .newsletter input::placeholder {
+  color: #4A635D !important;
+}
+footer.foot .newsletter button {
+  background: #235347 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #8EB69B !important;
+  padding: 10px 16px !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+footer.foot .newsletter button:hover {
+  background: #163832 !important;
+  color: #DAF1DE !important;
+}
+footer.foot .foot-links a,
+footer.foot .foot-links a:visited {
+  color: #FFFFFF !important;
+}
+footer.foot .foot-links a:hover {
+  color: #DAF1DE !important;
+}
+footer.foot .foot-legal,
+footer.foot .foot-legal span,
+footer.foot .foot-legal a,
+footer.foot .foot-legal a:visited,
+footer.foot .foot-legal button.linklike {
+  color: #DAF1DE !important;
+  opacity: 0.92 !important;
+}
+footer.foot .foot-legal a:hover,
+footer.foot .foot-legal button.linklike:hover {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
 }

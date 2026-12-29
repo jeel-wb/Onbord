@@ -2,6 +2,8 @@ const express = require('express');
 const { all, get, run } = require('../db/database');
 const { requireAuth, verifyCsrf } = require('../middleware/auth');
 const realtime = require('../services/realtime');
+const { PUBLIC_LISTING_GUARD } = require('../config/app');
+const { sanitizeListingEconomics } = require('../utils/datetime');
 
 const router = express.Router();
 
@@ -9,7 +11,7 @@ router.get('/categories', async (_req, res) => {
   const rows = await all(
     `SELECT c.*, COUNT(l.id) AS listing_count
      FROM categories c
-     LEFT JOIN listings l ON l.category_id = c.id AND l.status = 'published'
+     LEFT JOIN listings l ON l.category_id = c.id AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
      GROUP BY c.id
      ORDER BY c.sort_order ASC`
   );
@@ -21,7 +23,7 @@ router.get('/localities', async (req, res) => {
   let rows = await all(
     `SELECT loc.*, COUNT(l.id) AS listing_count
      FROM localities loc
-     LEFT JOIN listings l ON l.locality_id = loc.id AND l.status = 'published'
+     LEFT JOIN listings l ON l.locality_id = loc.id AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
      GROUP BY loc.id
      ORDER BY loc.is_featured DESC, loc.name ASC`
   );
@@ -46,7 +48,7 @@ router.get('/search/suggest', async (req, res) => {
        FROM listings l
        JOIN categories c ON c.id = l.category_id
        JOIN localities loc ON loc.id = l.locality_id
-       WHERE l.status = 'published'
+       WHERE l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
          AND (LOWER(l.name) LIKE ? OR LOWER(COALESCE(l.institute_name,'')) LIKE ? OR LOWER(l.short_description) LIKE ? OR LOWER(loc.name) LIKE ?)
        ORDER BY l.is_verified DESC, l.created_at DESC
        LIMIT 6`,
@@ -78,7 +80,7 @@ router.get('/homepage', async (req, res) => {
   const categories = await all(
     `SELECT c.*, COUNT(l.id) AS listing_count
      FROM categories c
-     LEFT JOIN listings l ON l.category_id = c.id AND l.status = 'published'
+     LEFT JOIN listings l ON l.category_id = c.id AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
      GROUP BY c.id
      ORDER BY c.sort_order ASC`
   );
@@ -87,7 +89,7 @@ router.get('/homepage', async (req, res) => {
   const popularLocalities = await all(
     `SELECT loc.*, COUNT(l.id) AS listing_count
      FROM localities loc
-     LEFT JOIN listings l ON l.locality_id = loc.id AND l.status = 'published'
+     LEFT JOIN listings l ON l.locality_id = loc.id AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
      WHERE loc.is_featured = 1
      GROUP BY loc.id
      ORDER BY listing_count DESC, loc.name ASC`
@@ -106,7 +108,7 @@ router.get('/homepage', async (req, res) => {
        JOIN listings l ON l.id = hfl.listing_id
        JOIN categories c ON c.id = l.category_id
        JOIN localities loc ON loc.id = l.locality_id
-       WHERE hfl.section_id = ? AND l.status = 'published' ${locClause}
+       WHERE hfl.section_id = ? AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD} ${locClause}
        ORDER BY hfl.sort_order ASC
        LIMIT 10`,
       params
@@ -122,7 +124,7 @@ router.get('/homepage', async (req, res) => {
          JOIN listings l ON l.id = hfl.listing_id
          JOIN categories c ON c.id = l.category_id
          JOIN localities loc ON loc.id = l.locality_id
-         WHERE hfl.section_id = ? AND l.status = 'published'
+         WHERE hfl.section_id = ? AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
          ORDER BY hfl.sort_order ASC
          LIMIT 10`,
         [sec.id]
@@ -143,7 +145,7 @@ router.get('/homepage', async (req, res) => {
             l.short_description, l.image_url, l.badge, l.is_verified, l.is_sample, l.rating, l.review_count
      FROM listings l
      JOIN localities loc ON loc.id = l.locality_id
-     WHERE l.category_id = 'institution' AND l.status = 'published'
+     WHERE l.category_id = 'institution' AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
      ORDER BY l.is_verified DESC, l.created_at DESC
      LIMIT 8`
   );
@@ -168,7 +170,7 @@ router.get('/listings', async (req, res) => {
   const limit = Math.min(50, Math.max(1, Number(req.query.limit || 12)));
   const offset = (page - 1) * limit;
 
-  const where = ["l.status = 'published'"];
+  const where = [`l.status = 'published' AND ${PUBLIC_LISTING_GUARD}`];
   const params = [];
 
   if (rawIds) {
@@ -276,7 +278,7 @@ router.get('/listings', async (req, res) => {
   );
 
   res.json({
-    items,
+    items: items.map((it) => ({ ...it, ...sanitizeListingEconomics(it) })),
     total,
     page,
     limit,
@@ -291,7 +293,7 @@ router.get('/listings/:id', async (req, res) => {
      FROM listings l
      JOIN localities loc ON loc.id = l.locality_id
      JOIN categories c ON c.id = l.category_id
-     WHERE l.id = ? AND (l.status = 'published' OR ? = 'admin' OR l.owner_user_id = ?)`,
+     WHERE l.id = ? AND (l.status = 'published' AND ${PUBLIC_LISTING_GUARD} OR ? = 'admin' OR l.owner_user_id = ?)`,
     [id, req.user?.role || '', req.user?.id || -1]
   );
   if (!listing) return res.status(404).json({ error: 'Listing not found.' });
@@ -311,7 +313,7 @@ router.get('/listings/:id', async (req, res) => {
      FROM listings l
      JOIN localities loc ON loc.id = l.locality_id
      JOIN categories c ON c.id = l.category_id
-     WHERE l.category_id = ? AND l.id != ? AND l.status = 'published'
+     WHERE l.category_id = ? AND l.id != ? AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
      ORDER BY l.created_at DESC LIMIT 4`,
     [listing.category_id, id]
   );
@@ -329,7 +331,7 @@ router.get('/institutes', async (req, res) => {
   const q = String(req.query.q || '').trim().toLowerCase();
   const locality = String(req.query.locality || '').trim().toLowerCase();
 
-  const where = ["l.status = 'published'", "l.category_id = 'institution'"];
+  const where = [`l.status = 'published' AND ${PUBLIC_LISTING_GUARD}`, "l.category_id = 'institution'"];
   const params = [];
   if (q) {
     where.push('(LOWER(l.name) LIKE ? OR LOWER(l.short_description) LIKE ? OR LOWER(loc.name) LIKE ?)');
@@ -355,7 +357,7 @@ router.get('/institutes', async (req, res) => {
             COUNT(l.id) AS listing_count
      FROM institute_profiles ip
      JOIN users u ON u.id = ip.user_id AND u.is_active = 1
-     LEFT JOIN listings l ON l.owner_user_id = ip.user_id AND l.status = 'published'
+     LEFT JOIN listings l ON l.owner_user_id = ip.user_id AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
      GROUP BY ip.user_id
      ORDER BY ip.is_verified DESC, ip.institute_name ASC`
   );
@@ -378,7 +380,7 @@ router.get('/institutes/:id', async (req, res) => {
        FROM listings l
        JOIN localities loc ON loc.id = l.locality_id
        JOIN categories c ON c.id = l.category_id
-       WHERE l.owner_user_id = ? AND l.status = 'published'
+       WHERE l.owner_user_id = ? AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
        ORDER BY l.created_at DESC`,
       [uid]
     );
@@ -390,7 +392,7 @@ router.get('/institutes/:id', async (req, res) => {
      FROM listings l
      JOIN localities loc ON loc.id = l.locality_id
      JOIN categories c ON c.id = l.category_id
-     WHERE l.id = ? AND l.status = 'published'`,
+     WHERE l.id = ? AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}`,
     [rawId]
   );
   if (!listing) return res.status(404).json({ error: 'Institute not found.' });
@@ -400,7 +402,7 @@ router.get('/institutes/:id', async (req, res) => {
      FROM listings l
      JOIN localities loc ON loc.id = l.locality_id
      JOIN categories c ON c.id = l.category_id
-     WHERE l.locality_id = ? AND l.status = 'published'
+     WHERE l.locality_id = ? AND l.status = 'published' AND ${PUBLIC_LISTING_GUARD}
      ORDER BY l.is_verified DESC, l.created_at DESC
      LIMIT 6`,
     [listing.locality_id]

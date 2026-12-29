@@ -283,6 +283,8 @@ async function seedDatabase() {
     }
   });
 
+  const { seedKidzCampData } = require('./kidzcamp-migration');
+  await seedKidzCampData();
   console.log('ONBOARDS database initialized and seeded successfully.');
 }
 

@@ -757,28 +757,31 @@
     foot.dataset.obSpotlight = '1';
     foot.classList.add('ob-fx-spotlight-footer', 'ob-spotlight-dark-logo');
 
-    // Localized cursor-following logo reveal layer on dark background
-    const logoLayer = doc.createElement('div');
-    logoLayer.className = 'ob-spotlight-logo-layer';
-    logoLayer.setAttribute('aria-hidden', 'true');
-    logoLayer.innerHTML =
-      '<div class="ob-spotlight-logo-grid">' +
-        '<img src="assets/icons/onbord-logo.png" alt="">' +
-        '<img src="assets/icons/onbord-logo.png" alt="">' +
-        '<img src="assets/icons/onbord-logo.png" alt="">' +
-      '</div>';
-    foot.insertBefore(logoLayer, foot.firstChild);
-
+    // Dedicated interactive cursor-reveal logo stage (never blank, instant cursor spotlight)
     const wrap = foot.querySelector('.wrap') || foot;
     const banner = doc.createElement('div');
     banner.className = 'ob-fx-foot-banner';
     banner.innerHTML =
       '<div class="ob-foot-support-meta">' +
         '<span class="ob-foot-support-kicker">AHMEDABAD SUPPORT DESK</span>' +
-        '<span class="ob-foot-support-hint">Move cursor across banner to reveal logo</span>' +
+        '<span class="ob-foot-support-hint">Move cursor across banner to reveal ONBOARDS logo</span>' +
       '</div>' +
       '<button type="button" class="ob-fx-top-btn" id="ob-fx-back-top">Back to top &uarr;</button>';
     wrap.insertBefore(banner, wrap.firstChild);
+
+    const stage = doc.createElement('div');
+    stage.className = 'ob-spotlight-stage';
+    stage.setAttribute('aria-label', 'Interactive ONBOARDS logo reveal banner');
+    const innerBrand =
+      '<div class="ob-spotlight-brand-row">' +
+        '<img src="assets/icons/onbord-logo.png" alt="ONBOARDS" class="ob-spotlight-mark">' +
+        '<span class="ob-spotlight-wordmark">ONBOARDS</span>' +
+        '<span class="ob-spotlight-sub">AHMEDABAD • 66 LOCALITIES</span>' +
+      '</div>';
+    stage.innerHTML =
+      '<div class="ob-spotlight-base" aria-hidden="true">' + innerBrand + '</div>' +
+      '<div class="ob-spotlight-reveal" aria-hidden="true">' + innerBrand + '</div>';
+    banner.insertAdjacentElement('afterend', stage);
 
     const topBtn = banner.querySelector('#ob-fx-back-top');
     if (topBtn) {
@@ -787,28 +790,27 @@
       });
     }
 
-    if (!reducedMotion()) {
-      const updateSpot = (clientX, clientY) => {
-        const r = foot.getBoundingClientRect();
-        foot.style.setProperty('--spot-x', (clientX - r.left).toFixed(0) + 'px');
-        foot.style.setProperty('--spot-y', (clientY - r.top).toFixed(0) + 'px');
-        foot.classList.add('is-spotlight-active');
-      };
-      foot.addEventListener('pointerenter', (e) => updateSpot(e.clientX, e.clientY));
-      foot.addEventListener('pointermove', (e) => updateSpot(e.clientX, e.clientY));
-      foot.addEventListener('pointerleave', () => foot.classList.remove('is-spotlight-active'));
-      foot.addEventListener('touchstart', (e) => {
-        const t = e.touches && e.touches[0];
-        if (t) updateSpot(t.clientX, t.clientY);
-      }, { passive: true });
-      foot.addEventListener('touchmove', (e) => {
-        const t = e.touches && e.touches[0];
-        if (t) updateSpot(t.clientX, t.clientY);
-      }, { passive: true });
-      foot.addEventListener('touchend', () => {
-        setTimeout(() => foot.classList.remove('is-spotlight-active'), 1100);
-      }, { passive: true });
-    }
+    const updateSpot = (clientX, clientY) => {
+      const r = stage.getBoundingClientRect();
+      const x = Math.max(0, Math.min(r.width, clientX - r.left));
+      const y = Math.max(0, Math.min(r.height, clientY - r.top));
+      stage.style.setProperty('--spot-x', x.toFixed(0) + 'px');
+      stage.style.setProperty('--spot-y', y.toFixed(0) + 'px');
+      stage.classList.add('is-active');
+    };
+
+    stage.addEventListener('pointerenter', (e) => updateSpot(e.clientX, e.clientY));
+    stage.addEventListener('pointermove', (e) => updateSpot(e.clientX, e.clientY));
+    stage.addEventListener('mousemove', (e) => updateSpot(e.clientX, e.clientY));
+    stage.addEventListener('pointerleave', () => stage.classList.remove('is-active'));
+    stage.addEventListener('touchstart', (e) => {
+      const t = e.touches && e.touches[0];
+      if (t) updateSpot(t.clientX, t.clientY);
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      const t = e.touches && e.touches[0];
+      if (t) updateSpot(t.clientX, t.clientY);
+    }, { passive: true });
   }
 
   function boot() {

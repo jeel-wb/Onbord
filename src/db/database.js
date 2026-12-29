@@ -309,7 +309,7 @@ async function initSchema() {
     return;
   }
 
-  return enqueueWrite(async () => {
+  await enqueueWrite(async () => {
     const schemaPath = path.join(__dirname, 'schema.sql');
     const schemaSql = fs.readFileSync(schemaPath, 'utf8');
     const db = await getDb();
@@ -369,6 +369,10 @@ async function initSchema() {
     }
     await persistUnlocked();
   });
+  const { runKidzCampMigrations } = require('./kidzcamp-migration');
+  await runKidzCampMigrations();
+  const { runAdminPortalMigrations } = require('./admin-portal-migration');
+  await runAdminPortalMigrations();
 }
 
 module.exports = { isPostgres, dbPath, getDb, run, get, all, exec, transaction, initSchema, persist };

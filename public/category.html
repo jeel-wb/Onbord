@@ -19,6 +19,7 @@
 <script defer src="/js/editorial.js"></script>
 <link rel="stylesheet" href="assets/css/onboards-2026.css">
 <link rel="stylesheet" href="assets/css/forest-master.css">
+  <link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to main content</a>
@@ -54,9 +55,9 @@
         <a class="ob-subnav-pill" href="index.html#localities-section"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Localities</span></a>
       </div>
       <div class="bms-subnav__links bms-subnav__links--meta">
-        <a class="ob-subnav-pill ob-subnav-pill--cta" href="institute-register.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>List Your Institute</span></a>
+        <a class="ob-subnav-pill ob-subnav-pill--cta" href="institute-register.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>List Institute / Event</span></a>
         <a class="ob-subnav-pill" href="about.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a>
-        <a class="ob-subnav-pill" href="contact.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Support</span></a>
+        <a class="ob-subnav-pill" href="contact.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact Us</span></a>
       </div>
     </div>
   </nav>
@@ -100,6 +101,50 @@
             <label><input type="checkbox" value="event"> Events</label>
             <label><input type="checkbox" value="institution"> Institutions</label>
             <label><input type="checkbox" value="other"> Other</label>
+          </div>
+        </div>
+
+        <div class="cat-filter-group" id="cat-group-event-types">
+          <h3>Event Type</h3>
+          <div class="cat-check-list" id="cat-filter-event-types">
+            <label><input type="checkbox" value="fun"> Fun Events</label>
+            <label><input type="checkbox" value="tech"> Tech Events</label>
+            <label><input type="checkbox" value="arts"> Arts Events</label>
+            <label><input type="checkbox" value="cultural"> Cultural Events</label>
+          </div>
+        </div>
+
+        <div class="cat-filter-group">
+          <h3>Age Group</h3>
+          <div class="cat-check-list" id="cat-filter-ages">
+            <label><input type="checkbox" value="12m-3y"> 12m&ndash;3y (Toddler)</label>
+            <label><input type="checkbox" value="3-5y"> 3&ndash;5y (Pre-Primary)</label>
+            <label><input type="checkbox" value="5-8y"> 5&ndash;8y (Primary)</label>
+            <label><input type="checkbox" value="8-12y"> 8&ndash;12y (Middle)</label>
+            <label><input type="checkbox" value="12-16y"> 12&ndash;16y (Teen)</label>
+            <label><input type="checkbox" value="16+"> 16y+ (College &amp; Adult)</label>
+          </div>
+        </div>
+
+        <div class="cat-filter-group">
+          <h3>Education Stream</h3>
+          <div class="cat-check-list" id="cat-filter-streams">
+            <label><input type="checkbox" value="science"> Science</label>
+            <label><input type="checkbox" value="commerce"> Commerce</label>
+            <label><input type="checkbox" value="arts"> Arts &amp; Humanities</label>
+            <label><input type="checkbox" value="stem"> STEM &amp; Coding</label>
+            <label><input type="checkbox" value="languages"> Languages &amp; Skills</label>
+            <label><input type="checkbox" value="competitive"> Competitive Exams</label>
+          </div>
+        </div>
+
+        <div class="cat-filter-group">
+          <h3>Language</h3>
+          <div class="cat-check-list" id="cat-filter-languages">
+            <label><input type="checkbox" value="english"> English</label>
+            <label><input type="checkbox" value="gujarati"> Gujarati</label>
+            <label><input type="checkbox" value="hindi"> Hindi</label>
+            <label><input type="checkbox" value="bilingual"> Bilingual (EN / Gujarati)</label>
           </div>
         </div>
 
@@ -187,5 +232,6 @@
 <script src="js/covilla-motion.js" defer></script>
 <script defer src="js/privacy-analytics.js"></script>
   <script src="js/smooth-transitions.js" defer></script>
+  <script src="/js/onboards-3d-suite.js" defer></script>
 </body>
 </html>

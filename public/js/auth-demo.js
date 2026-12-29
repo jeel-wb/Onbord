@@ -260,6 +260,12 @@
             email: doc.getElementById('inst-reg-email').value.trim(),
             phone: doc.getElementById('inst-reg-mobile').value.trim(),
             locality: doc.getElementById('inst-reg-area').value,
+            category: doc.getElementById('inst-reg-category')?.value || 'Institution',
+            standardFrom: doc.getElementById('inst-reg-std-from')?.value || '',
+            standardTo: doc.getElementById('inst-reg-std-to')?.value || '',
+            educationStream: doc.getElementById('inst-reg-edu-stream')?.value || '',
+            eventType: doc.getElementById('inst-reg-event-type')?.value || '',
+            targetAgeGroup: doc.getElementById('inst-reg-age-group')?.value || '',
             password: pw
           });
           const msg = res.otpSent

@@ -3,21 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONBOARDS Admin Workspace — Control Center</title>
+<title>ONBOARDS Admin Control Center — Ahmedabad</title>
 <link rel="icon" type="image/png" href="/assets/icons/onbord-icon.png">
 <link rel="stylesheet" href="/assets/css/admin-workspace.css">
+<link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
+<link rel="stylesheet" href="/assets/css/admin-spatial.css">
 </head>
-<body>
+<body class="adm-spatial-body">
+<div class="adm-spatial-bg" id="adm-spatial-bg" aria-hidden="true"></div>
 
 <!-- Protected Admin Sign-In View -->
 <section id="admin-login-section" class="adm-login-shell">
   <div class="adm-login-card">
     <a class="adm-brand-row" href="/index.html" style="margin-bottom:20px;">
       <img src="/assets/icons/onbord-logo.png" alt="ONBOARDS Logo" width="44" height="30">
-      <span>ONBOARDS Admin</span>
+      <span style="color:#051F20;">ONBOARDS Admin</span>
     </a>
-    <h1 style="margin:0 0 6px;font-size:1.45rem;color:#0B1530;">Administrator Sign In</h1>
-    <p style="margin:0 0 18px;color:#64748B;font-size:.88rem;">Sign in with your authorized ONBOARDS staff account created via <code>npm run create-admin</code>.</p>
+    <h1 style="margin:0 0 6px;font-size:1.45rem;color:#051F20;">Administrator Sign In</h1>
+    <p style="margin:0 0 18px;color:#5C6F69;font-size:.88rem;">Sign in with your authorized ONBOARDS staff account created via <code>npm run create-admin</code>.</p>
     <form id="admin-login-form" class="adm-form">
       <label>
         <span>Admin Email</span>
@@ -40,103 +43,81 @@
   </div>
 </section>
 
-<!-- Reference-Grade Framed Admin Workspace -->
-<div class="adm-frame" id="admin-dashboard-section" hidden>
-  <div class="adm-workspace">
-    <!-- Fixed White Left Navigation -->
-    <aside class="adm-sidebar" id="adm-sidebar" aria-label="Admin Navigation">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <a class="adm-brand-row" href="/index.html">
-          <img src="/assets/icons/onbord-logo.png" alt="ONBOARDS Logo" width="40" height="28">
-          <span>ONBOARDS</span>
-        </a>
-        <button type="button" class="adm-mobile-menu-btn" id="adm-close-drawer" aria-label="Close navigation">&times;</button>
+<!-- Spatial Frosted-Glass Admin Control Center (Reference #4 in ONBOARDS Forest & Mint) -->
+<div class="adm-spatial-stage" id="admin-dashboard-section" hidden>
+  <!-- Top Floating Frosted-Glass Pill Bar -->
+  <div class="adm-glass-topbar">
+    <a href="/index.html" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#FFFFFF;font-weight:800;font-size:1rem;">
+      <span style="width:36px;height:36px;border-radius:11px;background:#DAF1DE;display:inline-flex;align-items:center;justify-content:center;padding:5px;">
+        <img src="/assets/icons/onbord-icon.png" alt="ONBOARDS" style="width:100%;height:100%;object-fit:contain;">
+      </span>
+      <span>ONBOARDS Control</span>
+    </a>
+
+    <nav class="adm-glass-pill-nav" aria-label="Primary Admin Views">
+      <button type="button" class="adm-glass-tab is-active" data-adm-page="home">Overview</button>
+      <button type="button" class="adm-glass-tab" data-adm-page="bookings">Bookings <span class="adm-nav-badge" id="nav-badge-bookings">0</span></button>
+      <button type="button" class="adm-glass-tab" data-adm-page="education">Education</button>
+      <button type="button" class="adm-glass-tab" data-adm-page="events">Events</button>
+      <button type="button" class="adm-glass-tab" data-adm-page="users">Users</button>
+      <button type="button" class="adm-glass-tab" data-adm-page="finance">Finance</button>
+      <button type="button" class="adm-glass-tab" data-adm-page="database">Database</button>
+    </nav>
+
+    <div style="display:inline-flex;align-items:center;gap:8px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(218,241,222,0.24);">
+        <span class="adm-avatar" id="adm-user-initials" style="width:26px;height:26px;font-size:0.72rem;background:#DAF1DE;color:#051F20;">AD</span>
+        <span id="adm-user-name" style="font-size:0.82rem;font-weight:700;color:#FFFFFF;">Admin</span>
       </div>
+      <button type="button" class="adm-btn adm-btn--primary adm-btn--sm" id="admin-logout-btn" style="border-radius:999px;">Sign Out</button>
+    </div>
+  </div>
 
-      <div class="adm-side-search">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="search" id="adm-global-search" placeholder="Search bookings, courses, users..." aria-label="Quick search admin workspace">
-      </div>
-
-      <nav>
-        <div class="adm-nav-group-label" data-i18n="nav_overview">Overview</div>
-        <div class="adm-nav-list">
-          <button type="button" class="adm-nav-btn is-active" data-adm-page="home">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            <span data-i18n="nav_home">Home</span>
-          </button>
-          <button type="button" class="adm-nav-btn" data-adm-page="bookings">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            <span data-i18n="nav_bookings">Bookings</span>
-            <span class="adm-nav-badge" id="nav-badge-bookings">0</span>
-          </button>
-          <button type="button" class="adm-nav-btn" data-adm-page="education">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            <span data-i18n="nav_education">Education</span>
-          </button>
-          <button type="button" class="adm-nav-btn" data-adm-page="events">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
-            <span data-i18n="nav_events">Events</span>
-          </button>
-        </div>
-
-        <div class="adm-nav-group-label" data-i18n="nav_operations">Operations</div>
-        <div class="adm-nav-list">
-          <button type="button" class="adm-nav-btn" data-adm-page="users">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
-            <span data-i18n="nav_users">Users &amp; Institutes</span>
-          </button>
-          <button type="button" class="adm-nav-btn" data-adm-page="finance">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span data-i18n="nav_finance">Reports &amp; Finance</span>
-          </button>
-          <button type="button" class="adm-nav-btn" data-adm-page="analytics">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-            <span data-i18n="nav_analytics">Session Analytics</span>
-          </button>
-          <button type="button" class="adm-nav-btn" data-adm-page="email">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span data-i18n="nav_email">Email Preferences</span>
-          </button>
-        </div>
-
-        <div class="adm-nav-group-label" data-i18n="nav_tools">Tools</div>
-        <div class="adm-nav-list">
-          <button type="button" class="adm-nav-btn" data-adm-page="enquiries">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            <span data-i18n="nav_enquiries">Enquiries &amp; Reviews</span>
-          </button>
-          <button type="button" class="adm-nav-btn" data-adm-page="logs">
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-            <span data-i18n="nav_logs">Activity &amp; Broadcast</span>
-          </button>
-        </div>
-      </nav>
-
-      <div class="adm-sidebar-footer">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <div class="adm-avatar" id="adm-user-initials">AD</div>
-          <div style="min-width:0;">
-            <div id="adm-user-name" style="font-weight:700;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Admin</div>
-            <div style="font-size:.74rem;color:#64748B;">ONBOARDS Staff</div>
-          </div>
-        </div>
-        <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="admin-logout-btn" title="Sign Out">Sign Out</button>
-      </div>
+  <!-- Spatial Grid: Left Floating Frosted Icon Rail + Main Frosted Window -->
+  <div class="adm-spatial-grid">
+    <!-- Left Vertical Frosted Icon Rail -->
+    <aside class="adm-glass-rail" id="adm-sidebar" aria-label="All Admin Modules">
+      <button type="button" class="adm-rail-icon is-active" data-adm-page="home" title="Overview">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="bookings" title="Bookings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="education" title="Education Listings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="events" title="Events &amp; Workshops">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="users" title="Users &amp; Institutes">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="analytics" title="Session Analytics">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="email" title="Email Preferences">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="enquiries" title="Enquiries &amp; Reviews">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="logs" title="Activity &amp; Broadcast">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      </button>
+      <button type="button" class="adm-rail-icon" data-adm-page="database" title="Portal Database (38 Tables)">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg>
+      </button>
     </aside>
 
-    <!-- Main Workspace Area -->
-    <main class="adm-main">
-      <!-- Top Bar -->
+    <!-- Main Frosted-Glass Window -->
+    <main class="adm-glass-window">
       <header class="adm-topbar">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <button type="button" class="adm-mobile-menu-btn" id="adm-open-drawer" aria-label="Open menu">&#9776;</button>
-          <div>
-            <h1 id="adm-page-title">Good afternoon, Admin</h1>
-            <p class="adm-topbar-sub" id="adm-page-subtitle">Loading ONBOARDS Ahmedabad live operations...</p>
-          </div>
+        <div>
+          <h1 id="adm-page-title">Good afternoon, Admin</h1>
+          <p class="adm-topbar-sub" id="adm-page-subtitle">Loading ONBOARDS Ahmedabad live operations...</p>
         </div>
         <div class="adm-topbar-actions">
+          <input type="search" id="adm-global-search" class="adm-input" placeholder="Quick search..." style="width:165px;border-radius:999px;background:rgba(255,255,255,0.92);color:#051F20;">
           <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="adm-lang-toggle" title="Switch English / Gujarati helper labels">EN / ગુજરાતી</button>
           <select class="adm-select" id="adm-period-select" aria-label="Filter report time range">
             <option value="7">Last 7 days</option>
@@ -149,38 +130,54 @@
         </div>
       </header>
 
-      <!-- Brief Skeleton Loader on Page Switch -->
-      <div id="adm-skeleton" hidden style="display:grid;gap:14px;">
-        <div class="adm-kpi-grid">
-          <div class="adm-kpi-card"><div class="adm-skeleton-bar" style="width:60%;"></div><div class="adm-skeleton-bar" style="height:28px;width:45%;"></div></div>
-          <div class="adm-kpi-card"><div class="adm-skeleton-bar" style="width:60%;"></div><div class="adm-skeleton-bar" style="height:28px;width:45%;"></div></div>
-          <div class="adm-kpi-card"><div class="adm-skeleton-bar" style="width:60%;"></div><div class="adm-skeleton-bar" style="height:28px;width:45%;"></div></div>
-          <div class="adm-kpi-card"><div class="adm-skeleton-bar" style="width:60%;"></div><div class="adm-skeleton-bar" style="height:28px;width:45%;"></div></div>
-        </div>
-      </div>
+      <div id="adm-skeleton" hidden style="display:grid;gap:14px;"></div>
 
       <!-- PAGE 1: HOME / OVERVIEW -->
       <section class="adm-page" id="page-home">
-        <div class="adm-kpi-grid">
-          <div class="adm-kpi-card">
-            <div class="adm-kpi-head"><span class="adm-kpi-label" data-i18n="kpi_bookings">Total Bookings</span><span class="adm-pill adm-pill--info" id="kpi-pending-badge">0 pending</span></div>
-            <div class="adm-kpi-val" id="kpi-total-bookings">0</div>
-            <div class="adm-kpi-spark"><canvas id="spark-bookings"></canvas></div>
+        <div class="adm-spatial-hero">
+          <div class="adm-kpi-grid">
+            <div class="adm-kpi-card">
+              <div class="adm-kpi-head"><span class="adm-kpi-label" data-i18n="kpi_bookings">Total Bookings</span><span class="adm-pill adm-pill--info" id="kpi-pending-badge">0 pending</span></div>
+              <div class="adm-kpi-val" id="kpi-total-bookings">0</div>
+              <div class="adm-kpi-spark"><canvas id="spark-bookings"></canvas></div>
+            </div>
+            <div class="adm-kpi-card">
+              <div class="adm-kpi-head"><span class="adm-kpi-label" data-i18n="kpi_listings">Published Listings</span><span class="adm-pill adm-pill--warn" id="kpi-approvals-badge">0 to approve</span></div>
+              <div class="adm-kpi-val" id="kpi-total-listings">0</div>
+              <div class="adm-kpi-spark"><canvas id="spark-listings"></canvas></div>
+            </div>
+            <div class="adm-kpi-card">
+              <div class="adm-kpi-head"><span class="adm-kpi-label" data-i18n="kpi_students">Students &amp; Parents</span><span class="adm-pill adm-pill--success">Active</span></div>
+              <div class="adm-kpi-val" id="kpi-total-students">0</div>
+              <div class="adm-kpi-spark"><canvas id="spark-students"></canvas></div>
+            </div>
+            <div class="adm-kpi-card">
+              <div class="adm-kpi-head"><span class="adm-kpi-label" data-i18n="kpi_institutes">Partner Institutes</span><span class="adm-pill adm-pill--info" id="kpi-verified-badge">0 verified</span></div>
+              <div class="adm-kpi-val" id="kpi-total-institutes">0</div>
+              <div class="adm-kpi-spark"><canvas id="spark-institutes"></canvas></div>
+            </div>
           </div>
-          <div class="adm-kpi-card">
-            <div class="adm-kpi-head"><span class="adm-kpi-label" data-i18n="kpi_listings">Published Listings</span><span class="adm-pill adm-pill--warn" id="kpi-approvals-badge">0 to approve</span></div>
-            <div class="adm-kpi-val" id="kpi-total-listings">0</div>
-            <div class="adm-kpi-spark"><canvas id="spark-listings"></canvas></div>
-          </div>
-          <div class="adm-kpi-card">
-            <div class="adm-kpi-head"><span class="adm-kpi-label" data-i18n="kpi_students">Students &amp; Parents</span><span class="adm-pill adm-pill--success">Active</span></div>
-            <div class="adm-kpi-val" id="kpi-total-students">0</div>
-            <div class="adm-kpi-spark"><canvas id="spark-students"></canvas></div>
-          </div>
-          <div class="adm-kpi-card">
-            <div class="adm-kpi-head"><span class="adm-kpi-label" data-i18n="kpi_institutes">Partner Institutes</span><span class="adm-pill adm-pill--info" id="kpi-verified-badge">0 verified</span></div>
-            <div class="adm-kpi-val" id="kpi-total-institutes">0</div>
-            <div class="adm-kpi-spark"><canvas id="spark-institutes"></canvas></div>
+
+          <!-- Spatial Radial Gauge (Reference #4 signature control) -->
+          <div class="adm-gauge-card">
+            <div class="adm-gauge-title">Ahmedabad Verification Health</div>
+            <div class="adm-gauge-sub">66 Localities &middot; Live Moderation SLA</div>
+            <div class="adm-gauge-svg-wrap">
+              <svg viewBox="0 0 180 150" width="170" height="150" aria-label="Platform verification health gauge">
+                <defs>
+                  <linearGradient id="admMintArc" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8EB69B"/>
+                    <stop offset="100%" stop-color="#DAF1DE"/>
+                  </linearGradient>
+                </defs>
+                <path d="M 28 124 A 68 68 0 1 1 152 124" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="14" stroke-linecap="round"/>
+                <path id="adm-radial-arc" d="M 28 124 A 68 68 0 1 1 152 124" fill="none" stroke="url(#admMintArc)" stroke-width="14" stroke-linecap="round" stroke-dasharray="285" stroke-dashoffset="42"/>
+              </svg>
+              <div class="adm-gauge-readout">
+                <strong id="adm-gauge-pct">94%</strong>
+                <span>Verified Live</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -220,7 +217,7 @@
           <div class="adm-card">
             <div class="adm-card-head">
               <h2>Top Ahmedabad Localities</h2>
-              <span style="font-size:.78rem;color:#64748B;">Listings count</span>
+              <span style="font-size:.78rem;color:#5C6F69;">Listings count</span>
             </div>
             <div id="home-locality-bars"></div>
           </div>
@@ -253,7 +250,7 @@
 
       <!-- PAGE 3: EDUCATION -->
       <section class="adm-page" id="page-education" hidden>
-        <div class="adm-card" style="margin-bottom:16px;">
+        <div class="adm-card">
           <div class="adm-card-head">
             <h2>Education Listings (Courses, Tuition, Institutes &amp; Libraries)</h2>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -296,9 +293,7 @@
           </div>
         </div>
         <div class="adm-card">
-          <div class="adm-card-head">
-            <h2>Partner Institutes</h2>
-          </div>
+          <div class="adm-card-head"><h2>Partner Institutes</h2></div>
           <div class="adm-table-wrap">
             <table class="adm-table">
               <thead><tr><th>Institute</th><th>Locality</th><th>Contact</th><th>Listings</th><th>Verification</th><th>Actions</th></tr></thead>
@@ -322,7 +317,7 @@
           </div>
           <div class="adm-card">
             <div class="adm-card-head"><h2>Download Verified Reports</h2></div>
-            <p style="color:#64748B;font-size:.86rem;margin-top:0;">All CSV exports are protected against spreadsheet formula injection and generated directly from the database.</p>
+            <p style="color:#5C6F69;font-size:.86rem;margin-top:0;">All CSV exports are protected against spreadsheet formula injection and generated directly from the database.</p>
             <div style="display:grid;gap:10px;margin-top:14px;">
               <a class="adm-btn adm-btn--ghost" href="/api/admin/export/bookings?format=csv" target="_blank" rel="noopener">Download Bookings CSV</a>
               <a class="adm-btn adm-btn--ghost" href="/api/admin/export/listings?format=csv" target="_blank" rel="noopener">Download Listings CSV</a>
@@ -333,11 +328,11 @@
         </div>
       </section>
 
-      <!-- PAGE 7: SESSION ANALYTICS (PRIVACY BY DESIGN) -->
+      <!-- PAGE 7: SESSION ANALYTICS -->
       <section class="adm-page" id="page-analytics" hidden>
-        <div class="adm-card" style="margin-bottom:16px;background:#F0F9FF;border-color:#BAE6FD;">
-          <strong style="color:#0369A1;">Privacy-by-Design Active:</strong>
-          <span style="color:#0C4A6E;margin-left:6px;">Opt-in adult discovery sessions only. Guests, minors, auth, checkout, and all personal inputs are blocked at source. Retention: <span id="an-retention-days">30</span> days.</span>
+        <div class="adm-card" style="margin-bottom:16px;background:#DAF1DE;">
+          <strong style="color:#051F20;">Privacy-by-Design Active:</strong>
+          <span style="color:#163832;margin-left:6px;">Opt-in adult discovery sessions only. Retention: <span id="an-retention-days">30</span> days.</span>
         </div>
         <div class="adm-kpi-grid" id="analytics-kpis" style="margin-bottom:16px;"></div>
         <div class="adm-card">
@@ -359,8 +354,8 @@
         <div class="adm-kpi-grid" id="email-kpis" style="margin-bottom:16px;"></div>
         <div class="adm-card">
           <div class="adm-card-head"><h2>Compliance &amp; Unsubscribe Policy</h2></div>
-          <p style="color:#475569;margin-top:0;">Marketing subscriptions are opt-in (unchecked by default). Every promotional message carries a one-click opaque token link to <code>/unsubscribe</code> requiring no sign-in. Suppressions are enforced at send time without disabling transactional booking confirmations, password resets, or guardian consent verification.</p>
-          <p id="email-smtp-status" style="font-weight:700;color:#0B1530;margin:0;"></p>
+          <p style="color:#3A544E;margin-top:0;">Marketing subscriptions are opt-in (unchecked by default). Every promotional message carries a one-click opaque token link to <code>/unsubscribe</code> requiring no sign-in.</p>
+          <p id="email-smtp-status" style="font-weight:700;color:#051F20;margin:0;"></p>
         </div>
       </section>
 
@@ -416,15 +411,85 @@
           </div>
         </div>
       </section>
+
+      <!-- PAGE 11: ADMIN PORTAL DATABASE EXPLORER (38 Tables) -->
+      <section class="adm-page" id="page-database" hidden>
+        <div class="adm-kpi-grid" style="margin-bottom:20px;">
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label">Database Tables</div>
+            <div class="adm-kpi-val" id="db-kpi-tables">0</div>
+            <div class="adm-kpi-sub" id="db-kpi-engine">SQLite / PostgreSQL</div>
+          </div>
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label">Total Live Records</div>
+            <div class="adm-kpi-val" id="db-kpi-rows">0</div>
+            <div class="adm-kpi-sub">Ahmedabad (66 Localities)</div>
+          </div>
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label">Pending Moderation</div>
+            <div class="adm-kpi-val" id="db-kpi-mod">0</div>
+            <div class="adm-kpi-sub">24h Vendor SLA</div>
+          </div>
+          <div class="adm-kpi-card">
+            <div class="adm-kpi-label">Latest Export Snapshot</div>
+            <div class="adm-kpi-val" id="db-kpi-snap" style="font-size:1rem;">None</div>
+            <div class="adm-kpi-sub">PII-Redacted Audit Trail</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:minmax(230px,270px) minmax(0,1fr);gap:18px;align-items:start;">
+          <div class="adm-card" style="padding:16px;">
+            <h3 style="margin:0 0 10px;font-size:.95rem;color:#051F20;">All Database Tables</h3>
+            <div id="db-table-list" style="display:grid;gap:6px;max-height:520px;overflow-y:auto;"></div>
+          </div>
+
+          <div style="display:grid;gap:18px;">
+            <div class="adm-card" style="padding:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+                <div>
+                  <h3 id="db-active-table-title" style="margin:0;font-size:1.05rem;color:#051F20;">Select a table</h3>
+                  <p id="db-active-table-meta" style="margin:2px 0 0;font-size:.82rem;color:#5C6F69;">Sensitive PII &amp; credential columns are automatically redacted.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <input type="search" id="db-row-search" class="adm-input" placeholder="Filter rows..." style="width:180px;">
+                  <a id="db-export-csv" class="adm-btn adm-btn--ghost adm-btn--sm" href="#">Export CSV</a>
+                  <a id="db-export-json" class="adm-btn adm-btn--primary adm-btn--sm" href="#">Export JSON</a>
+                </div>
+              </div>
+              <div style="overflow-x:auto;max-height:420px;">
+                <table class="adm-table" id="db-rows-table">
+                  <thead id="db-rows-thead"></thead>
+                  <tbody id="db-rows-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="adm-card" style="padding:18px;">
+              <h3 style="margin:0 0 10px;font-size:.98rem;color:#051F20;">Platform Settings (<code>admin_settings</code>)</h3>
+              <div id="db-settings-list" style="display:grid;gap:10px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kids & KidzCamp Operations Strip -->
+      <section id="kc-admin-ops" class="kc-panel" style="margin-top:20px;">
+        <h2 style="margin-top:0;color:#051F20;">Kids &amp; KidzCamp Operations (Ahmedabad Single-City)</h2>
+        <div id="kc-admin-kpis" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;"></div>
+        <div class="kc-grid-2">
+          <div><h3>Kids Moderation Queue &amp; Test Listing Guard</h3><div id="kc-admin-mod-list"></div></div>
+          <div><h3>Out-of-City Expansion Waitlist</h3><div id="kc-admin-waitlist"></div></div>
+        </div>
+      </section>
     </main>
   </div>
 </div>
 
-<!-- Guided Add Listing Modal (CCC-Friendly) -->
+<!-- Modals (Preserved 100%) -->
 <div class="adm-modal-backdrop" id="admin-listing-modal" hidden role="dialog" aria-modal="true" aria-labelledby="alm-title">
   <div class="adm-modal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-      <h2 id="alm-title" style="margin:0;font-size:1.2rem;color:#0B1530;">Add New Listing</h2>
+      <h2 id="alm-title" style="margin:0;font-size:1.2rem;color:#051F20;">Add New Listing</h2>
       <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="alm-close">Cancel</button>
     </div>
     <form id="admin-add-listing-form" class="adm-form">
@@ -470,11 +535,10 @@
   </div>
 </div>
 
-<!-- Destructive Action Confirmation Modal -->
 <div class="adm-modal-backdrop" id="admin-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="acm-title">
   <div class="adm-modal" style="max-width:420px;">
-    <h2 id="acm-title" style="margin:0 0 8px;font-size:1.1rem;color:#0B1530;">Confirm Action</h2>
-    <p id="acm-message" style="margin:0 0 18px;color:#475569;font-size:.9rem;"></p>
+    <h2 id="acm-title" style="margin:0 0 8px;font-size:1.1rem;color:#051F20;">Confirm Action</h2>
+    <p id="acm-message" style="margin:0 0 18px;color:#3A544E;font-size:.9rem;"></p>
     <div style="display:flex;justify-content:flex-end;gap:8px;">
       <button type="button" class="adm-btn adm-btn--ghost" id="acm-cancel">Cancel</button>
       <button type="button" class="adm-btn adm-btn--danger" id="acm-ok">Confirm</button>
@@ -482,22 +546,33 @@
   </div>
 </div>
 
-<!-- Sanitized Session Replay Viewer Modal -->
 <div class="adm-modal-backdrop" id="admin-replay-modal" hidden role="dialog" aria-modal="true" aria-labelledby="arm-title">
   <div class="adm-modal" style="max-width:600px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h2 id="arm-title" style="margin:0;font-size:1.15rem;color:#0B1530;">Sanitized Discovery Timeline</h2>
+      <h2 id="arm-title" style="margin:0;font-size:1.15rem;color:#051F20;">Sanitized Discovery Timeline</h2>
       <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="arm-close">Close</button>
     </div>
-    <p id="arm-meta" style="margin:0 0 12px;font-size:.84rem;color:#64748B;"></p>
+    <p id="arm-meta" style="margin:0 0 12px;font-size:.84rem;color:#5C6F69;"></p>
     <div id="arm-timeline" style="display:grid;gap:8px;max-height:360px;overflow-y:auto;"></div>
   </div>
 </div>
 
 <div class="adm-toast" id="adm-toast" role="status" aria-live="polite" hidden></div>
 
+<script>
+// Subtle Haven-style cursor depth parallax on deep forest ambient backdrop
+document.addEventListener('mousemove', function (e) {
+  var bg = document.getElementById('adm-spatial-bg');
+  if (!bg) return;
+  var x = (e.clientX / window.innerWidth - 0.5) * -14;
+  var y = (e.clientY / window.innerHeight - 0.5) * -10;
+  bg.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(1.04)';
+}, { passive: true });
+</script>
 <script defer src="/vendor/chartjs/chart.umd.js"></script>
 <script defer src="/js/api.js"></script>
 <script defer src="/js/admin-dashboard.js"></script>
+<script src="/js/onboards-3d-suite.js" defer></script>
+<script src="/js/kidzcamp-enhancements.js" defer></script>
 </body>
 </html>

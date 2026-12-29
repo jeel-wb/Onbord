@@ -875,4 +875,209 @@ router.post('/users/:id/guardian-revoke', verifyCsrf, async (req, res) => {
   return res.json({ ok: true, guardianConsentStatus: 'revoked' });
 });
 
+// ============================================================================
+// ADMIN PORTAL DATABASE EXPLORER, GOVERNANCE & SNAPSHOT EXPORTS
+// ============================================================================
+const crypto = require('crypto');
+
+const ADMIN_DB_TABLE_GROUPS = {
+  'Admin Portal & Governance': [
+    'admin_settings', 'admin_role_permissions', 'admin_moderation_queue',
+    'admin_db_snapshots', 'admin_announcements', 'admin_activity_logs'
+  ],
+  'Core Auth & Users': [
+    'users', 'roles', 'sessions', 'student_profiles', 'institute_profiles',
+    'otp_tokens', 'email_suppression_list', 'analytics_sessions'
+  ],
+  'Education & Listings': [
+    'listings', 'categories', 'localities', 'batches', 'schedules',
+    'listing_images', 'hero_banners', 'homepage_sections', 'homepage_featured_listings'
+  ],
+  'Bookings & Operations': [
+    'bookings', 'enquiries', 'reviews', 'notifications', 'favourites', 'search_history'
+  ],
+  'KidzCamp Ahmedabad': [
+    'child_profiles', 'birthday_inquiries', 'qr_passes', 'event_tags',
+    'listing_tag_map', 'vendor_verifications', 'blog_posts', 'season_configs', 'out_of_city_waitlist'
+  ]
+};
+
+const REDACTED_DB_COLS = new Set([
+  'password_hash', 'dob', 'date_of_birth', 'token_hash', 'otp_hash',
+  'guardian_consent_token_hash', 'marketing_unsubscribe_token', 'session_token', 'qr_secret'
+]);
+
+function safeCsvCell(val) {
+  if (val == null) return '';
+  let str = String(val);
+  if (/^[=+\-@\t\r]/.test(str)) str = "'" + str;
+  if (/[",\n\r]/.test(str)) return '"' + str.replace(/"/g, '""') + '"';
+  return str;
+}
+
+async function listLiveTables() {
+  const { isPostgres } = require('../db/database');
+  if (isPostgres) {
+    const rows = await all("SELECT tablename AS name FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename");
+    return rows.map((r) => r.name);
+  }
+  const rows = await all("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name");
+  return rows.map((r) => r.name);
+}
+
+router.get('/database/summary', async (_req, res) => {
+  const { isPostgres } = require('../db/database');
+  const liveTables = await listLiveTables();
+  const groupLookup = {};
+  for (const [grp, tbls] of Object.entries(ADMIN_DB_TABLE_GROUPS)) {
+    tbls.forEach((t) => { groupLookup[t] = grp; });
+  }
+
+  let totalRows = 0;
+  const tables = [];
+  for (const name of liveTables) {
+    const cRow = await get(`SELECT COUNT(*) AS c FROM "${name}"`);
+    const rowCount = Number(cRow?.c || 0);
+    totalRows += rowCount;
+    tables.push({
+      name,
+      group: groupLookup[name] || 'Other',
+      rowCount
+    });
+  }
+
+  const latestSnapshot = await get('SELECT * FROM admin_db_snapshots ORDER BY id DESC LIMIT 1');
+  const pendingModeration = Number((await get("SELECT COUNT(*) AS c FROM admin_moderation_queue WHERE status = 'pending'"))?.c || 0);
+
+  return res.json({
+    engine: isPostgres ? 'PostgreSQL' : 'SQLite (sql.js)',
+    cityLock: 'Ahmedabad (66 Localities)',
+    timezone: 'Asia/Kolkata',
+    tableCount: tables.length,
+    totalRows,
+    pendingModeration,
+    latestSnapshot: latestSnapshot || null,
+    tables
+  });
+});
+
+router.get('/database/table/:tableName', async (req, res) => {
+  const tableName = String(req.params.tableName || '').trim();
+  const liveTables = await listLiveTables();
+  if (!liveTables.includes(tableName)) {
+    return res.status(404).json({ error: 'Table not found in Admin Portal Database.' });
+  }
+  const limit = Math.max(1, Math.min(100, Number(req.query.limit) || 40));
+  const offset = Math.max(0, Number(req.query.offset) || 0);
+  const q = String(req.query.q || '').trim().toLowerCase();
+
+  const totalRow = await get(`SELECT COUNT(*) AS c FROM "${tableName}"`);
+  const rawRows = await all(`SELECT * FROM "${tableName}" LIMIT ? OFFSET ?`, [limit, offset]);
+  const sanitized = rawRows.map((row) => {
+    const out = {};
+    for (const [k, v] of Object.entries(row)) {
+      out[k] = REDACTED_DB_COLS.has(k.toLowerCase()) ? '[REDACTED]' : v;
+    }
+    return out;
+  });
+
+  const filtered = q
+    ? sanitized.filter((r) => JSON.stringify(r).toLowerCase().includes(q))
+    : sanitized;
+
+  const columns = filtered.length
+    ? Object.keys(filtered[0])
+    : (sanitized.length ? Object.keys(sanitized[0]) : []);
+
+  return res.json({
+    table: tableName,
+    total: Number(totalRow?.c || 0),
+    limit,
+    offset,
+    columns,
+    rows: filtered
+  });
+});
+
+router.get('/database/export/:tableName', async (req, res) => {
+  const tableName = String(req.params.tableName || '').trim();
+  const format = String(req.query.format || 'csv').toLowerCase() === 'json' ? 'json' : 'csv';
+  const liveTables = await listLiveTables();
+  if (!liveTables.includes(tableName)) {
+    return res.status(404).json({ error: 'Table not found.' });
+  }
+
+  const rawRows = await all(`SELECT * FROM "${tableName}" LIMIT 2000`);
+  const rows = rawRows.map((row) => {
+    const out = {};
+    for (const [k, v] of Object.entries(row)) {
+      out[k] = REDACTED_DB_COLS.has(k.toLowerCase()) ? '[REDACTED]' : v;
+    }
+    return out;
+  });
+
+  let payload = '';
+  if (format === 'json') {
+    payload = JSON.stringify({ table: tableName, exportedAt: new Date().toISOString(), count: rows.length, rows }, null, 2);
+  } else {
+    const cols = rows.length ? Object.keys(rows[0]) : ['empty'];
+    const lines = [cols.map(safeCsvCell).join(',')];
+    rows.forEach((r) => lines.push(cols.map((c) => safeCsvCell(r[c])).join(',')));
+    payload = lines.join('\n');
+  }
+
+  const checksum = crypto.createHash('sha256').update(payload).digest('hex').slice(0, 24);
+  await run(
+    'INSERT INTO admin_db_snapshots (table_name, export_format, row_count, checksum_sha256, exported_by) VALUES (?, ?, ?, ?, ?)',
+    [tableName, format, rows.length, checksum, req.user.id]
+  );
+  await logAdmin(req.user.id, 'EXPORT_DB_TABLE', 'database', tableName, `Exported ${tableName} (${rows.length} rows, ${format})`);
+
+  res.setHeader('Content-Disposition', `attachment; filename="onboards-${tableName}.${format}"`);
+  res.setHeader('Content-Type', format === 'json' ? 'application/json; charset=utf-8' : 'text/csv; charset=utf-8');
+  return res.send(payload);
+});
+
+router.get('/database/settings', async (_req, res) => {
+  const items = await all('SELECT * FROM admin_settings ORDER BY category, setting_key');
+  return res.json({ items });
+});
+
+router.put('/database/settings/:key', verifyCsrf, async (req, res) => {
+  const key = String(req.params.key || '').trim();
+  const value = String(req.body?.setting_value ?? '').trim();
+  if (!key || !value) return res.status(400).json({ error: 'Setting key and value are required.' });
+  const existing = await get('SELECT setting_key FROM admin_settings WHERE setting_key = ?', [key]);
+  if (!existing) return res.status(404).json({ error: 'Setting not found.' });
+  await run(
+    "UPDATE admin_settings SET setting_value = ?, updated_by = ?, updated_at = datetime('now') WHERE setting_key = ?",
+    [value, req.user.id, key]
+  );
+  await logAdmin(req.user.id, 'UPDATE_ADMIN_SETTING', 'admin_settings', key, `Updated ${key} = ${value}`);
+  return res.json({ ok: true, setting_key: key, setting_value: value });
+});
+
+router.get('/database/moderation', async (_req, res) => {
+  const items = await all("SELECT * FROM admin_moderation_queue ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, id DESC LIMIT 100");
+  return res.json({ items });
+});
+
+router.patch('/database/moderation/:id', verifyCsrf, async (req, res) => {
+  const id = Number(req.params.id);
+  const status = String(req.body?.status || '').trim().toLowerCase();
+  const note = String(req.body?.resolution_note || '').trim().slice(0, 300);
+  if (!['approved', 'rejected', 'resolved', 'pending'].includes(status)) {
+    return res.status(400).json({ error: 'Invalid moderation status.' });
+  }
+  const existing = await get('SELECT id, title FROM admin_moderation_queue WHERE id = ?', [id]);
+  if (!existing) return res.status(404).json({ error: 'Moderation item not found.' });
+  await run(
+    "UPDATE admin_moderation_queue SET status = ?, resolution_note = ?, assigned_admin_id = ?, resolved_at = CASE WHEN ? = 'pending' THEN NULL ELSE datetime('now') END WHERE id = ?",
+    [status, note, req.user.id, status, id]
+  );
+  await logAdmin(req.user.id, 'RESOLVE_MODERATION', 'admin_moderation_queue', id, `${existing.title} -> ${status}`);
+  return res.json({ ok: true, id, status });
+});
+
 module.exports = router;
+

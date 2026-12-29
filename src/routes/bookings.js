@@ -4,6 +4,7 @@ const { requireAuth, verifyCsrf } = require('../middleware/auth');
 const audit = require('../services/audit');
 const realtime = require('../services/realtime');
 const mailer = require('../services/mailer');
+const { createQrPassForBooking } = require('./kids');
 
 const router = express.Router();
 
@@ -20,6 +21,8 @@ router.post('/bookings', requireAuth, verifyCsrf, async (req, res) => {
     const participantPhone = String(req.body.participantPhone || req.user.phone || '').trim();
     const preferredDate = String(req.body.preferredDate || '').trim();
     const notes = String(req.body.notes || '').trim();
+    const childProfileId = req.body.childProfileId || req.body.child_profile_id ? Number(req.body.childProfileId || req.body.child_profile_id) : null;
+    const variantId = req.body.variantId || req.body.variant_id ? Number(req.body.variantId || req.body.variant_id) : null;
 
     if (!listingId) return res.status(400).json({ error: 'Listing ID is required.' });
 
@@ -80,9 +83,9 @@ router.post('/bookings', requireAuth, verifyCsrf, async (req, res) => {
         `INSERT INTO bookings (
           reference_code, listing_id, batch_id, user_id,
           participant_name, participant_email, participant_phone,
-          preferred_date, notes, status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
-        [referenceCode, listingId, batchId, req.user.id, participantName, participantEmail, participantPhone, preferredDate, notes]
+          preferred_date, notes, child_profile_id, variant_id, status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+        [referenceCode, listingId, batchId, req.user.id, participantName, participantEmail, participantPhone, preferredDate, notes, childProfileId, variantId]
       );
 
       await tx.run(
@@ -153,7 +156,11 @@ router.post('/bookings', requireAuth, verifyCsrf, async (req, res) => {
     }
     realtime.emitToAdmins('booking_created', outcome.booking);
 
-    return res.status(201).json({ booking: outcome.booking, emailNotification });
+    let qrPass = null;
+    try {
+      qrPass = await createQrPassForBooking(outcome.booking.id, childProfileId);
+    } catch (_qrErr) {}
+    return res.status(201).json({ booking: outcome.booking, qrPass, emailNotification });
   } catch (err) {
     console.error('Booking error:', err);
     return res.status(500).json({ error: 'Could not save booking request.' });
@@ -163,12 +170,15 @@ router.post('/bookings', requireAuth, verifyCsrf, async (req, res) => {
 router.get('/bookings/my', requireAuth, async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const bookings = await all(
-    `SELECT b.*, l.name AS listing_name, l.institute_name, l.image_url, l.category_id, l.price_label,
-            loc.name AS locality_name, bt.batch_name, bt.time_slot, bt.days_label
+    `SELECT b.*, l.name AS listing_name, l.institute_name, l.image_url, l.category_id, l.price_label, l.vertical,
+            loc.name AS locality_name, bt.batch_name, bt.time_slot, bt.days_label,
+            qp.pass_code AS qr_pass_code, qp.checked_in_at AS qr_checked_in_at, qp.picked_up_at AS qr_picked_up_at, cp.name AS child_name
      FROM bookings b
      JOIN listings l ON l.id = b.listing_id
      JOIN localities loc ON loc.id = l.locality_id
      LEFT JOIN batches bt ON bt.id = b.batch_id
+     LEFT JOIN qr_passes qp ON qp.booking_id = b.id
+     LEFT JOIN child_profiles cp ON cp.id = b.child_profile_id
      WHERE b.user_id = ?
      ORDER BY b.created_at DESC`,
     [req.user.id]

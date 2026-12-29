@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kids Activities, Playzones & Camps in Ahmedabad | ONBOARDS</title>
+  <meta name="description" content="Discover verified kids workshops, playzones, STEM robotics, art & craft, sports, and summer/winter camps across 66 Ahmedabad localities.">
+  <link rel="icon" type="image/png" href="/assets/icons/onbord-logo.png">
+  <link rel="stylesheet" href="/assets/css/janeb-onboards.css">
+  <link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
+  <link rel="stylesheet" href="/assets/css/forest-master.css">
+</head>
+<body class="jb-body kc-body">
+
+  <header class="jb-topbar" id="bms-header">
+    <div class="jb-topbar__inner">
+      <a class="jb-brand" href="/" aria-label="ONBOARDS Home">
+        <img src="/assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+        <span>ONBOARDS</span>
+      </a>
+      <div class="jb-topbar__actions">
+        <span class="kc-pill jb-hide-sm" style="white-space:nowrap;">📍 Ahmedabad • 66 Localities</span>
+        <a class="jb-pill-link jb-hide-sm" href="/">Education</a>
+        <a class="jb-pill-link jb-hide-sm" href="/kids" style="background:var(--jb-mint);border-color:rgba(5,31,32,0.16);font-weight:700;">Kids & Events</a>
+        <a class="jb-pill-link jb-hide-sm" href="/playzone">Playzones</a>
+        <a class="jb-pill-link jb-hide-sm" href="/camps">Camps</a>
+        <a class="jb-pill-link jb-hide-sm" href="/birthday-party">Birthday Party</a>
+        <a class="jb-pill-link jb-hide-sm" href="/blog">Blog</a>
+        <a class="jb-pill-link jb-hide-sm" href="/list-your-event">+ List Event</a>
+        <a class="jb-pill-link jb-pill-link--primary" id="jb-account-btn" href="/student-dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="kc-hero">
+      <div class="kc-wrap">
+        <span class="kc-hero-kicker">ONBOARDS × KidzCamp • Ahmedabad (66 Localities)</span>
+        <h1 class="kc-h1">Verified Kids Activities, Playzones &amp; Camps Across Ahmedabad</h1>
+        <p class="kc-lead">Explore safe weekend workshops, soft-play arenas, STEM labs, and seasonal camps across all 66 Ahmedabad localities — every confirmed booking issues a QR Pickup Pass.</p>
+        <div class="kc-chips" aria-label="Target Activity Age Buckets">
+          <button class="kc-chip active" data-age-chip="">All Ages (12m–16y)</button>
+          <button class="kc-chip" data-age-chip="12m-3y">12m–3y Toddler Safe</button>
+          <button class="kc-chip" data-age-chip="3-5y">3–5y Play &amp; Learn</button>
+          <button class="kc-chip" data-age-chip="5-8y">5–8y Curious Minds</button>
+          <button class="kc-chip" data-age-chip="8-12y">8–12y Skill Builder</button>
+          <button class="kc-chip" data-age-chip="12-16y">12–16y Teen Experiences</button>
+        </div>
+      </div>
+    </section>
+
+  <main id="main-content" class="kc-wrap kc-main">
+    
+      <section class="kc-section">
+        <div class="kc-filters">
+          <input id="kc-filter-q" class="kc-input" type="search" placeholder="Search robotics, pottery, playzone, Bopal..." style="flex:1;min-width:210px;">
+          <select id="kc-filter-kind" class="kc-select" aria-label="Activity Pillar">
+            <option value="">All 8 Kids Pillars</option>
+            <option value="workshop">Workshops</option>
+            <option value="playzone">Playzones</option>
+            <option value="mini_program">Mini Programs</option>
+            <option value="camp">Summer/Winter Camps</option>
+            <option value="sports">Sports &amp; Fitness</option>
+            <option value="extracurricular">Extra-Curricular</option>
+            <option value="art_craft">Art &amp; Craft</option>
+            <option value="stem_robotics">STEM / Robotics</option>
+          </select>
+          <select id="kc-filter-locality" class="kc-select" aria-label="Ahmedabad Locality"></select>
+          <select id="kc-filter-age" class="kc-select" aria-label="Age Bucket">
+            <option value="">All Ages</option>
+            <option value="12m-3y">12m–3y (Toddler Safe)</option>
+            <option value="3-5y">3–5y (Play &amp; Learn)</option>
+            <option value="5-8y">5–8y (Curious Minds)</option>
+            <option value="8-12y">8–12y (Skill Builder)</option>
+            <option value="12-16y">12–16y (Teen Experiences)</option>
+          </select>
+          <label class="kc-chip"><input id="kc-filter-weekend" type="checkbox"> Weekend Only</label>
+          <label class="kc-chip"><input id="kc-filter-free" type="checkbox"> Free Only (₹0)</label>
+        </div>
+        <div id="kc-kids-grid" class="kc-grid"></div>
+      </section>
+
+      
+<section class="ob3d-ring-section" data-ob3d-ring aria-label="3D Ahmedabad Spotlight Ring">
+  <div class="kc-section-head">
+    <div>
+      <span class="kc-pill">Interactive 3D Ring • Drag or Click</span>
+      <h2 style="margin-top:8px;">Explore Ahmedabad in 3D Motion</h2>
+      <p>Spin through verified Education, Playzones, STEM Workshops, Camps &amp; Birthday Venues across 66 localities.</p>
+    </div>
+  </div>
+  <div class="ob3d-ring-stage">
+    <svg class="ob3d-orbit-svg" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ob3d-orbit-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#235347" stop-opacity="0.15"/>
+          <stop offset="50%" stop-color="#52E5A8" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#E7BD64" stop-opacity="0.25"/>
+        </linearGradient>
+      </defs>
+      <path class="ob3d-orbit-path" d="M 60 220 C 260 65, 940 65, 1140 220 C 940 355, 260 355, 60 220 Z"/>
+    </svg>
+    <div class="ob3d-ring-track">
+      <article class="ob3d-ring-item">
+        <img src="/assets/images/stream-event.webp" alt="Kids Playzones Ahmedabad">
+        <div class="ob3d-ring-item__body">
+          <span class="kc-pill">Playzones • Bopal &amp; SBR</span>
+          <h3>Indoor Soft-Play Arenas</h3>
+          <p>Sanitized toddler &amp; kids zones with QR Pickup Safety.</p>
+          <a class="kc-btn kc-btn-mint" href="/playzone" style="margin-top:auto;">Explore Playzones</a>
+        </div>
+      </article>
+      <article class="ob3d-ring-item">
+        <img src="/assets/images/photo-robotics-workshop.webp" alt="STEM Robotics Ahmedabad">
+        <div class="ob3d-ring-item__body">
+          <span class="kc-pill">STEM &amp; Robotics • Vastrapur</span>
+          <h3>Weekend Maker Labs</h3>
+          <p>Hands-on mini rovers, coding &amp; science for ages 5–16y.</p>
+          <a class="kc-btn kc-btn-mint" href="/kids" style="margin-top:auto;">Browse Workshops</a>
+        </div>
+      </article>
+      <article class="ob3d-ring-item">
+        <img src="/assets/images/stream-tuition.webp" alt="Education Tuitions Ahmedabad">
+        <div class="ob3d-ring-item__body">
+          <span class="kc-pill">Education • 66 Localities</span>
+          <h3>Verified Tuitions &amp; Institutes</h3>
+          <p>Board, competitive &amp; skill batches across Ahmedabad.</p>
+          <a class="kc-btn kc-btn-mint" href="/category.html?category=education" style="margin-top:auto;">Explore Education</a>
+        </div>
+      </article>
+      <article class="ob3d-ring-item">
+        <img src="/assets/images/stream-course.webp" alt="Summer Winter Camps Ahmedabad">
+        <div class="ob3d-ring-item__body">
+          <span class="kc-pill">Seasonal Camps</span>
+          <h3>Summer &amp; Winter Camps</h3>
+          <p>Multi-day creative, sports &amp; adventure camps.</p>
+          <a class="kc-btn kc-btn-mint" href="/camps" style="margin-top:auto;">View Camps</a>
+        </div>
+      </article>
+      <article class="ob3d-ring-item">
+        <img src="/assets/images/learning-studio.webp" alt="Birthday Party Concierge Ahmedabad">
+        <div class="ob3d-ring-item__body">
+          <span class="kc-pill">Concierge • Ahmedabad</span>
+          <h3>Kids Birthday Parties</h3>
+          <p>Curated quotes from verified Ahmedabad playzones &amp; studios.</p>
+          <a class="kc-btn kc-btn-mint" href="/birthday-party" style="margin-top:auto;">Plan a Birthday</a>
+        </div>
+      </article>
+      <article class="ob3d-ring-item">
+        <img src="/assets/images/photo-library-reading.webp" alt="Libraries & Free Events Ahmedabad">
+        <div class="ob3d-ring-item__body">
+          <span class="kc-pill">Free ₹0 • Satellite</span>
+          <h3>Story Circles &amp; Libraries</h3>
+          <p>Honest ₹0 free registrations with zero hidden fees.</p>
+          <a class="kc-btn kc-btn-mint" href="/kids" style="margin-top:auto;">Free Register</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="ob3d-ring-controls" aria-label="Carousel pagination"></div>
+</section>
+
+      <section class="kc-section">
+        <div class="kc-section-head"><div><h2>Smart Weekend-Only Picks</h2><p>Curated Saturday &amp; Sunday sessions in Ahmedabad</p></div></div>
+        <div id="kc-carousel-weekend" class="kc-grid"></div>
+      </section>
+      <section class="kc-section">
+        <div class="kc-section-head"><div><h2>Short Duration (≤ 90 min)</h2><p>Easy drop-in creativity and active play</p></div></div>
+        <div id="kc-carousel-short" class="kc-grid"></div>
+      </section>
+      <section class="kc-section">
+        <div class="kc-section-head"><div><h2>Pocket-Friendly (Free &amp; Under ₹500)</h2><p>Accessible learning across Ahmedabad neighbourhoods</p></div></div>
+        <div id="kc-carousel-pocket" class="kc-grid"></div>
+      </section>
+
+      <section class="ob3d-fibres-wrap">
+        <canvas class="ob3d-fibres-canvas" aria-hidden="true"></canvas>
+        <div class="ob3d-fibres-content">
+          <div class="kc-trust-strip" style="background:transparent;box-shadow:none;padding:0;">
+            <div class="kc-trust-item"><h3>QR Pickup Pass Safety</h3><p>Every confirmed kids booking issues a unique QR code verified by the Ahmedabad host at check-in and pickup.</p></div>
+            <div class="kc-trust-item"><h3>Verified Ahmedabad Venues</h3><p>Only moderation-approved, non-test venues across 66 Ahmedabad localities appear publicly.</p></div>
+            <div class="kc-trust-item"><h3>Transparent IST Timings</h3><p>Clear Asia/Kolkata (IST) timings and honest ₹0 free pricing with zero hidden ₹1 placeholders.</p></div>
+            <div class="kc-trust-item"><h3>Birthday Party Concierge</h3><p>Plan a private playzone or STEM party in Ahmedabad. <a href="/birthday-party" style="color:var(--jb-mint);text-decoration:underline;">Plan a Birthday →</a></p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kc-section">
+        <div class="kc-section-head">
+          <div><h2>Ahmedabad Parent Guides &amp; Blog</h2><p>Local tips for weekends, toddler safety, and seasonal camps</p></div>
+          <a class="kc-btn kc-btn-outline" href="/blog">View All Guides</a>
+        </div>
+        <div id="kc-home-blogs" class="kc-grid"></div>
+      </section>
+    
+  </main>
+
+  <footer class="jb-footer" style="margin:24px auto 0;width:min(1240px,calc(100% - 32px));border-radius:36px;background:var(--jb-forest-950);color:#fff;padding:42px 32px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:0.08em;margin-bottom:8px;">
+          <img src="/assets/icons/onbord-logo.png" alt="ONBOARDS" style="width:30px;height:30px;border-radius:8px;background:#fff;padding:2px;">
+          <span>ONBOARDS AHMEDABAD</span>
+        </div>
+        <p style="margin:0;color:rgba(255,255,255,0.72);font-size:0.88rem;">Verified Education, Kids Playzones, Workshops &amp; Camps across all 66 Ahmedabad localities.</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.88rem;">
+        <a href="/" style="color:var(--jb-mint);">Education</a>
+        <a href="/kids" style="color:var(--jb-mint);">Kids Hub</a>
+        <a href="/playzone" style="color:var(--jb-mint);">Playzones</a>
+        <a href="/camps" style="color:var(--jb-mint);">Camps</a>
+        <a href="/birthday-party" style="color:var(--jb-mint);">Birthday Party</a>
+        <a href="/faq/parents" style="color:var(--jb-mint);">Parent FAQs</a>
+        <a href="/faq/vendors" style="color:var(--jb-mint);">Vendor FAQs</a>
+        <a href="/cancellation-policy" style="color:var(--jb-mint);">Cancellation Policy</a>
+        <a href="/privacy" style="color:var(--jb-mint);">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="jb-dock" aria-label="Primary quick navigation">
+    <a class="jb-dock__mark" href="/" aria-label="ONBOARDS Home">OB</a>
+    <a class="jb-dock__link" href="/">Home</a>
+    <a class="jb-dock__link is-active" href="/kids">Kids</a>
+    <a class="jb-dock__link" href="/playzone">Playzones</a>
+    <a class="jb-dock__link" href="/birthday-party">Birthday</a>
+    <a class="jb-dock__link" href="/list-your-event">List Event</a>
+  </nav>
+
+  <script src="/js/kidzcamp-pages.js" defer></script>
+  <script src="/js/onboards-3d-suite.js" defer></script>
+</body>
+</html>

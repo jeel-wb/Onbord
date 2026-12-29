@@ -143,7 +143,8 @@
       analytics: 'Session Analytics (Privacy-by-Design)',
       email: 'Email Preferences & Compliance',
       enquiries: 'Enquiries & Reviews',
-      logs: 'Activity Audit Log & Broadcast'
+      logs: 'Activity Audit Log & Broadcast',
+      database: 'Admin Portal Database Explorer'
     };
     doc.getElementById('adm-page-title').textContent = titles[page] || 'ONBOARDS Admin';
 
@@ -162,10 +163,124 @@
       else if (page === 'email') await loadEmailPrefs();
       else if (page === 'enquiries') await loadEnquiriesAndReviews();
       else if (page === 'logs') await loadLogs();
+      else if (page === 'database') await loadDatabase();
       if (skel) skel.hidden = true;
       const target = doc.getElementById('page-' + page);
       if (target) target.hidden = false;
     }, 120);
+  }
+
+
+  let activeDbTable = 'admin_settings';
+
+  async function loadDatabaseTable(tableName, query) {
+    activeDbTable = tableName;
+    const data = await global.ONBORDS_API.get(
+      '/api/admin/database/table/' + encodeURIComponent(tableName) + '?limit=50&q=' + encodeURIComponent(query || '')
+    );
+    const titleEl = doc.getElementById('db-active-table-title');
+    const metaEl = doc.getElementById('db-active-table-meta');
+    const thead = doc.getElementById('db-rows-thead');
+    const tbody = doc.getElementById('db-rows-tbody');
+    const csvLink = doc.getElementById('db-export-csv');
+    const jsonLink = doc.getElementById('db-export-json');
+
+    if (titleEl) titleEl.textContent = tableName;
+    if (metaEl) metaEl.textContent = `${data.total} total rows • Showing ${data.rows.length} rows (PII redacted)`;
+    if (csvLink) csvLink.href = '/api/admin/database/export/' + encodeURIComponent(tableName) + '?format=csv';
+    if (jsonLink) jsonLink.href = '/api/admin/database/export/' + encodeURIComponent(tableName) + '?format=json';
+
+    doc.querySelectorAll('[data-db-table]').forEach((b) => {
+      b.classList.toggle('is-active', b.getAttribute('data-db-table') === tableName);
+    });
+
+    if (!data.columns || !data.columns.length) {
+      if (thead) thead.innerHTML = '<tr><th>Empty Table</th></tr>';
+      if (tbody) tbody.innerHTML = '<tr><td style="color:#64748B;">No rows stored in this table yet.</td></tr>';
+      return;
+    }
+
+    if (thead) {
+      thead.innerHTML = '<tr>' + data.columns.map((c) => '<th>' + esc(c) + '</th>').join('') + '</tr>';
+    }
+    if (tbody) {
+      tbody.innerHTML = data.rows.map((r) => (
+        '<tr>' + data.columns.map((c) => {
+          const v = r[c] == null ? '' : String(r[c]);
+          return '<td>' + esc(v.length > 90 ? v.slice(0, 87) + '...' : v) + '</td>';
+        }).join('') + '</tr>'
+      )).join('');
+    }
+  }
+
+  async function loadDatabase() {
+    const [summary, settingsRes] = await Promise.all([
+      global.ONBORDS_API.get('/api/admin/database/summary'),
+      global.ONBORDS_API.get('/api/admin/database/settings')
+    ]);
+
+    const setT = (id, val) => { const el = doc.getElementById(id); if (el) el.textContent = String(val); };
+    setT('db-kpi-tables', summary.tableCount || 0);
+    setT('db-kpi-engine', summary.engine || 'SQLite');
+    setT('db-kpi-rows', summary.totalRows || 0);
+    setT('db-kpi-mod', summary.pendingModeration || 0);
+    setT('db-kpi-snap', summary.latestSnapshot ? `${summary.latestSnapshot.table_name} (${summary.latestSnapshot.export_format.toUpperCase()})` : 'Ready');
+
+    const listEl = doc.getElementById('db-table-list');
+    if (listEl) {
+      const grouped = {};
+      (summary.tables || []).forEach((t) => {
+        if (!grouped[t.group]) grouped[t.group] = [];
+        grouped[t.group].push(t);
+      });
+      listEl.innerHTML = Object.entries(grouped).map(([grp, tbls]) => (
+        '<div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#4A5E58;margin-top:8px;">' + esc(grp) + '</div>' +
+        tbls.map((t) => (
+          '<button type="button" class="adm-nav-btn" style="padding:7px 10px;justify-content:space-between;font-size:.82rem;" data-db-table="' + esc(t.name) + '">' +
+            '<span>' + esc(t.name) + '</span>' +
+            '<span class="adm-nav-badge">' + t.rowCount + '</span>' +
+          '</button>'
+        )).join('')
+      )).join('');
+
+      listEl.querySelectorAll('[data-db-table]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const q = doc.getElementById('db-row-search')?.value || '';
+          loadDatabaseTable(btn.getAttribute('data-db-table'), q);
+        });
+      });
+    }
+
+    const searchInput = doc.getElementById('db-row-search');
+    if (searchInput && !searchInput.dataset.bound) {
+      searchInput.dataset.bound = '1';
+      searchInput.addEventListener('input', () => loadDatabaseTable(activeDbTable, searchInput.value));
+    }
+
+    const settingsWrap = doc.getElementById('db-settings-list');
+    if (settingsWrap) {
+      settingsWrap.innerHTML = (settingsRes.items || []).map((s) => (
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid #E2E8F0;border-radius:10px;">' +
+          '<div><strong style="color:#051F20;">' + esc(s.setting_key) + '</strong><div style="font-size:.78rem;color:#64748B;">' + esc(s.description || '') + '</div></div>' +
+          '<div style="display:flex;gap:8px;align-items:center;">' +
+            '<input class="adm-input" style="width:140px;" data-setting-input="' + esc(s.setting_key) + '" value="' + esc(s.setting_value) + '">' +
+            '<button type="button" class="adm-btn adm-btn--sm adm-btn--primary" data-setting-save="' + esc(s.setting_key) + '">Save</button>' +
+          '</div>' +
+        '</div>'
+      )).join('');
+
+      settingsWrap.querySelectorAll('[data-setting-save]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const k = btn.getAttribute('data-setting-save');
+          const inp = settingsWrap.querySelector('[data-setting-input="' + k + '"]');
+          if (!inp) return;
+          await global.ONBORDS_API.put('/api/admin/database/settings/' + encodeURIComponent(k), { setting_value: inp.value });
+          showToast('Saved setting: ' + k);
+        });
+      });
+    }
+
+    await loadDatabaseTable(activeDbTable, searchInput?.value || '');
   }
 
   async function loadHome() {

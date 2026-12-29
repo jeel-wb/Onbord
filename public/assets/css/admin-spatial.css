@@ -1,0 +1,360 @@
+/* ==========================================================================
+   ONBOARDS AHMEDABAD — ADMIN SPATIAL FROSTED-GLASS CONTROL CENTER
+   (Reference #4 Haven Spatial Glass adapted to ONBOARDS Forest & Mint)
+   Zero Google Fonts, zero external URLs, 100% compatible with admin-dashboard.js.
+   Palette: #051F20, #0B2B26, #163832, #235347, #8EB69B, #DAF1DE, #FFFFFF
+   ========================================================================== */
+
+body.adm-spatial-body {
+  margin: 0;
+  min-height: 100vh;
+  background: #051F20;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Deep Forest architectural ambient backdrop with subtle cursor parallax */
+.adm-spatial-bg {
+  position: fixed;
+  inset: -4%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(142, 182, 155, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 80% 78%, rgba(35, 83, 71, 0.42) 0%, transparent 50%),
+    linear-gradient(135deg, rgba(5, 31, 32, 0.88) 0%, rgba(11, 43, 38, 0.80) 52%, rgba(22, 56, 50, 0.86) 100%),
+    url("/assets/images/hero-campus.webp") center/cover no-repeat;
+  filter: saturate(0.95);
+  transition: transform 0.25s ease-out;
+  pointer-events: none;
+}
+
+/* ── PROTECTED ADMIN LOGIN VIEW (Matching Spatial Glass) ── */
+.adm-spatial-body .adm-login-shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: transparent;
+}
+
+.adm-spatial-body .adm-login-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(22px);
+  border: 1px solid rgba(218, 241, 222, 0.45);
+  border-radius: 26px;
+  padding: 34px;
+  color: #051F20;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+}
+
+/* ── TOP FLOATING FROSTED TAB BAR (Reference #4) ── */
+.adm-spatial-stage {
+  position: relative;
+  z-index: 2;
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 18px 22px 44px;
+}
+
+.adm-glass-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.adm-glass-pill-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(218, 241, 222, 0.24);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.adm-glass-tab {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.18s ease;
+}
+
+.adm-glass-tab:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.adm-glass-tab.is-active {
+  background: #FFFFFF;
+  color: #051F20 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.20);
+}
+
+/* ── SPATIAL WORKSPACE SHELL (Left Glass Rail + Frosted Main Window) ── */
+.adm-spatial-grid {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.adm-glass-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(218, 241, 222, 0.22);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+  position: sticky;
+  top: 18px;
+}
+
+.adm-rail-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.86);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.18s ease;
+}
+
+.adm-rail-icon:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: scale(1.06);
+}
+
+.adm-rail-icon.is-active {
+  background: #FFFFFF;
+  color: #051F20 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* MAIN FROSTED GLASS WINDOW */
+.adm-glass-window {
+  background: rgba(10, 36, 33, 0.54);
+  backdrop-filter: blur(26px) saturate(160%);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  border: 1px solid rgba(218, 241, 222, 0.24);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 28px 72px rgba(0, 0, 0, 0.42);
+  min-width: 0;
+}
+
+/* Spatial Header inside window */
+.adm-spatial-body .adm-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(218, 241, 222, 0.16);
+}
+
+.adm-spatial-body .adm-topbar h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #FFFFFF !important;
+}
+
+.adm-spatial-body .adm-topbar-sub {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: rgba(218, 241, 222, 0.82);
+}
+
+.adm-spatial-body .adm-topbar-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Spatial Hero Row: Radial Ring Gauge + Live Telemetry */
+.adm-spatial-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.adm-gauge-card {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(218, 241, 222, 0.22);
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.adm-gauge-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 4px;
+}
+
+.adm-gauge-sub {
+  font-size: 0.78rem;
+  color: #DAF1DE;
+  margin-bottom: 10px;
+}
+
+.adm-gauge-svg-wrap {
+  position: relative;
+  width: 170px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adm-gauge-readout {
+  position: absolute;
+  bottom: 14px;
+  text-align: center;
+}
+
+.adm-gauge-readout strong {
+  display: block;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.adm-gauge-readout span {
+  font-size: 0.74rem;
+  color: rgba(218, 241, 222, 0.82);
+}
+
+/* Readable light cards inside frosted window for data tables & charts */
+.adm-spatial-body .adm-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+}
+
+.adm-spatial-body .adm-kpi-card {
+  background: rgba(255, 255, 255, 0.95);
+  color: #051F20;
+  border: 1px solid rgba(218, 241, 222, 0.45);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+.adm-spatial-body .adm-card {
+  background: rgba(255, 255, 255, 0.96);
+  color: #051F20;
+  border: 1px solid rgba(218, 241, 222, 0.45);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+}
+
+.adm-spatial-body .adm-card h2,
+.adm-spatial-body .adm-card h3 {
+  color: #051F20 !important;
+}
+
+.adm-spatial-body .adm-btn--primary {
+  background: #051F20 !important;
+  color: #DAF1DE !important;
+  border-color: #051F20 !important;
+}
+
+.adm-spatial-body .adm-btn--primary:hover {
+  background: #235347 !important;
+}
+
+.adm-spatial-body .adm-topbar .adm-btn--ghost,
+.adm-spatial-body .adm-topbar .adm-select {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(218, 241, 222, 0.28);
+  border-radius: 999px;
+}
+
+.adm-spatial-body .adm-topbar .adm-select option {
+  color: #051F20;
+  background: #FFFFFF;
+}
+
+.adm-spatial-body #kc-admin-ops {
+  background: rgba(255, 255, 255, 0.96);
+  color: #051F20;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.adm-spatial-body .adm-page[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 960px) {
+  .adm-spatial-grid {
+    grid-template-columns: 1fr;
+  }
+  .adm-glass-rail {
+    flex-direction: row;
+    position: static;
+    justify-content: center;
+    overflow-x: auto;
+  }
+  .adm-spatial-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Symmetric 2x2 KPI grid alongside the spatial radial gauge */
+.adm-spatial-hero .adm-kpi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 640px) {
+  .adm-spatial-hero .adm-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}

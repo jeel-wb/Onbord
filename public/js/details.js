@@ -67,6 +67,9 @@
         ? '<div class="details-syllabus"><h3>Curriculum &amp; Syllabus</h3><ul>' + syllabusItems.map((m) => '<li>' + esc(m) + '</li>').join('') + '</ul></div>'
         : '';
 
+      const bdayCtaHtml = (!/library|reading|study|tuition|coaching|institution/i.test(String(item.name || item.title || '') + ' ' + String(item.category_name || '')) && (/playzone|soft-play|trampoline|birthday|party/i.test(String(item.name || item.title || '') + ' ' + String(item.category_name || '')) || Boolean(item.birthday_friendly)))
+        ? '<p style="margin:10px 0 0;"><a href="/birthday-party?venue=' + encodeURIComponent(item.id) + '" class="linklike">Host a birthday here &rarr;</a></p>'
+        : '';
       const instLink = item.owner_user_id
         ? ('<a href="institute-details.html?id=partner-' + encodeURIComponent(item.owner_user_id) + '" class="linklike">' + esc(item.institute_name || item.name) + ' &rarr;</a>')
         : ('<a href="institute-details.html?id=' + encodeURIComponent(item.id) + '" class="linklike">' + esc(item.institute_name || item.name) + ' &rarr;</a>');
@@ -115,7 +118,7 @@
                 '<button type="button" class="btn btn-sm btn-ghost" id="book-review-cancel">Edit Details</button>' +
               '</div>' +
             '</div>' +
-            '<button type="submit" class="btn btn-block" id="book-submit-btn">Review &amp; Book Seat</button>' +
+            '<button type="submit" class="btn btn-block" id="book-submit-btn">' + (Number(item.price_inr ?? item.fee_min ?? 1) === 0 ? 'Free Register' : 'Review &amp; Book Seat') + '</button>' +
             '<p id="book-status" class="form-feedback-box" role="status"></p>' +
           '</form>'
         );
@@ -135,6 +138,8 @@
                 '<div class="listing-card__badges">' +
                   '<span class="listing-badge--stream">' + esc(item.category_name) + '</span>' +
                   '<span class="listing-badge--demo ' + (item.is_verified ? 'is-verified' : '') + '">' + esc(item.is_verified ? 'Verified Partner' : item.badge) + '</span>' +
+                  (item.age_bucket ? '<span class="listing-badge--stream">Age ' + esc(item.age_bucket) + '</span>' : '') +
+                  (item.vertical === 'kids' ? '<span class="listing-badge--demo is-verified">QR Pickup Safe</span>' : '') +
                 '</div>' +
               '</div>' +
               (thumbsHtml ? '<div class="details-thumbs">' + thumbsHtml + '</div>' : '') +
