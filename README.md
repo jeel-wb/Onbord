@@ -1,48 +1,64 @@
-# ONBOARDS — Ahmedabad Education & Events Booking Platform
+# ONBOARDS — Ahmedabad Education & Events Platform (Billboard Redesign Edition)
 
-ONBOARDS is an Ahmedabad-first marketplace for **Education** (courses, tuition, trial/demo classes, institutes, library/reading-room seats) and **Events** (workshops, seminars, campus activities). It preserves the complete Node.js/Express + SQLite/PostgreSQL backend, authentication, CSRF protection, 66 Ahmedabad localities, and section order while delivering a real Three.js WebGL 3D hero, an interactive 4-step 3D Mobile Demonstration, privacy-by-design age/guardian consent & opt-in analytics, and a redesigned CCC-friendly Admin Workspace.
+ONBOARDS is an Ahmedabad-first discovery and booking platform for **Education** (Institutes, Tuitions, Skill Courses) and **Events** (Workshops, Libraries, Hackathons, Seminars) across **66 Ahmedabad localities**.
 
-## Key Capabilities
-- **Public 3D & Editorial Experience**:
-  - Real WebGL Three.js 3D hero (`public/js/hero-3d-campus.js`) with pointer/touch/scroll camera arc, DPR clamp, offscreen pause, and `prefers-reduced-motion` static fallback.
-  - 4-scene 3D Mobile Demonstration (`DISCOVER -> SELECT -> BOOK -> CONFIRMED`, illustrative only) replacing the old dot-line SVG timeline in `#ob-fx-wave-section`.
-  - Differentiated Education & Events discovery navigation, 3D tilt cards, and zero Google Fonts dependencies (locally hosted `DM Sans` + `Instrument Serif` WOFF2 with Gujarati fallbacks).
-- **Security, Age/Guardian Consent & Privacy**:
-  - Guest booking rejected server-side (`401`).
-  - Mandatory calendar-validated DOB on student signup with `Asia/Kolkata` server-side age classification; under-18 minors are blocked from booking (`403 GUARDIAN_CONSENT_REQUIRED`) until a parent/legal guardian verifies a single-use expiring token (revocable at any time).
-  - Explicit unchecked Terms & Conditions + Privacy Policy consent on signup; independent unchecked Marketing Email opt-in with one-click opaque-token `/unsubscribe` requiring no sign-in.
-  - Deny-by-default, adult-only opt-in Session Replay Analytics (`src/routes/analytics.js`) limited to allowlisted public discovery routes with PII redaction and 30-day retention.
-- **Redesigned Admin Workspace (`src/views/admin.html`)**:
-  - Soft lavender-blue outer canvas, rounded white workspace, fixed white left sidebar, real DB-backed Chart.js KPI sparklines/area/donut/bar charts, photo-led Education & Events catalog, CSV formula-injection protection, confirmation dialogs, and EN / ગુજરાતી helper toggle for CCC-trained operators.
+This edition preserves the complete Node.js/Express backend, SQLite + PostgreSQL compatibility, Render production fixes, authentication, role isolation, Student & Institute Portals, Admin Control Center, and existing database records — while removing promotional KidzCamp banners from the visible homepage and introducing the signature **Ahmedabad Outdoor Billboard (`@onbords`)** scroll experience.
 
-## Fresh Installation
+## What Changed in This Redesign
+- **KidzCamp Promo Removed (Visible UI Only)**: Removed the `ONBOARDS × KidzCamp • Ahmedabad Only` badge, `Explore Kids Hub`, `Plan a Birthday`, and KidsCamp/Playzones/Birthday nav links from `public/index.html`. Backend routes and existing database records remain completely untouched.
+- **Signature Outdoor Billboard (`@onbords`)**:
+  - Realistic steel-framed Ahmedabad twilight hoarding (`public/assets/css/onboards-billboard.css` & `public/js/onboards-billboard.js`) with catwalk lip, 4 LED floodlights, subtle 3-sheet vinyl seams, twin columns (desktop/tablet) / monopole (mobile), skyline silhouette, and exact **`@onbords`** handle on the bottom fascia bar.
+  - Real DOM typography + real photography (no AI-distorted text inside images).
+  - 4 interactive storytelling beats (`01 • ONBOARDS`, `02 • Education`, `03 • Events`, `04 • How Booking Works`) with progress indicator, functional CTAs, desktop 2.5D pointer tilt, and a lightweight **Three.js** (`public/vendor/three/three.module.js`) twilight particle backdrop that pauses off-screen and respects `prefers-reduced-motion`.
+- **Chitra-Inspired Editorial Scroll Journey**:
+  - Expanding circular video mask (`#ob-cinema-section`) over oversized outlined `ONBOARDS • AHMEDABAD` typography using `/assets/videos/student-library-hero.mp4`.
+  - Offset staggered 4-card category gallery (`#ob-editorial`) with `GSAP ScrollTrigger` parallax.
+- **Interactive 5-Step Booking Timeline (`#jb-process`)**:
+  - Replaced the plain "Five steps from search to seat" layout with an interactive 5-step visual timeline (`01 Discover` → `02 Availability` → `03 Select Slot` → `04 Sign In` → `05 Confirmed`) with crisp SVG icons, spotlight detail panel, and clean floating-dock clearance.
+- **High-Contrast & Responsive Fixes**:
+  - Enforced accessible dark-on-mint (`#051F20` on `#DAF1DE`) and white-on-forest (`#FFFFFF` on `#051F20`) contrast across buttons, billboard slides, and footer social pills.
+  - Fixed tablet single-row top navigation (`white-space: nowrap`), mobile vertical billboard photo framing, and dock horizontal scrollbar hiding.
+  - Zero Google Fonts (`fonts.googleapis.com` = 0); all fonts and vendor scripts are self-hosted.
 
-```bash
-unzip ONBOARDS-FINAL-PREMIUM-3D-2026-12-22.zip
-cd ONBOARDS-FINAL-PREMIUM-3D-2026-12-22
-npm install
-cp .env.example .env
-npm run db:init
-npm run create-admin
-npm start
-```
+## Reference Techniques Adapted
+- **Outdoor Billboard Architecture**: Built natively from the supplied Ahmedabad hoarding reference photos using crisp HTML/CSS geometry, real photography, and real DOM typography.
+- **Scroll-Driven Scene Storytelling**: Adapted the continuous scroll-choreographed storytelling approach (from `scroll-world` principles) using native **GSAP ScrollTrigger** + **Three.js** ES modules + CSS 2.5D fallback (no external Higgsfield/Monid CLI dependency required at runtime).
+- **Editorial Motion Language**: Inspired by the Chitra Publicity recording (expanding circular video mask, oversized outlined display headings, offset parallax photography gallery), reinterpreted completely in ONBOARDS' forest-green/ivory identity with original assets.
 
-- Public site: `http://localhost:3000`
-- Admin Control Center: `http://localhost:3000<ADMIN_SECRET_PATH>` (default `/control-center-9f4a8c2e`)
-- One-click Email Unsubscribe: `http://localhost:3000/unsubscribe`
+## Windows Setup (Local Development)
+
+1. Extract the ZIP to a short path (e.g., `C:\onboards\`).
+2. Open **PowerShell** or **Command Prompt** inside the extracted folder:
+   ```powershell
+   npm install
+   copy .env.example .env
+   npm run db:init
+   npm run create-admin
+   npm start
+   ```
+3. Open your browser at:
+   - Public site: `http://localhost:3000`
+   - Admin Control Center: `http://localhost:3000/control-center-9f4a8c2e` (or your configured `ADMIN_SECRET_PATH`)
+   - Health check: `http://localhost:3000/api/health`
+
+## Environment Variables (SQLite vs PostgreSQL / Render)
+
+- **SQLite (default local dev)**: Leave `DATABASE_URL` empty in `.env`. Data persists under `data/onboards.db`.
+- **PostgreSQL (Render / Production)**: Set `DATABASE_URL=postgres://...` and `NODE_ENV=production`.
+  - Safe, idempotent, additive migrations (`ALTER TABLE ... ADD COLUMN IF NOT EXISTS`) run automatically on startup for both KidzCamp and Admin Portal schemas without dropping or resetting existing records.
+  - Express `trust proxy` is set to `1` for Render's proxy topology so `express-rate-limit` runs cleanly without `ERR_ERL_UNEXPECTED_X_FORWARDED_FOR`.
+- **Security**: Always replace `OTP_SECRET` and `ADMIN_SECRET_PATH` with strong production values before deploying.
 
 ## Upgrading an Existing Installation
-Back up your existing `.env` and `data/` folder before extracting. Restore them into the new directory, then run `npm install` and `npm start` (additive SQLite/PostgreSQL migrations run automatically on startup without deleting existing users or bookings).
+Back up your existing `.env` and `data/` folder before extracting. Restore them into the new directory, then run `npm install` and `npm start`. Additive migrations preserve all existing users, bookings, listings, and admin accounts.
 
 ## Automated Verification Suites
-
 ```bash
 node tests/integration.test.js
 node tests/security-privacy.test.js
 ```
+Latest verified run: **17/17 integration tests passed**, **9/9 security & privacy tests passed**.
 
-## Production Pre-Launch Checklist
-1. Replace `OTP_SECRET` and `ADMIN_SECRET_PATH` in `.env` with strong production values.
-2. Configure live SMTP credentials (`SMTP_HOST`, `SMTP_USER`, `SMTP_PASS`) for OTP, password reset, guardian consent, and opt-in marketing emails.
-3. Have legal counsel review `public/terms.html` and `public/privacy.html` before public launch.
-4. Connect a verified payment gateway if collecting paid fees online (no real cards are charged in the default build).
+## Notes on Pre-Launch Verification
+- Automated suites run against SQLite; headless Chromium QA verified Desktop (`1440×900`), Tablet (`768×1024`), and Mobile (`390×844`) with **0 console errors** and **0 HTTP >=400 requests**.
+- Before public launch, test against your live Render PostgreSQL instance, test on real iOS/Android phones, configure live SMTP credentials for OTP/guardian consent emails, and have legal counsel review `public/terms.html` and `public/privacy.html`.

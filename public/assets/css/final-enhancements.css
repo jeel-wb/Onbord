@@ -1,0 +1,691 @@
+/* ==========================================================================
+   ONBOARDS — FINAL TARGETED ENHANCEMENTS + RESTORED KIDS WORLD
+   1. Atlas-nav inspired Top Navigation + Animated Dropdowns + Mobile Drawer
+   2. Hero Enhancements (breathwork particles, driftlab dimensional accents, wind reactive)
+   3. Hoarding Realism Polish (volumetric light beams, steel rivets, deeper urban horizon)
+   4. Restored ONBOARDS Kids 3D Learning World (#ob-kidzcamp-top) — High-Contrast
+   5. Restored Illustrated Discovery (#ob-elo-spotlight) & Upgraded Switchboard
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. REDESIGNED TOP NAVIGATION (Atlas-nav inspired)
+   -------------------------------------------------------------------------- */
+.jb-topbar {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgba(5, 31, 32, 0.08) !important;
+  z-index: 950 !important;
+}
+.jb-topbar__inner {
+  max-width: 1260px !important;
+  height: 66px !important;
+  padding: 0 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+.ob-nav-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ob-nav-item {
+  position: relative;
+}
+.ob-nav-trigger,
+.ob-nav-link {
+  appearance: none;
+  background: transparent;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #0B2B26;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+.ob-nav-trigger:hover,
+.ob-nav-link:hover,
+.ob-nav-item.is-open .ob-nav-trigger {
+  background: #EDF6F0;
+  color: #051F20;
+}
+.ob-nav-trigger__chev {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.22s ease;
+  opacity: 0.72;
+}
+.ob-nav-item.is-open .ob-nav-trigger__chev {
+  transform: rotate(180deg);
+}
+.ob-nav-link--kids {
+  color: #051F20;
+  background: #E4F5E8;
+  font-weight: 700;
+}
+.ob-nav-link--kids:hover {
+  background: #DAF1DE;
+}
+
+/* Atlas-style animated visual dropdown panel */
+.ob-nav-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px) scale(0.97);
+  width: 520px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid rgba(5, 31, 32, 0.11);
+  box-shadow: 0 26px 64px rgba(5, 31, 32, 0.16), 0 4px 14px rgba(5, 31, 32, 0.06);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+  z-index: 980;
+}
+.ob-nav-item.is-open .ob-nav-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+.ob-nav-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ob-nav-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #051F20;
+  background: #F8FBF9;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.ob-nav-card:hover {
+  background: #EDF7F0;
+  border-color: rgba(5, 31, 32, 0.12);
+  transform: translateY(-1px);
+}
+.ob-nav-card__thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #E2F1E6;
+}
+.ob-nav-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ob-nav-card__title {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #051F20;
+  line-height: 1.2;
+}
+.ob-nav-card__sub {
+  display: block;
+  font-size: 0.74rem;
+  color: #42615c;
+  margin-top: 2px;
+}
+
+.ob-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ob-nav-cta-list {
+  padding: 8px 13px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #163832;
+  background: #F2F8F4;
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+.ob-nav-cta-list:hover {
+  background: #E1F1E5;
+}
+.ob-nav-signin {
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: #051F20;
+  color: #FFFFFF !important;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+.ob-nav-signin:hover {
+  background: #163832;
+  transform: translateY(-1px);
+}
+.ob-nav-burger {
+  display: none;
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(5, 31, 32, 0.14);
+  background: #F6FBF7;
+  color: #051F20;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Mobile Drawer */
+.ob-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 31, 32, 0.48);
+  backdrop-filter: blur(4px);
+  z-index: 1040;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.ob-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+.ob-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(86vw, 340px);
+  background: #FFFFFF;
+  z-index: 1050;
+  padding: 20px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: -16px 0 44px rgba(5, 31, 32, 0.22);
+}
+.ob-drawer.is-open {
+  transform: translateX(0);
+}
+.ob-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(5, 31, 32, 0.08);
+}
+.ob-drawer__close {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(5, 31, 32, 0.14);
+  background: #F4F9F5;
+  color: #051F20;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+.ob-drawer__group-title {
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #466963;
+  margin: 4px 0 2px;
+}
+.ob-drawer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ob-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #F7FBF8;
+  color: #051F20;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ob-drawer__link--accent {
+  background: #DAF1DE;
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO INTERACTIVE ENHANCEMENTS (Driftlab + Breathwork Particle feel)
+   -------------------------------------------------------------------------- */
+.jb-hero {
+  position: relative;
+}
+.ob-hero-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.75;
+}
+.jb-hero__inner {
+  position: relative;
+  z-index: 3;
+}
+/* Subtle floating dimensional learning badges (outer edges only) */
+.ob-hero-float {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  padding: 8px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(5, 31, 32, 0.09);
+  box-shadow: 0 12px 28px rgba(5, 31, 32, 0.08);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #163832;
+  animation: obHeroDrift 6.5s ease-in-out infinite;
+}
+.ob-hero-float--left {
+  left: 4%;
+  bottom: 18%;
+}
+.ob-hero-float--right {
+  right: 4%;
+  top: 22%;
+  animation-delay: -3.2s;
+}
+.ob-hero-float__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #163832;
+  box-shadow: 0 0 0 4px #DAF1DE;
+}
+@keyframes obHeroDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(1deg); }
+}
+.jb-hero[data-wind-state="on"] .jb-pinwheel {
+  animation-duration: 3.2s !important;
+}
+.jb-mascot__pupil {
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   3. HOARDING REALISM POLISH (#jb-process ONLY)
+   -------------------------------------------------------------------------- */
+.ob-hoard-box {
+  position: relative;
+}
+/* Corner galvanized steel rivets */
+.ob-hoard-box::before,
+.ob-hoard-box::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #8ea09c;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+.ob-hoard-box::before { left: 6px; }
+.ob-hoard-box::after { right: 6px; }
+
+/* Volumetric light cones from overhead floodlights */
+.ob-hoard-beams {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    conic-gradient(from 158deg at 14% -8%, transparent 0deg, rgba(255, 248, 224, 0.18) 20deg, transparent 42deg),
+    conic-gradient(from 158deg at 38% -8%, transparent 0deg, rgba(255, 248, 224, 0.16) 20deg, transparent 42deg),
+    conic-gradient(from 158deg at 62% -8%, transparent 0deg, rgba(255, 248, 224, 0.16) 20deg, transparent 42deg),
+    conic-gradient(from 158deg at 86% -8%, transparent 0deg, rgba(255, 248, 224, 0.18) 20deg, transparent 42deg);
+  mix-blend-mode: screen;
+}
+
+/* --------------------------------------------------------------------------
+   4. RESTORED ONBOARDS KIDS 3D LEARNING WORLD (#ob-kidzcamp-top)
+   -------------------------------------------------------------------------- */
+#ob-kidzcamp-top.ob-kids-world {
+  padding: 54px 20px 64px !important;
+  max-width: 1220px !important;
+  margin: 0 auto !important;
+}
+.ob-kids-shell {
+  position: relative;
+  border-radius: 30px;
+  padding: 40px 36px 38px;
+  background:
+    radial-gradient(ellipse 75% 55% at 88% 12%, rgba(218, 241, 222, 0.16) 0%, transparent 60%),
+    linear-gradient(145deg, #051F20 0%, #0d2e29 52%, #163832 100%);
+  color: #FFFFFF;
+  box-shadow: 0 28px 72px rgba(5, 31, 32, 0.22);
+  overflow: hidden;
+}
+.ob-kids-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.ob-kids-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(218, 241, 222, 0.16);
+  border: 1px solid rgba(218, 241, 222, 0.34);
+  color: #DAF1DE;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ob-kids-head h2 {
+  margin: 10px 0 8px;
+  font-size: clamp(1.65rem, 3.1vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #FFFFFF;
+}
+.ob-kids-head p {
+  margin: 0;
+  color: #DDF0E3;
+  max-width: 58ch;
+  font-size: 0.95rem;
+}
+.ob-kids-ctas {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 5-Card 3D Character Age Stage (Lumora / Bakery-tour inspired) */
+.ob-kids-age-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
+}
+.ob-kids-age-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 14px 14px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4FBF6 100%);
+  color: #051F20;
+  text-decoration: none;
+  border: 1.5px solid rgba(218, 241, 222, 0.45);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.20);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.ob-kids-age-card:hover {
+  transform: translateY(-7px) scale(1.02);
+  box-shadow: 0 24px 44px rgba(0, 0, 0, 0.32);
+}
+.ob-kids-age-card__title {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #051F20;
+}
+.ob-kids-age-card__pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #E2F3E7;
+  color: #163832;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.ob-kids-age-card__art {
+  width: 100%;
+  height: 122px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.ob-kids-age-card__art img {
+  max-height: 118px;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 8px 12px rgba(5, 31, 32, 0.16));
+}
+.ob-kids-age-card:hover .ob-kids-age-card__art img {
+  transform: translateY(-4px) scale(1.07);
+}
+
+/* Live /api/kids/home shelf headings & crisp high-contrast cards */
+.ob-kids-shelf-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 22px 0 12px;
+}
+.ob-kids-shelf-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #DAF1DE;
+}
+#ob-kidzcamp-top .kc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#ob-kidzcamp-top .kc-grid:empty {
+  display: none;
+}
+#ob-kidzcamp-top .kc-card {
+  background: #FFFFFF !important;
+  color: #051F20 !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+  border: 1px solid rgba(5, 31, 32, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+#ob-kidzcamp-top .kc-card img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+}
+#ob-kidzcamp-top .kc-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+#ob-kidzcamp-top .kc-card h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+#ob-kidzcamp-top .kc-card h3 a {
+  color: #051F20 !important;
+  text-decoration: none;
+}
+#ob-kidzcamp-top .kc-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #3a5552;
+  line-height: 1.42;
+}
+#ob-kidzcamp-top .kc-card-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#ob-kidzcamp-top .kc-card .kc-btn {
+  background: #051F20 !important;
+  color: #FFFFFF !important;
+  padding: 6px 13px !important;
+  border-radius: 999px !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESTORED ILLUSTRATED DISCOVERY & UPGRADED SWITCHBOARD (#ob-kidzcamp-band)
+   -------------------------------------------------------------------------- */
+#ob-kidzcamp-band {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 20px 44px;
+}
+.ob3d-space-viewport {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  gap: 20px !important;
+  align-items: center !important;
+}
+.ob-sw-visual {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(218, 241, 222, 0.24);
+  aspect-ratio: 4 / 3;
+}
+.ob-sw-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ob-sw-visual__cap {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(5, 31, 32, 0.88);
+  color: #DAF1DE;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1060px) {
+  .ob-nav-center,
+  .ob-nav-cta-list {
+    display: none !important;
+  }
+  .ob-nav-burger {
+    display: inline-flex !important;
+  }
+  .ob-hero-float {
+    display: none;
+  }
+  .ob-kids-age-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ob3d-space-viewport {
+    grid-template-columns: 1fr !important;
+  }
+}
+@media (max-width: 720px) {
+  .ob-kids-shell {
+    padding: 26px 18px 28px;
+    border-radius: 22px;
+  }
+  .ob-kids-age-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #ob-kidzcamp-top .kc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ob-hero-float, .ob-hero-particles {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+/* Bulletproof drawer isolation: completely hidden until .is-open */
+.ob-drawer-backdrop {
+  display: none !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1040 !important;
+}
+.ob-drawer-backdrop.is-open {
+  display: block !important;
+}
+.ob-drawer {
+  display: none !important;
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  margin: 0 !important;
+  z-index: 1050 !important;
+}
+.ob-drawer.is-open {
+  display: flex !important;
+}
+
+/* Seamless 3D character blending on ivory pedestal cards */
+.ob-kids-age-card__art img {
+  mix-blend-mode: multiply;
+}

@@ -11,6 +11,39 @@
   <link rel="stylesheet" href="/assets/css/ob-orbital-cards.css">
   <link rel="stylesheet" href="/assets/css/ob-elo-results.css">
   <link rel="stylesheet" href="/assets/css/forest-master.css">
+  <link rel="stylesheet" href="/assets/css/process-billboard.css">
+  <link rel="stylesheet" href="/assets/css/three-sections.css">
+  <link rel="stylesheet" href="/assets/css/final-enhancements.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/assets/css/final-refinements.css">
+  <link rel="stylesheet" href="/assets/css/premium-motion.css">
+  <style id="aw-home-kids-sync">
+    /* Matching Kids Adventure World hover polish — scoped strictly to #ob-kidzcamp-top */
+    #ob-kidzcamp-top .ob-kids-age-card {
+      transition: transform 0.34s cubic-bezier(0.22, 1.35, 0.36, 1), box-shadow 0.28s ease, border-color 0.22s ease;
+    }
+    #ob-kidzcamp-top .ob-kids-age-card:hover {
+      transform: translateY(-6px) scale(1.025);
+      box-shadow: 0 18px 36px rgba(5, 31, 32, 0.16);
+      border-color: rgba(82, 229, 168, 0.65);
+    }
+    #ob-kidzcamp-top .ob-kids-age-card:hover .ob-kids-age-card__art {
+      transform: translateY(-3px) rotate(-2deg) scale(1.05);
+      transition: transform 0.35s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+    #ob-kidzcamp-top .ob-kids-age-card:focus-visible {
+      outline: 3px solid #52e5a8;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ob-kidzcamp-top .ob-kids-age-card,
+      #ob-kidzcamp-top .ob-kids-age-card__art {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/onboards-ui-polish.css">
 </head>
 <body class="jb-body">
 
@@ -21,23 +54,121 @@
         <img src="assets/icons/onbord-logo.png" alt="ONBOARDS logo">
         <span>ONBOARDS</span>
       </a>
-      <div class="jb-topbar__actions">
-        <a class="jb-pill-link jb-hide-sm" href="category.html?category=education">Education</a>
-        <a class="jb-pill-link jb-hide-sm" href="/kids" style="background:var(--jb-mint);font-weight:700;">Kids &amp; Events</a>
-        <a class="jb-pill-link jb-hide-sm" href="/playzone">Playzones</a>
-        <a class="jb-pill-link jb-hide-sm" href="/birthday-party">Birthday</a>
-        <a class="jb-pill-link jb-hide-sm" href="institutes.html">Institutes</a>
-        <a class="jb-pill-link jb-hide-sm" href="contact.html">Contact Us</a>
-        <a class="jb-pill-link jb-hide-sm" href="institute-register.html">+ List Institute / Event</a>
-        <a class="jb-pill-link jb-pill-link--primary" id="jb-account-btn" href="account-type.html">Sign In</a>
+
+      <nav class="ob-nav-center" aria-label="Primary navigation">
+        <div class="ob-nav-item" data-dropdown>
+          <button class="ob-nav-trigger" type="button" aria-expanded="false">
+            Education
+            <svg class="ob-nav-trigger__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="ob-nav-panel" role="region" aria-label="Education menu">
+            <div class="ob-nav-panel__grid">
+              <a class="ob-nav-card" href="category.html?category=education">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-tuitions.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">All Education</span><span class="ob-nav-card__sub">Tuitions, skill courses &amp; coaching</span></span>
+              </a>
+              <a class="ob-nav-card" href="institutes.html">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/hero-campus.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Institutes Directory</span><span class="ob-nav-card__sub">Verified academies across 66 areas</span></span>
+              </a>
+              <a class="ob-nav-card" href="category.html?category=events">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/forest-events-workshop.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Workshops &amp; Events</span><span class="ob-nav-card__sub">Libraries, seminars &amp; hackathons</span></span>
+              </a>
+              <a class="ob-nav-card" href="institute-register.html">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/forest-education-studio.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">List Institute / Event</span><span class="ob-nav-card__sub">Partner portal for Ahmedabad hosts</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-nav-item" data-dropdown>
+          <button class="ob-nav-trigger ob-nav-link--kids" type="button" aria-expanded="false">
+            Kids &amp; Events
+            <svg class="ob-nav-trigger__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="ob-nav-panel" role="region" aria-label="Kids and Events menu">
+            <div class="ob-nav-panel__grid">
+              <a class="ob-nav-card" href="/kids">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/adv-age-curious.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Kids Hub</span><span class="ob-nav-card__sub">5 age groups with QR pickup safety</span></span>
+              </a>
+              <a class="ob-nav-card" href="/playzone">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-playzones.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Playzones</span><span class="ob-nav-card__sub">Sanitized indoor soft-play arenas</span></span>
+              </a>
+              <a class="ob-nav-card" href="/birthday-party">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/adv-age-play.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Birthday Parties</span><span class="ob-nav-card__sub">Curated Ahmedabad venue packages</span></span>
+              </a>
+              <a class="ob-nav-card" href="/camps">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-maker-labs.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Weekend Camps</span><span class="ob-nav-card__sub">STEM, robotics &amp; holiday clubs</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a class="ob-nav-link" href="institutes.html">Institutes</a>
+        <a class="ob-nav-link" href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="ob-nav-right">
+        <a class="ob-nav-cta-list" href="institute-register.html">+ List Institute / Event</a>
+        <a class="ob-nav-signin" id="jb-account-btn" href="account-type.html">Sign In</a>
+        <button class="ob-nav-burger" id="ob-nav-burger" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- Animated Mobile Navigation Drawer -->
+  <div class="ob-drawer-backdrop" id="ob-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="ob-drawer" id="ob-mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="ob-drawer__head">
+      <a class="jb-brand" href="index.html">
+        <img src="assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+        <span>ONBOARDS</span>
+      </a>
+      <button class="ob-drawer__close" id="ob-drawer-close" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <span class="ob-drawer__group-title">Education &amp; Institutes</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link" href="category.html?category=education">Education <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="institutes.html">Institutes <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="category.html?category=events">Events &amp; Workshops <span>&rarr;</span></a>
+    </div>
+    <span class="ob-drawer__group-title">ONBOARDS Kids</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link ob-drawer__link--accent" href="/kids">Kids &amp; Events Hub <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/playzone">Playzones <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/birthday-party">Birthday Parties <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/camps">Weekend Camps <span>&rarr;</span></a>
+    </div>
+    <span class="ob-drawer__group-title">Support &amp; Partners</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link" href="contact.html">Contact Us <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="institute-register.html">+ List Institute / Event <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="account-type.html">Sign In <span>&rarr;</span></a>
+    </div>
+  </aside>
 
   <main id="main-content">
 
     <!-- 1. WIND-SWITCH HERO + WAVING HEADLINE + FLOATING PINWHEELS + DISCOVERY SEARCH -->
     <section class="jb-hero" id="jb-hero" data-wind-state="off" aria-label="ONBOARDS Ahmedabad Discovery Hero">
+      <canvas class="ob-hero-particles" id="ob-hero-particles" aria-hidden="true"></canvas>
+      <div class="ob-wind-paper-stage" aria-hidden="true">
+        <div class="ob-wind-paper" id="ob-wind-paper">
+          <div class="ob-wind-paper__sheet">
+            <div class="ob-wind-paper__crease"></div>
+            <img class="ob-wind-paper__logo" src="assets/icons/onbord-logo.png" alt="">
+            <div class="ob-wind-paper__curl"></div>
+          </div>
+        </div>
+      </div>
       <div class="jb-pinwheel-bg" aria-hidden="true">
         <svg class="jb-pinwheel jb-pinwheel--1" viewBox="0 0 120 120" fill="none">
           <g stroke="currentColor" stroke-width="1.5">
@@ -90,7 +221,7 @@
             <button type="button" class="jb-wind-switch" id="jb-wind-switch" role="switch" aria-checked="false" aria-label="Toggle wind motion in hero">
               <span class="jb-wind-switch__knob"><span class="jb-wind-switch__dot"></span></span>
             </button>
-            <span class="jb-wave-word jb-wave-word--2 jb-wave-word--bold">Local</span>
+            <span class="jb-wave-word jb-wave-word--2 jb-wave-word--bold"><span class="ob-local-cap-l" id="ob-local-cap-l">L</span>ocal</span>
           </span>
           <span class="jb-hero-row">
             <span class="jb-wave-word jb-wave-word--3">Pure</span>
@@ -104,10 +235,6 @@
 
         <p class="jb-hero-sub">Keep scrolling &mdash; every batch, seat count, and event across Ahmedabad is verified before you book.</p>
 
-        <div class="jb-hero-quick">
-          <a class="jb-pill-link" href="category.html?category=education">Education &bull; Institutes, Tuition &amp; Courses</a>
-          <a class="jb-pill-link" href="category.html?category=events">Events &bull; Workshops, Libraries &amp; Hackathons</a>
-        </div>
       </div>
     </section>
 
@@ -133,128 +260,194 @@
     </section>
 
     
-    <!-- 2B. ONBOARDS × KIDZCAMP SHOWCASE (MOVED UP TO TOP PORTION) -->
-    <section id="ob-kidzcamp-top" class="kc-wrap" style="padding:28px 0 36px;">
-<div class="ob3d-fibres-wrap">
-      <canvas class="ob3d-fibres-canvas" aria-hidden="true"></canvas>
-      <div class="ob3d-fibres-content">
-        <div class="kc-section-head">
-          <div>
-            <span class="kc-pill" style="background:rgba(218,241,222,0.18);color:#DAF1DE;">ONBOARDS × KidzCamp • Ahmedabad Only</span>
-            <h2 style="color:#FFFFFF;margin-top:8px;">Kids Activities, Playzones &amp; Camps Across 66 Localities</h2>
-            <p style="color:rgba(255,255,255,0.78);">Pick an age bucket — every confirmed kids booking automatically issues a verified QR Pickup Pass.</p>
+        <!-- RETAINED VISUAL SECTION 1: CIRCULAR-TO-EXPANDED VIDEO REVEAL -->
+    <section class="ob-cinema-band" id="ob-cinema-section" aria-label="Discover Education and Events across Ahmedabad">
+      <div class="ob-cinema-inner">
+        <p class="ob-cinema-outline" aria-hidden="true">ONBOARDS &bull; AHMEDABAD</p>
+        <div class="ob-cinema-mask-stage" id="ob-cinema-mask">
+          <video autoplay muted loop playsinline preload="metadata" poster="/assets/images/hero-campus.webp" aria-hidden="true">
+            <source src="/assets/videos/student-library-hero.mp4" type="video/mp4">
+          </video>
+          <div class="ob-cinema-scrim">
+            <h3>Real classrooms. Quiet libraries. <span class="ob-editorial-italic">Live events.</span></h3>
+            <p>One calm, verified discovery platform built for students, parents, and educators across Ahmedabad.</p>
+            <div class="ob-cinema-actions">
+              <a class="ob-btn ob-btn--mint" href="category.html?category=education">Explore Education &rarr;</a>
+              <a class="ob-btn ob-btn--ghost-light" href="category.html?category=events">Explore Events</a>
+            </div>
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <a class="kc-btn kc-btn-mint" href="/kids">Explore Kids Hub →</a>
-            <a class="kc-btn kc-btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);" href="/birthday-party">Plan a Birthday</a>
-            <a class="kc-btn kc-btn-outline" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.3);" href="/list-your-event">List Your Event</a>
-          </div>
         </div>
-        <div class="ob-age-grid" aria-label="Browse by Age Group">
-          <a class="ob-age-card" href="/kids?age=12m-3y">
-            <h3 class="ob-age-card__title">Toddler Safe</h3>
-            <span class="ob-age-card__pill">12 months - 3 years</span>
-            <div class="ob-age-card__art">
-              <img src="/assets/images/age-toddler.webp" alt="Toddler Safe activities illustration" loading="lazy">
-            </div>
-          </a>
-          <a class="ob-age-card" href="/kids?age=3-5y">
-            <h3 class="ob-age-card__title">Play &amp; Learn</h3>
-            <span class="ob-age-card__pill">3-5 years</span>
-            <div class="ob-age-card__art">
-              <img src="/assets/images/age-play-learn.webp" alt="Play and Learn activities illustration" loading="lazy">
-            </div>
-          </a>
-          <a class="ob-age-card" href="/kids?age=5-8y">
-            <h3 class="ob-age-card__title">Curious Minds</h3>
-            <span class="ob-age-card__pill">5-8 years</span>
-            <div class="ob-age-card__art">
-              <img src="/assets/images/age-curious-minds.webp" alt="Curious Minds art and discovery illustration" loading="lazy">
-            </div>
-          </a>
-          <a class="ob-age-card" href="/kids?age=8-12y">
-            <h3 class="ob-age-card__title">Skill Builder</h3>
-            <span class="ob-age-card__pill">8-12 years</span>
-            <div class="ob-age-card__art">
-              <img src="/assets/images/age-skill-builder.webp" alt="Skill Builder STEM and robotics illustration" loading="lazy">
-            </div>
-          </a>
-          <a class="ob-age-card" href="/kids?age=12-16y">
-            <h3 class="ob-age-card__title">Teen Experiences</h3>
-            <span class="ob-age-card__pill">12-16 years</span>
-            <div class="ob-age-card__art">
-              <img src="/assets/images/age-teen-experiences.webp" alt="Teen Experiences workshops and clubs illustration" loading="lazy">
-            </div>
-          </a>
-        </div>
-        <h3 style="color:#DAF1DE;margin:16px 0 12px;">Smart Weekend-Only Picks</h3>
-        <div id="ob-kc-weekend" class="kc-grid" style="margin-bottom:24px;"></div>
-        <h3 style="color:#DAF1DE;margin:16px 0 12px;">Short Duration (≤ 90 min)</h3>
-        <div id="ob-kc-short" class="kc-grid" style="margin-bottom:24px;"></div>
-        <h3 style="color:#DAF1DE;margin:16px 0 12px;">Pocket-Friendly (Free &amp; Under ₹500)</h3>
-        <div id="ob-kc-pocket" class="kc-grid" style="margin-bottom:24px;"></div>
-        <div class="kc-section-head" style="margin-top:24px;">
-          <div><h3 style="color:#FFFFFF;margin:0;">Ahmedabad Parent Guides</h3></div>
-          <a href="/blog" class="kc-btn kc-btn-mint">All Guides</a>
-        </div>
-        <div id="ob-kc-blogs" class="kc-grid"></div>
       </div>
-    </div>
     </section>
 
-    <!-- 4. PROCESS — 5-STEP BOOKING JOURNEY (Discover → Availability → Select → Sign In → Confirm) -->
-    <section class="jb-section jb-section--soft" id="jb-process" aria-labelledby="jb-process-heading">
-      <div class="jb-wrap">
-        <div class="jb-process-grid">
-          <div class="jb-sticky-col">
-            <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Process</span>
-            <h2 class="jb-h2" id="jb-process-heading">Five steps from <strong>search to seat.</strong></h2>
-            <p class="jb-lead">Every reservation follows one transparent, age-safe booking flow synced live with institutes.</p>
+    
+    <!-- RESTORED: ONBOARDS KIDS 3D LEARNING WORLD (Zero third-party branding) -->
+    <section id="ob-kidzcamp-top" class="kc-wrap ob-kids-world" aria-labelledby="ob-kids-heading">
+      <div class="ob-kids-shell">
+        <div class="ob-kids-head">
+          <div>
+            <span class="ob-kids-badge">ONBOARDS Kids &bull; Ahmedabad Only</span>
+            <h2 id="ob-kids-heading">Kids Activities, Playzones &amp; Camps Across 66 Localities</h2>
+            <p>Pick an age group — every confirmed kids booking automatically issues a verified QR Pickup Pass.</p>
+          </div>
+          <div class="ob-kids-ctas">
+            <a class="ob-btn ob-btn--mint" href="/kids">Explore Kids Hub &rarr;</a>
+            <a class="ob-btn ob-btn--ghost-light" href="/birthday-party">Plan a Birthday</a>
+            <a class="ob-btn ob-btn--ghost-light" href="/list-your-event">List Your Event</a>
+          </div>
+        </div>
 
-            <div class="jb-process-preview" aria-live="polite">
-              <div class="jb-process-preview__step" id="jb-proc-step">01 / 05 &bull; DISCOVER</div>
-              <h3 class="jb-process-preview__title" id="jb-proc-title">Filter 66 Ahmedabad Localities</h3>
-              <p class="jb-process-preview__desc" id="jb-proc-desc">Search verified Education programs and live Events near your neighbourhood.</p>
-              <div class="jb-process-bar"><div class="jb-process-bar__fill" id="jb-proc-fill"></div></div>
+        <div class="ob-kids-age-grid" aria-label="Browse ONBOARDS Kids by Age Group">
+          <a class="ob-kids-age-card" href="/kids?age=12m-3y">
+            <h3 class="ob-kids-age-card__title">Toddler Safe</h3>
+            <span class="ob-kids-age-card__pill">12 months &ndash; 3 years</span>
+            <div class="ob-kids-age-card__art">
+              <img src="/assets/images/adv-age-toddler.webp" alt="Toddler Safe activities illustration" loading="lazy">
+            </div>
+          </a>
+          <a class="ob-kids-age-card" href="/kids?age=3-5y">
+            <h3 class="ob-kids-age-card__title">Play &amp; Learn</h3>
+            <span class="ob-kids-age-card__pill">3&ndash;5 years</span>
+            <div class="ob-kids-age-card__art">
+              <img src="/assets/images/adv-age-play.webp" alt="Play and Learn activities illustration" loading="lazy">
+            </div>
+          </a>
+          <a class="ob-kids-age-card" href="/kids?age=5-8y">
+            <h3 class="ob-kids-age-card__title">Curious Minds</h3>
+            <span class="ob-kids-age-card__pill">5&ndash;8 years</span>
+            <div class="ob-kids-age-card__art">
+              <img src="/assets/images/adv-age-curious.webp" alt="Curious Minds art and discovery illustration" loading="lazy">
+            </div>
+          </a>
+          <a class="ob-kids-age-card" href="/kids?age=8-12y">
+            <h3 class="ob-kids-age-card__title">Skill Builder</h3>
+            <span class="ob-kids-age-card__pill">8&ndash;12 years</span>
+            <div class="ob-kids-age-card__art">
+              <img src="/assets/images/adv-age-skill.webp" alt="Skill Builder STEM and robotics illustration" loading="lazy">
+            </div>
+          </a>
+          <a class="ob-kids-age-card" href="/kids?age=12-16y">
+            <h3 class="ob-kids-age-card__title">Teen Experiences</h3>
+            <span class="ob-kids-age-card__pill">12&ndash;16 years</span>
+            <div class="ob-kids-age-card__art">
+              <img src="/assets/images/adv-age-teen.webp" alt="Teen Experiences workshops and clubs illustration" loading="lazy">
+            </div>
+          </a>
+        </div>
+
+        <div class="ob-kids-tabs" id="ob-kids-tabs" role="tablist" aria-label="ONBOARDS Kids curated shelves">
+          <button class="ob-kids-tab is-active" type="button" role="tab" aria-selected="true" data-kids-shelf="weekend">Weekend Picks</button>
+          <button class="ob-kids-tab" type="button" role="tab" aria-selected="false" data-kids-shelf="short">Short (&le; 90 min)</button>
+          <button class="ob-kids-tab" type="button" role="tab" aria-selected="false" data-kids-shelf="pocket">Free &amp; Under &#8377;500</button>
+          <button class="ob-kids-tab" type="button" role="tab" aria-selected="false" data-kids-shelf="guides">Parent Guides</button>
+          <button class="ob-kids-tab" type="button" role="tab" aria-selected="false" data-kids-shelf="all">Show All</button>
+        </div>
+
+        <div class="ob-kids-shelf-panel" data-kids-panel="weekend">
+          <div class="ob-kids-shelf-head"><h3>Smart Weekend-Only Picks</h3></div>
+          <div id="ob-kc-weekend" class="kc-grid"></div>
+        </div>
+
+        <div class="ob-kids-shelf-panel is-hidden" data-kids-panel="short">
+          <div class="ob-kids-shelf-head"><h3>Short Duration (&le; 90 min)</h3></div>
+          <div id="ob-kc-short" class="kc-grid"></div>
+        </div>
+
+        <div class="ob-kids-shelf-panel is-hidden" data-kids-panel="pocket">
+          <div class="ob-kids-shelf-head"><h3>Pocket-Friendly (Free &amp; Under &#8377;500)</h3></div>
+          <div id="ob-kc-pocket" class="kc-grid"></div>
+        </div>
+
+        <div class="ob-kids-shelf-panel is-hidden" data-kids-panel="guides">
+          <div class="ob-kids-shelf-head" style="margin-top:8px;">
+            <h3 style="color:#FFFFFF;">Ahmedabad Parent Guides</h3>
+            <a href="/blog" class="ob-btn ob-btn--mint">All Guides &rarr;</a>
+          </div>
+          <div id="ob-kc-blogs" class="kc-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PROCESS — 5-STEP 3D POP-UP BOOK LEARNING JOURNEY (Discover → Availability → Select → Sign In → Confirm) -->
+    <section class="jb-section ob-book-journey" id="jb-process" aria-labelledby="jb-process-heading">
+      <div class="ob-book-journey__wrap">
+        <div class="ob-book-journey__head">
+          <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> How ONBOARDS Works</span>
+          <h2 class="jb-h2" id="jb-process-heading">Five steps from <strong>search to seat.</strong></h2>
+          <p class="jb-lead">Turn each page of our interactive Ahmedabad booking guide — from neighbourhood discovery to live seat confirmation.</p>
+        </div>
+
+        <div class="ob-pbook-nav" role="tablist" aria-label="Five booking steps">
+          <button class="ob-pbook-tab is-active" type="button" role="tab" aria-selected="true" data-book-step="0"><span class="ob-pbook-tab__num">01</span>Discover</button>
+          <button class="ob-pbook-tab" type="button" role="tab" aria-selected="false" data-book-step="1"><span class="ob-pbook-tab__num">02</span>Availability</button>
+          <button class="ob-pbook-tab" type="button" role="tab" aria-selected="false" data-book-step="2"><span class="ob-pbook-tab__num">03</span>Select</button>
+          <button class="ob-pbook-tab" type="button" role="tab" aria-selected="false" data-book-step="3"><span class="ob-pbook-tab__num">04</span>Sign In</button>
+          <button class="ob-pbook-tab" type="button" role="tab" aria-selected="false" data-book-step="4"><span class="ob-pbook-tab__num">05</span>Confirm</button>
+        </div>
+
+        <div class="ob-pbook-stage">
+          <div class="ob-pbook-desk" id="ob-pbook-desk">
+            <div class="ob-pbook-cover">
+              <div class="ob-pbook-spread" id="ob-pbook-spread">
+                <div class="ob-pbook-spine" aria-hidden="true"></div>
+                <div class="ob-pbook-spine-rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <div class="ob-pbook-leaf" id="ob-pbook-leaf" aria-hidden="true"></div>
+
+                <!-- Left Page: Real ONBOARDS Step Copy & Working CTA -->
+                <div class="ob-pbook-left" aria-live="polite">
+                  <div>
+                    <div class="ob-pbook-folio">
+                      <span id="ob-pbook-folio-step">01 / 05 &bull; DISCOVER</span>
+                      <span class="ob-pbook-folio__brand">ONBOARDS GUIDE</span>
+                    </div>
+                    <h3 class="ob-pbook-title" id="ob-pbook-title">Filter 66 Ahmedabad Localities.</h3>
+                    <p class="ob-pbook-desc" id="ob-pbook-desc">Browse verified Institutes, Tuitions, Skill Courses, Workshops, Libraries, Hackathons, and Kids Playzones right in your neighbourhood.</p>
+                    <div class="ob-pbook-tags" id="ob-pbook-tags">
+                      <span class="ob-pbook-tag">66 Localities</span>
+                      <span class="ob-pbook-tag">Education &amp; Events</span>
+                      <span class="ob-pbook-tag">Verified Hosts</span>
+                    </div>
+                  </div>
+                  <div class="ob-pbook-actions">
+                    <a class="ob-btn ob-btn--dark" id="ob-pbook-cta" href="category.html?category=education">Explore Listings &rarr;</a>
+                    <div class="ob-pbook-arrows" aria-label="Turn book pages">
+                      <button class="ob-pbook-arrow" id="ob-pbook-prev" type="button" aria-label="Previous step" disabled>&larr;</button>
+                      <button class="ob-pbook-arrow" id="ob-pbook-next" type="button" aria-label="Next step">&rarr;</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Page: Rising 3D Pop-Up Visual Scene -->
+                <div class="ob-pbook-right">
+                  <div class="ob-pbook-popup-stage">
+                    <div class="ob-pbook-popup-shadow" aria-hidden="true"></div>
+                    <figure class="ob-pbook-popup-card">
+                      <div class="ob-pbook-popup-imgwrap">
+                        <img id="ob-pbook-img" src="/assets/images/hero-campus.webp" alt="Ahmedabad campus courtyard" loading="lazy">
+                        <span class="ob-pbook-popup-chip" id="ob-pbook-chip">Step 01 &bull; Discover</span>
+                      </div>
+                      <figcaption class="ob-pbook-popup-caption">
+                        <span id="ob-pbook-cap-left">Navrangpura &bull; Satellite &bull; Bopal</span>
+                        <span id="ob-pbook-cap-right">66 Areas</span>
+                      </figcaption>
+                    </figure>
+                  </div>
+                  <button class="ob-pbook-corner-btn" id="ob-pbook-corner-next" type="button" aria-label="Turn to next step" title="Turn page"></button>
+                  <div class="ob-pbook-foot">
+                    <span id="ob-pbook-page-num">Page 01 of 05</span>
+                    <span>Ahmedabad Verified Booking</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="jb-process-steps">
-            <button type="button" class="jb-step-card is-active" data-jb-step="0" aria-pressed="true">
-              <span class="jb-step-num">01</span>
-              <div>
-                <h3>Discover</h3>
-                <p>Explore verified Education (Institutes, Tuitions, Skill Courses) and Events (Workshops, Libraries, Hackathons, Seminars) by locality.</p>
-              </div>
-            </button>
-            <button type="button" class="jb-step-card" data-jb-step="1" aria-pressed="false">
-              <span class="jb-step-num">02</span>
-              <div>
-                <h3>Availability</h3>
-                <p>Check live batch dates, timings, fees, and real-time remaining seats before committing.</p>
-              </div>
-            </button>
-            <button type="button" class="jb-step-card" data-jb-step="2" aria-pressed="false">
-              <span class="jb-step-num">03</span>
-              <div>
-                <h3>Select</h3>
-                <p>Choose your preferred slot, demo class, or event pass with transparent fee breakdown.</p>
-              </div>
-            </button>
-            <button type="button" class="jb-step-card" data-jb-step="3" aria-pressed="false">
-              <span class="jb-step-num">04</span>
-              <div>
-                <h3>Sign In</h3>
-                <p>Authenticate via your Student account with built-in under-18 guardian verification when required.</p>
-              </div>
-            </button>
-            <button type="button" class="jb-step-card" data-jb-step="4" aria-pressed="false">
-              <span class="jb-step-num">05</span>
-              <div>
-                <h3>Confirm</h3>
-                <p>Lock your seat conflict-free and track live confirmation status inside your Student Portal.</p>
-              </div>
-            </button>
+          <div class="ob-pbook-progress" aria-label="Book step progress">
+            <button class="ob-pbook-dot is-active" type="button" data-book-dot="0" aria-label="Step 1" aria-current="step"></button>
+            <button class="ob-pbook-dot" type="button" data-book-dot="1" aria-label="Step 2"></button>
+            <button class="ob-pbook-dot" type="button" data-book-dot="2" aria-label="Step 3"></button>
+            <button class="ob-pbook-dot" type="button" data-book-dot="3" aria-label="Step 4"></button>
+            <button class="ob-pbook-dot" type="button" data-book-dot="4" aria-label="Step 5"></button>
           </div>
         </div>
       </div>
@@ -319,8 +512,69 @@
       </div>
     </section>
 
+    
+
+    <!-- RETAINED VISUAL SECTION 2: STAGGERED PHOTO COMPOSITION -->
+    <section class="ob-editorial-band" id="ob-editorial" aria-labelledby="ob-editorial-heading">
+      <div class="ob-editorial-inner">
+        <div class="ob-editorial-head">
+          <div>
+            <span class="jb-eyebrow">&#10022; Core Categories</span>
+            <h2 class="jb-h2" id="ob-editorial-heading">Two pillars. <span class="ob-editorial-italic">Seven real formats.</span></h2>
+          </div>
+          <a class="ob-btn ob-btn--dark" href="category.html">View All Listings &rarr;</a>
+        </div>
+
+        <div class="ob-editorial-grid">
+          <a class="ob-ed-card ob-ed-col-5" href="institutes.html">
+            <div class="ob-ed-card__media">
+              <img src="/assets/images/hero-campus.webp" alt="Established Ahmedabad institute campus" loading="lazy">
+            </div>
+            <div class="ob-ed-card__body">
+              <span class="ob-ed-card__eyebrow">Education &bull; 01</span>
+              <h3>Institutes &amp; Academies</h3>
+              <p>Established coaching centres and degree academies across 66 Ahmedabad localities.</p>
+            </div>
+          </a>
+
+          <a class="ob-ed-card ob-ed-col-7" href="category.html?category=education">
+            <div class="ob-ed-card__media">
+              <img src="/assets/images/forest-education-studio.webp" alt="Students collaborating on tuition and skill courses" loading="lazy">
+            </div>
+            <div class="ob-ed-card__body">
+              <span class="ob-ed-card__eyebrow">Education &bull; 02 &amp; 03</span>
+              <h3>Tuitions &amp; Skill Courses</h3>
+              <p>School &amp; college tuition batches plus hands-on skill courses with transparent fees and live seats.</p>
+            </div>
+          </a>
+
+          <a class="ob-ed-card ob-ed-col-6-a" href="category.html?category=events">
+            <div class="ob-ed-card__media">
+              <img src="/assets/images/photo-library-reading.webp" alt="Quiet Ahmedabad reading room and library" loading="lazy">
+            </div>
+            <div class="ob-ed-card__body">
+              <span class="ob-ed-card__eyebrow">Events &bull; 04 &amp; 05</span>
+              <h3>Libraries &amp; Seminars</h3>
+              <p>Focused study desks, reading-room memberships, and curated speaker seminars near your neighbourhood.</p>
+            </div>
+          </a>
+
+          <a class="ob-ed-card ob-ed-col-6-b" href="category.html?category=events">
+            <div class="ob-ed-card__media">
+              <img src="/assets/images/forest-events-workshop.webp" alt="Hands-on weekend workshop and hackathon" loading="lazy">
+            </div>
+            <div class="ob-ed-card__body">
+              <span class="ob-ed-card__eyebrow">Events &bull; 06 &amp; 07</span>
+              <h3>Workshops &amp; Hackathons</h3>
+              <p>Practical maker labs, coding sprints, and live team hackathons hosted across Ahmedabad.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. 3D FEATURE BENTO GRID (Platform Benefits) -->
-    <section class="jb-section jb-section--soft" id="jb-benefits" aria-labelledby="jb-benefits-heading">
+    <section class="jb-section ob-bento-section" id="jb-benefits" aria-labelledby="jb-benefits-heading">
       <div class="jb-wrap">
         <div class="jb-section-head">
           <div>
@@ -329,69 +583,192 @@
           </div>
         </div>
 
-        <div class="jb-bento-grid">
-          <div class="jb-bento-card">
-            <img class="jb-bento-card__bg" src="assets/images/hero-campus.webp" alt="" loading="lazy">
-            <div class="jb-bento-card__content">
-              <span class="jb-bento-card__kicker">Hyper-Local</span>
-              <h3><strong>66 localities</strong> across Ahmedabad indexed.</h3>
-            </div>
-          </div>
+        <div class="ob-bento-tabs" id="ob-bento-tabs" role="tablist" aria-label="Filter ONBOARDS highlights">
+          <button class="ob-bento-tab is-active" type="button" role="tab" aria-selected="true" data-bento-filter="all">All Highlights</button>
+          <button class="ob-bento-tab" type="button" role="tab" aria-selected="false" data-bento-filter="learners">Students &amp; Parents</button>
+          <button class="ob-bento-tab" type="button" role="tab" aria-selected="false" data-bento-filter="institutes">Institutes</button>
+          <button class="ob-bento-tab" type="button" role="tab" aria-selected="false" data-bento-filter="safety">Privacy &amp; Safety</button>
+        </div>
 
-          <div class="jb-bento-card">
-            <img class="jb-bento-card__bg" src="assets/images/photo-coding-bootcamp.webp" alt="" loading="lazy">
-            <div class="jb-bento-card__content">
-              <span class="jb-bento-card__kicker">Direct Sync</span>
-              <h3><strong>Real-time</strong> seat lock &amp; instant status.</h3>
+        <div class="ob-bento-morph">
+          <!-- Card 1: Hyper-Local (Wide ivory split) -->
+          <article class="ob-bm-card ob-bm-hyper">
+            <div class="ob-bm-body">
+              <span class="ob-bm-kicker">Hyper-Local</span>
+              <h3>66 localities across Ahmedabad indexed.</h3>
+              <p>Filter real institutes, tuitions, libraries, and live events by your exact neighbourhood — from Navrangpura to Bopal and Maninagar.</p>
             </div>
-          </div>
+            <div class="ob-bm-media">
+              <img src="assets/images/stream-institution.webp" alt="Ahmedabad academic institute architecture" loading="lazy">
+            </div>
+          </article>
 
-          <div class="jb-bento-card jb-bento-card--tall">
-            <img class="jb-bento-card__bg" src="assets/images/forest-education-studio.webp" alt="" loading="lazy">
-            <div class="jb-bento-card__content">
-              <span class="jb-bento-card__kicker">Privacy &amp; Safety</span>
-              <h3><strong>Age-aware</strong> guardian consent built into checkout.</h3>
+          <!-- Card 2: Privacy & Safety (Tall deep-forest portrait) -->
+          <article class="ob-bm-card ob-bm-privacy" data-bento-group="learners,safety">
+            <div class="ob-bm-body">
+              <span class="ob-bm-kicker">Privacy &amp; Safety</span>
+              <h3>Age-aware guardian consent built into checkout.</h3>
+              <p>Server-side age classification protects under-18 learners with single-use guardian verification tokens and opt-in-only analytics.</p>
             </div>
-          </div>
+            <div class="ob-bm-media">
+              <img src="assets/images/photo-library-reading.webp" alt="Focused quiet study desk in an Ahmedabad library" loading="lazy">
+            </div>
+          </article>
 
-          <div class="jb-bento-card">
-            <img class="jb-bento-card__bg" src="assets/images/photo-library-reading.webp" alt="" loading="lazy">
-            <div class="jb-bento-card__content">
-              <span class="jb-bento-card__kicker">Two Pillars</span>
-              <h3><strong>Education &amp; Events</strong> cleanly structured.</h3>
+          <!-- Card 3: Direct Sync (Clean white editorial) -->
+          <article class="ob-bm-card ob-bm-sync" data-bento-group="learners,institutes,safety">
+            <div class="ob-bm-media">
+              <img src="assets/images/photo-coding-bootcamp.webp" alt="Students practicing coding together at terminals" loading="lazy">
             </div>
-          </div>
+            <div class="ob-bm-body">
+              <span class="ob-bm-kicker">Direct Sync</span>
+              <h3>Real-time seat lock &amp; instant status.</h3>
+              <p>Race-safe server locking prevents duplicate bookings and overbooking on final seats.</p>
+            </div>
+          </article>
 
-          <div class="jb-bento-card">
-            <img class="jb-bento-card__bg" src="assets/images/photo-robotics-workshop.webp" alt="" loading="lazy">
-            <div class="jb-bento-card__content">
-              <span class="jb-bento-card__kicker">Portals</span>
-              <h3><strong>Student, Institute &amp; Admin</strong> synced live.</h3>
+          <!-- Card 4: Two Pillars (Fresh mint accent) -->
+          <article class="ob-bm-card ob-bm-pillars" data-bento-group="learners,institutes">
+            <div class="ob-bm-media">
+              <img src="assets/images/photo-science-lab.webp" alt="Hands-on science laboratory session" loading="lazy">
             </div>
-          </div>
+            <div class="ob-bm-body">
+              <span class="ob-bm-kicker">Two Pillars</span>
+              <h3>Education &amp; Events cleanly structured.</h3>
+              <p>Institutes, Tuitions, Courses, Workshops, Libraries, Hackathons, and Seminars.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Portals (Full-width horizontal split) -->
+          <article class="ob-bm-card ob-bm-portals" data-bento-group="institutes,safety">
+            <div class="ob-bm-body">
+              <span class="ob-bm-kicker">Synced Portals</span>
+              <h3>Student, Institute &amp; Admin synced live.</h3>
+              <p>Bookings, approvals, and seat availability update immediately across all three dashboards with full audit logging and role isolation.</p>
+              <div class="ob-bm-badges">
+                <span class="ob-bm-badge">Student Portal</span>
+                <span class="ob-bm-badge">Institute Portal</span>
+                <span class="ob-bm-badge">Admin Control Center</span>
+              </div>
+            </div>
+            <div class="ob-bm-media">
+              <img src="assets/images/photo-commerce-class.webp" alt="Instructor teaching students in a bright classroom" loading="lazy">
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 7. ANIMATED FALLING-TILES TUNNEL (LOCALITY DISCOVERY) -->
-    <section class="jb-tunnel-section" id="jb-tunnel-section" aria-labelledby="jb-tunnel-heading">
+    <!-- 7. REAL AHMEDABAD MAP (MAPLIBRE GL JS + OPENFREEMAP VECTOR TILES + 66-LOCALITY SEARCH) -->
+    <section class="jb-tunnel-section ob-map-section" id="jb-tunnel-section" aria-labelledby="jb-tunnel-heading">
       <div class="jb-wrap">
         <div style="text-align:center;">
-          <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Locality Tunnel</span>
+          <span class="jb-eyebrow"><span class="jb-eyebrow__star">*</span> Ahmedabad Discovery</span>
           <h2 class="jb-h2" id="jb-tunnel-heading">Start with <strong>your neighbourhood.</strong></h2>
-          <p class="jb-lead" style="margin:0 auto;">Pick your Ahmedabad zone to view verified Education batches and upcoming Events close to home.</p>
+          <p class="jb-lead" style="margin:0 auto;">Explore real Ahmedabad roads, landmarks, and 66 verified localities — tap any pin or search your area below.</p>
         </div>
 
-        <div class="jb-tunnel-stage">
-          <div class="jb-tunnel-grid" id="jb-tunnel-grid">
-            <a class="jb-tunnel-tile" href="category.html?locality=Navrangpura"><span class="jb-tunnel-tile__zone">Central West</span><span class="jb-tunnel-tile__name">Navrangpura &rarr;</span></a>
-            <a class="jb-tunnel-tile" href="category.html?locality=Satellite"><span class="jb-tunnel-tile__zone">West Hub</span><span class="jb-tunnel-tile__name">Satellite &rarr;</span></a>
-            <a class="jb-tunnel-tile" href="category.html?locality=Vastrapur"><span class="jb-tunnel-tile__zone">Campus Belt</span><span class="jb-tunnel-tile__name">Vastrapur &rarr;</span></a>
-            <a class="jb-tunnel-tile" href="category.html?locality=Bopal"><span class="jb-tunnel-tile__zone">West Growth</span><span class="jb-tunnel-tile__name">Bopal &rarr;</span></a>
-            <a class="jb-tunnel-tile" href="category.html?locality=Prahladnagar"><span class="jb-tunnel-tile__zone">Tech Corridor</span><span class="jb-tunnel-tile__name">Prahladnagar &rarr;</span></a>
-            <a class="jb-tunnel-tile" href="category.html?locality=Maninagar"><span class="jb-tunnel-tile__zone">East Core</span><span class="jb-tunnel-tile__name">Maninagar &rarr;</span></a>
-            <a class="jb-tunnel-tile" href="category.html?locality=CG%20Road"><span class="jb-tunnel-tile__zone">City Center</span><span class="jb-tunnel-tile__name">CG Road &rarr;</span></a>
-            <a class="jb-tunnel-tile" href="category.html?locality=SG%20Highway"><span class="jb-tunnel-tile__zone">University Zone</span><span class="jb-tunnel-tile__name">SG Highway &rarr;</span></a>
+        <div class="ob-realmap-layout">
+          <div class="ob-realmap-stage" id="ob-realmap-stage" role="region" aria-label="Interactive Ahmedabad geographic map">
+            <div class="ob-realmap-hud">
+              <span class="ob-realmap-badge"><span class="dot" aria-hidden="true"></span>AHMEDABAD &bull; 66 LOCALITIES</span>
+              <button class="ob-realmap-viewbtn" id="ob-map-3d-toggle" type="button" aria-pressed="true">3D View: On</button>
+            </div>
+
+            <div class="ob-realmap-canvas" id="ob-ahmedabad-map"></div>
+
+            <!-- Graceful 2D / Offline / Reduced-Motion Fallback -->
+            <div class="ob-realmap-fallback" aria-label="Ahmedabad zones directory">
+              <h3 class="ob-realmap-fallback__title">Ahmedabad Verified Neighbourhood Directory</h3>
+              <p class="ob-realmap-fallback__sub">Interactive vector tiles load automatically when online. Pick any major zone below or search all 66 localities on the right.</p>
+              <div class="ob-realmap-fallback__zones">
+                <div class="ob-fb-zone-card">
+                  <h4>Central &amp; University</h4>
+                  <div class="ob-fb-zone-chips">
+                    <button type="button" class="ob-fb-zone-chip is-active" data-loc="Navrangpura">Navrangpura</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="CG Road">CG Road</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Paldi">Paldi</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Naranpura">Naranpura</button>
+                  </div>
+                </div>
+                <div class="ob-fb-zone-card">
+                  <h4>West &amp; SG Corridor</h4>
+                  <div class="ob-fb-zone-chips">
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Satellite">Satellite</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Vastrapur">Vastrapur</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Prahladnagar">Prahladnagar</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Bopal">Bopal</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="SG Highway">SG Highway</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Bodakdev">Bodakdev</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Thaltej">Thaltej</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Science City">Science City</button>
+                  </div>
+                </div>
+                <div class="ob-fb-zone-card">
+                  <h4>East &amp; North</h4>
+                  <div class="ob-fb-zone-chips">
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Maninagar">Maninagar</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Chandkheda">Chandkheda</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Gota">Gota</button>
+                    <button type="button" class="ob-fb-zone-chip" data-loc="Nikol">Nikol</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ob-realmap-callout" aria-live="polite">
+              <div>
+                <span class="ob-realmap-callout__zone" id="ob-map-zone">Central West &bull; University Belt</span>
+                <h3 class="ob-realmap-callout__name" id="ob-map-name">Navrangpura</h3>
+              </div>
+              <a class="ob-btn ob-btn--mint" id="ob-map-cta" href="category.html?locality=Navrangpura">View Navrangpura Listings &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Searchable 66-Locality Panel -->
+          <div class="ob-realmap-panel">
+            <div class="ob-loc-search-wrap">
+              <svg class="ob-loc-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input class="ob-loc-search" id="ob-loc-search" type="search" placeholder="Search 66 Ahmedabad localities..." aria-label="Search Ahmedabad localities">
+            </div>
+
+            <ul class="ob-loc-list" id="ob-loc-list" aria-label="Ahmedabad localities">
+              <li class="ob-loc-item is-active" data-loc="Navrangpura">
+                <button class="ob-loc-item__btn" type="button"><span class="ob-loc-item__zone">Central West</span><span class="ob-loc-item__name">Navrangpura</span></button>
+                <a class="ob-loc-item__go" href="category.html?locality=Navrangpura">View &rarr;</a>
+              </li>
+              <li class="ob-loc-item" data-loc="Satellite">
+                <button class="ob-loc-item__btn" type="button"><span class="ob-loc-item__zone">West Hub</span><span class="ob-loc-item__name">Satellite</span></button>
+                <a class="ob-loc-item__go" href="category.html?locality=Satellite">View &rarr;</a>
+              </li>
+              <li class="ob-loc-item" data-loc="Vastrapur">
+                <button class="ob-loc-item__btn" type="button"><span class="ob-loc-item__zone">Campus Belt</span><span class="ob-loc-item__name">Vastrapur</span></button>
+                <a class="ob-loc-item__go" href="category.html?locality=Vastrapur">View &rarr;</a>
+              </li>
+              <li class="ob-loc-item" data-loc="Bopal">
+                <button class="ob-loc-item__btn" type="button"><span class="ob-loc-item__zone">West Growth</span><span class="ob-loc-item__name">Bopal</span></button>
+                <a class="ob-loc-item__go" href="category.html?locality=Bopal">View &rarr;</a>
+              </li>
+              <li class="ob-loc-item" data-loc="Prahladnagar">
+                <button class="ob-loc-item__btn" type="button"><span class="ob-loc-item__zone">Tech Corridor</span><span class="ob-loc-item__name">Prahladnagar</span></button>
+                <a class="ob-loc-item__go" href="category.html?locality=Prahladnagar">View &rarr;</a>
+              </li>
+              <li class="ob-loc-item" data-loc="Maninagar">
+                <button class="ob-loc-item__btn" type="button"><span class="ob-loc-item__zone">East Core</span><span class="ob-loc-item__name">Maninagar</span></button>
+                <a class="ob-loc-item__go" href="category.html?locality=Maninagar">View &rarr;</a>
+              </li>
+              <li class="ob-loc-item" data-loc="CG Road">
+                <button class="ob-loc-item__btn" type="button"><span class="ob-loc-item__zone">City Center</span><span class="ob-loc-item__name">CG Road</span></button>
+                <a class="ob-loc-item__go" href="category.html?locality=CG%20Road">View &rarr;</a>
+              </li>
+              <li class="ob-loc-item" data-loc="SG Highway">
+                <button class="ob-loc-item__btn" type="button"><span class="ob-loc-item__zone">University Zone</span><span class="ob-loc-item__name">SG Highway</span></button>
+                <a class="ob-loc-item__go" href="category.html?locality=SG%20Highway">View &rarr;</a>
+              </li>
+            </ul>
+
+            <a class="ob-btn ob-btn--dark ob-loc-all" href="category.html">Explore All 66 Localities &rarr;</a>
+            <p class="ob-realmap-attr">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &bull; Tiles by <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a></p>
           </div>
         </div>
       </div>
@@ -504,153 +881,134 @@
       </div>
     </section>
 
-  </main>
-
   <!-- 11. DARK ROUNDED FOOTER CARD (#051F20) -->
-  <div class="jb-footer-wrap">
-    
-  <section id="ob-kidzcamp-band" class="kc-wrap" style="padding:32px 0 48px;">
-    
-<section class="ob-elo-section" id="ob-elo-spotlight" aria-label="Explore Ahmedabad Featured Highlights">
-  <div class="ob-elo-inner">
-    <div class="ob-elo-head">
-      <span class="kc-pill">Ahmedabad Verified &bull; 66 Localities</span>
-      <h2 class="ob-elo-title">Explore Ahmedabad.<br><strong>Built for real learning &amp; play.</strong></h2>
-      <p class="ob-elo-lead">Discover verified Indoor Playzones, Weekend STEM Maker Labs, and Trusted Tuitions &amp; Institutes across every Ahmedabad neighbourhood.</p>
-    </div>
-
-    <ul class="ob-elo-grid">
-      <li>
-        <a class="ob-elo-card" href="/playzone">
-          <div class="ob-elo-card__in">
-            <div class="ob-elo-card__top">
-              <div>
-                <h3 class="ob-elo-card__name">Indoor Soft-Play Arenas</h3>
-                <p class="ob-elo-card__sub">Playzones &bull; Bopal &amp; SBR</p>
-              </div>
-              <span class="ob-elo-card__icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </span>
-            </div>
-            <div class="ob-elo-stats">
-              <div>
-                <p class="ob-elo-stat-num">100%</p>
-                <p class="ob-elo-stat-lab">QR Pickup<br>Verified Safe</p>
-              </div>
-              <div class="ob-elo-vr" aria-hidden="true"></div>
-              <div>
-                <p class="ob-elo-stat-num">12m&ndash;12y</p>
-                <p class="ob-elo-stat-lab">Sanitized<br>Age Zones</p>
-              </div>
-            </div>
-            <div class="ob-elo-sheet ob-elo-sheet--3" aria-hidden="true"></div>
-            <div class="ob-elo-sheet ob-elo-sheet--2" aria-hidden="true"></div>
-            <div class="ob-elo-sheet ob-elo-sheet--1" aria-hidden="true"></div>
-            <div class="ob-elo-photo">
-              <img src="/assets/images/illus-playzones.webp" alt="Indoor Soft-Play Arenas 3D illustration" loading="lazy">
-            </div>
+      
+    <!-- RESTORED: ILLUSTRATED DISCOVERY & UPGRADED INTERACTIVE SWITCHBOARD -->
+    <section id="ob-kidzcamp-band" class="kc-wrap" aria-label="Explore Ahmedabad Learning and Play">
+      <div class="ob-elo-section" id="ob-elo-spotlight" aria-label="Explore Ahmedabad Featured Highlights">
+        <div class="ob-elo-inner">
+          <div class="ob-elo-head">
+            <span class="kc-pill">Ahmedabad Verified &bull; 66 Localities</span>
+            <h2 class="ob-elo-title">Explore Ahmedabad.<br><strong>Built for real learning &amp; play.</strong></h2>
+            <p class="ob-elo-lead">Discover verified Indoor Playzones, Weekend STEM Maker Labs, and Trusted Tuitions &amp; Institutes across every Ahmedabad neighbourhood.</p>
           </div>
-        </a>
-      </li>
 
-      <li>
-        <a class="ob-elo-card ob-elo-card--mint" href="/kids">
-          <div class="ob-elo-card__in">
-            <div class="ob-elo-card__top">
-              <div>
-                <h3 class="ob-elo-card__name">Weekend Maker Labs</h3>
-                <p class="ob-elo-card__sub">STEM &amp; Robotics &bull; Vastrapur</p>
-              </div>
-              <span class="ob-elo-card__icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-              </span>
-            </div>
-            <div class="ob-elo-stats">
-              <div>
-                <p class="ob-elo-stat-num">5&ndash;16y</p>
-                <p class="ob-elo-stat-lab">Hands-On<br>Robotics &amp; AI</p>
-              </div>
-              <div class="ob-elo-vr" aria-hidden="true"></div>
-              <div>
-                <p class="ob-elo-stat-num">&#8377;0+</p>
-                <p class="ob-elo-stat-lab">Free Demo &amp;<br>Weekend Labs</p>
-              </div>
-            </div>
-            <div class="ob-elo-sheet ob-elo-sheet--3" aria-hidden="true"></div>
-            <div class="ob-elo-sheet ob-elo-sheet--2" aria-hidden="true"></div>
-            <div class="ob-elo-sheet ob-elo-sheet--1" aria-hidden="true"></div>
-            <div class="ob-elo-photo">
-              <img src="/assets/images/illus-maker-labs.webp" alt="Weekend STEM & Robotics Maker Labs 3D illustration" loading="lazy">
-            </div>
+          <ul class="ob-elo-grid">
+            <li>
+              <a class="ob-elo-card" href="/playzone">
+                <div class="ob-elo-card__in">
+                  <div class="ob-elo-card__top">
+                    <div>
+                      <h3 class="ob-elo-card__name">Indoor Soft-Play Arenas</h3>
+                      <p class="ob-elo-card__sub">Playzones &bull; Bopal &amp; SBR</p>
+                    </div>
+                    <span class="ob-elo-card__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </span>
+                  </div>
+                  <div class="ob-elo-stats">
+                    <div><p class="ob-elo-stat-num">100%</p><p class="ob-elo-stat-lab">QR Pickup<br>Verified Safe</p></div>
+                    <div class="ob-elo-vr" aria-hidden="true"></div>
+                    <div><p class="ob-elo-stat-num">12m&ndash;12y</p><p class="ob-elo-stat-lab">Sanitized<br>Age Zones</p></div>
+                  </div>
+                  <div class="ob-elo-sheet ob-elo-sheet--3" aria-hidden="true"></div>
+                  <div class="ob-elo-sheet ob-elo-sheet--2" aria-hidden="true"></div>
+                  <div class="ob-elo-sheet ob-elo-sheet--1" aria-hidden="true"></div>
+                  <div class="ob-elo-photo">
+                    <img src="/assets/images/illus-playzones.webp" alt="Indoor Soft-Play Arenas 3D illustration" loading="lazy">
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a class="ob-elo-card ob-elo-card--mint" href="/kids">
+                <div class="ob-elo-card__in">
+                  <div class="ob-elo-card__top">
+                    <div>
+                      <h3 class="ob-elo-card__name">Weekend Maker Labs</h3>
+                      <p class="ob-elo-card__sub">STEM &amp; Robotics &bull; Vastrapur</p>
+                    </div>
+                    <span class="ob-elo-card__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+                    </span>
+                  </div>
+                  <div class="ob-elo-stats">
+                    <div><p class="ob-elo-stat-num">5&ndash;16y</p><p class="ob-elo-stat-lab">Hands-On<br>Robotics &amp; AI</p></div>
+                    <div class="ob-elo-vr" aria-hidden="true"></div>
+                    <div><p class="ob-elo-stat-num">&#8377;0+</p><p class="ob-elo-stat-lab">Free Demo &amp;<br>Weekend Labs</p></div>
+                  </div>
+                  <div class="ob-elo-sheet ob-elo-sheet--3" aria-hidden="true"></div>
+                  <div class="ob-elo-sheet ob-elo-sheet--2" aria-hidden="true"></div>
+                  <div class="ob-elo-sheet ob-elo-sheet--1" aria-hidden="true"></div>
+                  <div class="ob-elo-photo">
+                    <img src="/assets/images/illus-maker-labs.webp" alt="Weekend STEM and Robotics Maker Labs 3D illustration" loading="lazy">
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <li>
+              <a class="ob-elo-card ob-elo-card--pine" href="/category.html?category=education">
+                <div class="ob-elo-card__in">
+                  <div class="ob-elo-card__top">
+                    <div>
+                      <h3 class="ob-elo-card__name">Verified Tuitions &amp; Institutes</h3>
+                      <p class="ob-elo-card__sub">Education &bull; 66 Localities</p>
+                    </div>
+                    <span class="ob-elo-card__icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
+                    </span>
+                  </div>
+                  <div class="ob-elo-stats">
+                    <div><p class="ob-elo-stat-num">66</p><p class="ob-elo-stat-lab">Ahmedabad<br>Localities</p></div>
+                    <div class="ob-elo-vr" aria-hidden="true"></div>
+                    <div><p class="ob-elo-stat-num">Live</p><p class="ob-elo-stat-lab">Verified Seats<br>&amp; Reviews</p></div>
+                  </div>
+                  <div class="ob-elo-sheet ob-elo-sheet--3" aria-hidden="true"></div>
+                  <div class="ob-elo-sheet ob-elo-sheet--2" aria-hidden="true"></div>
+                  <div class="ob-elo-sheet ob-elo-sheet--1" aria-hidden="true"></div>
+                  <div class="ob-elo-photo">
+                    <img src="/assets/images/illus-tuitions.webp" alt="Verified Tuitions and Institutes 3D illustration" loading="lazy">
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ul>
+
+          <div class="ob-elo-cta-wrap">
+            <a class="ob-btn ob-btn--dark" href="/category.html">Explore All Ahmedabad Listings &rarr;</a>
           </div>
-        </a>
-      </li>
-
-      <li>
-        <a class="ob-elo-card ob-elo-card--pine" href="/category.html?category=education">
-          <div class="ob-elo-card__in">
-            <div class="ob-elo-card__top">
-              <div>
-                <h3 class="ob-elo-card__name">Verified Tuitions &amp; Institutes</h3>
-                <p class="ob-elo-card__sub">Education &bull; 66 Localities</p>
-              </div>
-              <span class="ob-elo-card__icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg>
-              </span>
-            </div>
-            <div class="ob-elo-stats">
-              <div>
-                <p class="ob-elo-stat-num">66</p>
-                <p class="ob-elo-stat-lab">Ahmedabad<br>Localities</p>
-              </div>
-              <div class="ob-elo-vr" aria-hidden="true"></div>
-              <div>
-                <p class="ob-elo-stat-num">Live</p>
-                <p class="ob-elo-stat-lab">Verified Seats<br>&amp; Reviews</p>
-              </div>
-            </div>
-            <div class="ob-elo-sheet ob-elo-sheet--3" aria-hidden="true"></div>
-            <div class="ob-elo-sheet ob-elo-sheet--2" aria-hidden="true"></div>
-            <div class="ob-elo-sheet ob-elo-sheet--1" aria-hidden="true"></div>
-            <div class="ob-elo-photo">
-              <img src="/assets/images/illus-tuitions.webp" alt="Verified Tuitions & Institutes 3D illustration" loading="lazy">
-            </div>
-          </div>
-        </a>
-      </li>
-    </ul>
-
-    <div class="ob-elo-cta-wrap">
-      <a class="ob-elo-cta-btn" href="/category.html">Explore All Ahmedabad Listings &rarr;</a>
-    </div>
-  </div>
-</section>
-
-    <div id="ob3d-space-switchboard" class="ob3d-switchboard" aria-label="Interactive Ahmedabad Space Explorer">
-      <div class="ob3d-switches-panel">
-        <span class="kc-pill">Interactive Switchboard</span>
-        <h3 style="margin:4px 0 6px;color:var(--ob3d-forest-950);">Tune Your Ahmedabad View</h3>
-        <div class="ob3d-sw-row"><span>Education &amp; Tuitions</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="true" data-sw-key="edu" aria-label="Toggle Education"></button></div>
-        <div class="ob3d-sw-row"><span>Kids Playzones &amp; Camps</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="true" data-sw-key="kids" aria-label="Toggle Kids"></button></div>
-        <div class="ob3d-sw-row"><span>Weekend Batches</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="true" data-sw-key="weekend" aria-label="Toggle Weekend"></button></div>
-        <div class="ob3d-sw-row"><span>Free ₹0 Only</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="false" data-sw-key="free" aria-label="Toggle Free"></button></div>
-        <div class="ob3d-sw-row"><span>QR Pickup Safety</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="true" data-sw-key="qr" aria-label="Toggle QR Safe"></button></div>
-      </div>
-      <div class="ob3d-space-viewport">
-        <div>
-          <span class="kc-pill" data-sw-badge style="background:rgba(218,241,222,0.18);color:#DAF1DE;">5 Live Filters • Ahmedabad (66 Localities)</span>
-          <h2 data-sw-title style="margin:14px 0 10px;font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.15;color:#fff;">Unified Ahmedabad Education &amp; Kids Discovery</h2>
-          <p data-sw-desc style="margin:0;color:rgba(255,255,255,0.82);max-width:560px;"></p>
-        </div>
-        <div>
-          <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:#DAF1DE;font-weight:700;">Tap an Ahmedabad Hotspot Pin</div>
-          <div class="ob3d-pin-row" data-sw-pins></div>
         </div>
       </div>
-    </div>
-  </section>
-  
-  <!-- 3. SELECTED LISTINGS — EDUCATION & EVENTS ORBITAL 3D HARDCOVER CARD STAGE (BORDERLESS) -->
+
+      <div id="ob3d-space-switchboard" class="ob3d-switchboard" aria-label="Interactive Ahmedabad Space Explorer">
+        <div class="ob3d-switches-panel">
+          <span class="kc-pill">Interactive Switchboard</span>
+          <h3 style="margin:4px 0 6px;color:var(--ob3d-forest-950);">Tune Your Ahmedabad View</h3>
+          <div class="ob3d-sw-row"><span>Education &amp; Tuitions</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="true" data-sw-key="edu" aria-label="Toggle Education"></button></div>
+          <div class="ob3d-sw-row"><span>Kids Playzones &amp; Camps</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="true" data-sw-key="kids" aria-label="Toggle Kids"></button></div>
+          <div class="ob3d-sw-row"><span>Weekend Batches</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="true" data-sw-key="weekend" aria-label="Toggle Weekend"></button></div>
+          <div class="ob3d-sw-row"><span>Free &#8377;0 Only</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="false" data-sw-key="free" aria-label="Toggle Free"></button></div>
+          <div class="ob3d-sw-row"><span>QR Pickup Safety</span><button type="button" class="ob3d-sw-btn" role="switch" aria-checked="true" data-sw-key="qr" aria-label="Toggle QR Safe"></button></div>
+        </div>
+        <div class="ob3d-space-viewport">
+          <div>
+            <span class="kc-pill" data-sw-badge style="background:rgba(218,241,222,0.18);color:#DAF1DE;">4 Live Filters &bull; Ahmedabad (66 Localities)</span>
+            <h2 data-sw-title style="margin:12px 0 8px;font-size:clamp(1.35rem,2.4vw,1.95rem);line-height:1.15;color:#fff;">Unified Ahmedabad Education &amp; Kids Discovery</h2>
+            <p data-sw-desc style="margin:0 0 16px;color:rgba(255,255,255,0.84);max-width:520px;font-size:0.9rem;">Flip any live switch on the left to reshape your Ahmedabad discovery path, or tap a locality hotspot below.</p>
+            <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:#DAF1DE;font-weight:700;margin-bottom:8px;">Tap an Ahmedabad Hotspot Pin</div>
+            <div class="ob3d-pin-row" data-sw-pins></div>
+          </div>
+          <div class="ob-sw-visual">
+            <img id="ob-sw-preview-img" src="/assets/images/illus-maker-labs.webp" alt="Illustrated Ahmedabad learning and play spaces" loading="lazy">
+            <div class="ob-sw-visual__cap" id="ob-sw-preview-cap">Weekend STEM Maker Labs, Playzones &amp; Verified Tuitions</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED LISTINGS — EDUCATION & EVENTS ORBITAL 3D HARDCOVER CARD STAGE (BORDERLESS) -->
     <section class="jb-section ob-orbit-section" id="jb-work" aria-labelledby="jb-work-heading">
       <div class="ob-orbit-stage" id="ob-orbit-stage">
         <div class="ob-orbit-chrome-top">
@@ -752,7 +1110,6 @@
             <div class="ob-book-actions">
               <a class="ob-book-btn-primary" data-book-cta href="/category.html?category=education">Book Now &rarr;</a>
               <button type="button" class="ob-book-btn-secondary" data-book-save>Save to Shortlist</button>
-              <a class="ob-book-bday-link" data-book-bday href="/birthday-party" hidden>Host a birthday here &rarr;</a>
             </div>
           </div>
 
@@ -764,7 +1121,12 @@
       </div>
     </section>
 
-  <footer class="jb-footer" aria-label="ONBOARDS Footer">
+  
+  </main>
+
+  <!-- 11. DARK ROUNDED FOOTER CARD (#051F20) -->
+  <div class="jb-footer-wrap">
+    <footer class="jb-footer" aria-label="ONBOARDS Footer">
       <div class="jb-footer__top">
         <div>
           <div class="jb-brand" style="color:#FFFFFF;">
@@ -837,6 +1199,14 @@
   <script src="js/smooth-transitions.js" defer></script>
   <script src="/js/onboards-3d-suite.js" defer></script>
   <script src="/js/ob-orbital-cards.js" defer></script>
+  <script src="/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="/js/three-sections.js" defer></script>
   <script src="/js/kidzcamp-enhancements.js" defer></script>
+  <script src="/js/final-enhancements.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+  <script src="/js/final-refinements.js" defer></script>
+  <script src="/js/premium-motion.js" defer></script>
+  <script src="/js/onboards-ui-polish.js" defer></script>
 </body>
 </html>

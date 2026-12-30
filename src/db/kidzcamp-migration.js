@@ -1,6 +1,10 @@
-const { all, get, run } = require('./database');
+const { isPostgres, all, get, run } = require('./database');
 
 async function addColumnIfMissing(table, col, defSql) {
+  if (isPostgres) {
+    await run(`ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS ${col} ${defSql}`);
+    return;
+  }
   const cols = await all(`PRAGMA table_info(${table})`);
   if (!cols.some((c) => c.name === col)) {
     await run(`ALTER TABLE ${table} ADD COLUMN ${col} ${defSql}`);
@@ -56,21 +60,25 @@ async function runKidzCampMigrations() {
   await addColumnIfMissing('institute_profiles', 'safety_checked', 'INTEGER NOT NULL DEFAULT 0');
   await addColumnIfMissing('institute_profiles', 'asset_consent_at', 'TEXT');
 
-  // 4. Create 8 new KidzCamp tables (Single-City Ahmedabad Schema)
+  // 4. Create 8 new KidzCamp tables (PostgreSQL & SQLite compatible)
+  const pkCol = isPostgres ? 'SERIAL PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
+  const nowDef = isPostgres ? 'CURRENT_TIMESTAMP' : "(datetime('now'))";
+  const tsType = isPostgres ? 'TIMESTAMP' : 'TEXT';
+
   await run(`
     CREATE TABLE IF NOT EXISTS child_profiles (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id ${pkCol},
       parent_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       name TEXT NOT NULL,
       dob TEXT NOT NULL,
       interests_json TEXT DEFAULT '[]',
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      created_at ${tsType} NOT NULL DEFAULT ${nowDef}
     )
   `);
 
   await run(`
     CREATE TABLE IF NOT EXISTS birthday_inquiries (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id ${pkCol},
       user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       contact_name TEXT NOT NULL,
       contact_phone TEXT NOT NULL,
@@ -85,13 +93,13 @@ async function runKidzCampMigrations() {
       venue_listing_id TEXT REFERENCES listings(id) ON DELETE SET NULL,
       status TEXT NOT NULL DEFAULT 'submitted',
       assigned_notes TEXT,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      created_at ${tsType} NOT NULL DEFAULT ${nowDef}
     )
   `);
 
   await run(`
     CREATE TABLE IF NOT EXISTS qr_passes (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id ${pkCol},
       booking_id INTEGER NOT NULL REFERENCES bookings(id) ON DELETE CASCADE,
       child_profile_id INTEGER REFERENCES child_profiles(id) ON DELETE SET NULL,
       pass_token_hash TEXT NOT NULL UNIQUE,
@@ -99,13 +107,13 @@ async function runKidzCampMigrations() {
       checked_in_at TEXT,
       picked_up_at TEXT,
       verified_by_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      created_at ${tsType} NOT NULL DEFAULT ${nowDef}
     )
   `);
 
   await run(`
     CREATE TABLE IF NOT EXISTS event_tags (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id ${pkCol},
       slug TEXT NOT NULL UNIQUE,
       label TEXT NOT NULL
     )
@@ -121,7 +129,7 @@ async function runKidzCampMigrations() {
 
   await run(`
     CREATE TABLE IF NOT EXISTS vendor_verifications (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id ${pkCol},
       institute_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       vendor_type TEXT NOT NULL DEFAULT 'kids_activity_provider',
       venue_verified INTEGER NOT NULL DEFAULT 0,
@@ -130,13 +138,13 @@ async function runKidzCampMigrations() {
       removal_requested_at TEXT,
       removal_reason TEXT,
       approved_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      created_at ${tsType} NOT NULL DEFAULT ${nowDef}
     )
   `);
 
   await run(`
     CREATE TABLE IF NOT EXISTS blog_posts (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id ${pkCol},
       slug TEXT NOT NULL UNIQUE,
       title TEXT NOT NULL,
       category TEXT NOT NULL,
@@ -144,7 +152,7 @@ async function runKidzCampMigrations() {
       body_md TEXT NOT NULL,
       cover_image TEXT NOT NULL,
       view_count INTEGER NOT NULL DEFAULT 0,
-      published_at TEXT NOT NULL DEFAULT (datetime('now')),
+      published_at ${tsType} NOT NULL DEFAULT ${nowDef},
       is_published INTEGER NOT NULL DEFAULT 1
     )
   `);
@@ -162,12 +170,12 @@ async function runKidzCampMigrations() {
 
   await run(`
     CREATE TABLE IF NOT EXISTS out_of_city_waitlist (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      id ${pkCol},
       email TEXT NOT NULL,
       phone TEXT,
       city_text TEXT NOT NULL,
       role_type TEXT NOT NULL DEFAULT 'vendor',
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+      created_at ${tsType} NOT NULL DEFAULT ${nowDef}
     )
   `);
 

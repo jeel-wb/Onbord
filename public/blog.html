@@ -3,48 +3,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ahmedabad Parent Guides & Kids Activity Blog | ONBOARDS</title>
-  <meta name="description" content="Local guides on Ahmedabad playzones, weekend kids workshops, toddler safety, and summer/winter camps.">
+  <title>Parent Guides &amp; Kids Activity Blog | ONBOARDS Ahmedabad</title>
+  <meta name="description" content="Practical, local guides written for Ahmedabad families exploring safe playzones, STEM labs, birthday venues, and weekend camps across 66 localities.">
   <link rel="icon" type="image/png" href="/assets/icons/onbord-logo.png">
-  <link rel="stylesheet" href="/assets/css/janeb-onboards.css">
-  <link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
-  <link rel="stylesheet" href="/assets/css/forest-master.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/adventure-world.css">
+  <link rel="stylesheet" href="/assets/css/adventure-world-polish.css">
+  <link rel="stylesheet" href="/assets/css/editorial-blog.css">
+  <link rel="stylesheet" href="/assets/css/onboards-ui-polish.css">
 </head>
-<body class="jb-body kc-body">
+<body class="aw-body">
 
-  <header class="jb-topbar" id="bms-header">
-    <div class="jb-topbar__inner">
-      <a class="jb-brand" href="/" aria-label="ONBOARDS Home">
+  <header class="aw-topbar" id="bms-header">
+    <div class="aw-topbar__inner">
+      <a class="aw-brand" href="/" aria-label="ONBOARDS Home">
         <img src="/assets/icons/onbord-logo.png" alt="ONBOARDS logo">
         <span>ONBOARDS</span>
       </a>
-      <div class="jb-topbar__actions">
-        <span class="kc-pill jb-hide-sm" style="white-space:nowrap;">📍 Ahmedabad • 66 Localities</span>
-        <a class="jb-pill-link jb-hide-sm" href="/">Education</a>
-        <a class="jb-pill-link jb-hide-sm" href="/kids">Kids & Events</a>
-        <a class="jb-pill-link jb-hide-sm" href="/playzone">Playzones</a>
-        <a class="jb-pill-link jb-hide-sm" href="/camps">Camps</a>
-        <a class="jb-pill-link jb-hide-sm" href="/birthday-party">Birthday Party</a>
-        <a class="jb-pill-link jb-hide-sm" href="/blog" style="background:var(--jb-mint);border-color:rgba(5,31,32,0.16);font-weight:700;">Blog</a>
-        <a class="jb-pill-link jb-hide-sm" href="/list-your-event">+ List Event</a>
-        <a class="jb-pill-link jb-pill-link--primary" id="jb-account-btn" href="/student-dashboard.html">Dashboard</a>
+      <nav class="aw-nav" aria-label="Main navigation">
+        <a href="/category.html?category=education">Education</a>
+        <a href="/kids" class="is-active">Kids &amp; Events</a>
+        <a href="/institutes.html">Institutes</a>
+        <a href="/contact.html">Contact Us</a>
+      </nav>
+      <div class="aw-nav-actions">
+        <a class="aw-btn-ghost" href="/list-your-event">+ List Event</a>
+        <a class="aw-btn-solid" id="jb-account-btn" href="/student-dashboard.html">Dashboard</a>
+        <button class="aw-burger" id="aw-burger-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
       </div>
+    </div>
+    <div class="aw-mobile-drawer" id="aw-mobile-drawer">
+      <a href="/category.html?category=education">Education</a>
+      <a href="/kids">Kids Hub</a>
+      <a href="/playzone">Playzones</a>
+      <a href="/camps">Seasonal Camps</a>
+      <a href="/birthday-party">Birthday Studio</a>
+      <a href="/institutes.html">Institutes</a>
+      <a href="/blog">Parent Guides</a>
     </div>
   </header>
 
-  <section class="kc-hero">
-      <div class="kc-wrap">
-        <span class="kc-hero-kicker">ONBOARDS Editorial • Ahmedabad</span>
-        <h1 class="kc-h1">Ahmedabad Parent Guides &amp; Kids Activity Blog</h1>
-        <p class="kc-lead">Practical, local guides written for Ahmedabad families exploring safe playzones, STEM labs, and weekend camps.</p>
+  <div class="aw-wrap aw-subnav-wrap">
+    <nav class="aw-subnav" aria-label="Kids and Events sections">
+      <a href="/kids">✦ Kids Hub</a>
+      <a href="/playzone">Playzones</a>
+      <a href="/camps">Seasonal Camps</a>
+      <a href="/birthday-party">Birthday Studio</a>
+      <a href="/blog" class="is-active">Parent Guides</a>
+    </nav>
+  </div>
+
+  <div id="ed-blog-app">
+    <section class="aw-hero">
+      <div class="aw-wrap">
+        <div class="aw-hero-card aw-hero-card--warm">
+          <div class="aw-hero-copy">
+            <span class="aw-kicker"><span class="aw-dot"></span> Ahmedabad Parent Guides</span>
+            <h1 class="aw-h1">Little adventures, <em>big</em> discoveries</h1>
+            <p class="aw-lead">Practical, locally grounded guides written for Ahmedabad families exploring sanitised playzones, hands-on STEM labs, birthday venues, and weekend camps across 66 localities.</p>
+            <form class="ed-hero-search" id="ed-hero-search-form" role="search" aria-label="Search parent guides" style="margin-bottom:16px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input type="search" id="ed-hero-search-input" placeholder="Search playzones, robotics, birthday venues..." aria-label="Search guides and stories">
+              <button type="submit" class="aw-btn-solid" style="padding:10px 18px;font-size:0.86rem;">Explore →</button>
+            </form>
+            <div class="aw-trust-pills">
+              <span class="aw-trust-pill"><strong id="ed-stat-guides">3</strong> Published Guides</span>
+              <span class="aw-trust-pill">All 66 Localities</span>
+              <span class="aw-trust-pill">6 Family Topics</span>
+            </div>
+          </div>
+          <div class="aw-stage" data-aw-stage>
+            <div class="aw-diorama">
+              <img src="/assets/images/editorial-hero-book.webp" alt="Conceptual 3D open storybook diorama featuring miniature indoor playzone, robotics workbench, terracotta pottery, birthday pavilion, and adventure camp scenes">
+              <span class="aw-float-tag aw-float-tag--1">Hygiene • STEM • Camps</span>
+              <span class="aw-float-tag aw-float-tag--2">All 66 Localities</span>
+              <span class="aw-diorama-caption">Conceptual 3D Storybook Guide</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-  <main id="main-content" class="kc-wrap kc-main">
-    <div id="kc-blog-grid" class="kc-grid"></div>
-  </main>
+    <main id="main-content" class="aw-wrap">
+      <!-- 02. Explore by Topic Shelf -->
+      <section class="aw-section" aria-labelledby="ed-topics-heading" style="padding-top:24px;">
+        <div class="ed-section-head">
+          <div>
+            <span class="ed-eyebrow">Browse the Shelf</span>
+            <h2 class="ed-h2" id="ed-topics-heading">Explore by topic</h2>
+          </div>
+          <span style="font-size:0.86rem;color:var(--aw-muted, #4b635e);">Tap any chapter to filter real published guides</span>
+        </div>
+        <div class="ed-topic-grid" id="ed-topic-shelf"></div>
+      </section>
 
-  <footer class="jb-footer" style="margin:24px auto 0;width:min(1240px,calc(100% - 32px));border-radius:36px;background:var(--jb-forest-950);color:#fff;padding:42px 32px;">
+      <!-- 03. Featured Stories & Guide Library -->
+      <section id="ed-library" class="aw-section" style="padding-top:8px;">
+        <div class="ed-section-head">
+          <div>
+            <span class="ed-eyebrow">ONBOARDS Knowledge Library</span>
+            <h2 class="ed-h2">Featured stories &amp; parent guides</h2>
+          </div>
+          <span class="ed-cat-pill" id="ed-results-count">Loading…</span>
+        </div>
+
+        <div class="ed-toolbar" role="region" aria-label="Filter editorial guides">
+          <div class="ed-tabs" role="tablist" aria-label="Article type">
+            <button type="button" class="ed-tab is-active" data-tab="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="ed-tab" data-tab="guide" role="tab" aria-selected="false">Parent Guides</button>
+            <button type="button" class="ed-tab" data-tab="blog" role="tab" aria-selected="false">Activity Blogs</button>
+          </div>
+          <div class="ed-filter-controls">
+            <select id="ed-age-select" class="ed-select" aria-label="Filter by age group"></select>
+            <select id="ed-locality-select" class="ed-select" aria-label="Filter by Ahmedabad locality"></select>
+            <button type="button" id="ed-clear-filters" class="aw-btn-ghost" style="display:none;padding:8px 14px;font-size:0.82rem;">Clear Filters</button>
+          </div>
+        </div>
+
+        <div id="ed-bento-grid" class="ed-bento"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="aw-footer">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
       <div>
         <div style="display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:0.08em;margin-bottom:8px;">
@@ -53,30 +136,25 @@
         </div>
         <p style="margin:0;color:rgba(255,255,255,0.72);font-size:0.88rem;">Verified Education, Kids Playzones, Workshops &amp; Camps across all 66 Ahmedabad localities.</p>
       </div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.88rem;">
-        <a href="/" style="color:var(--jb-mint);">Education</a>
-        <a href="/kids" style="color:var(--jb-mint);">Kids Hub</a>
-        <a href="/playzone" style="color:var(--jb-mint);">Playzones</a>
-        <a href="/camps" style="color:var(--jb-mint);">Camps</a>
-        <a href="/birthday-party" style="color:var(--jb-mint);">Birthday Party</a>
-        <a href="/faq/parents" style="color:var(--jb-mint);">Parent FAQs</a>
-        <a href="/faq/vendors" style="color:var(--jb-mint);">Vendor FAQs</a>
-        <a href="/cancellation-policy" style="color:var(--jb-mint);">Cancellation Policy</a>
-        <a href="/privacy" style="color:var(--jb-mint);">Privacy</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.86rem;">
+        <a href="/">Education</a>
+        <a href="/kids">Kids Hub</a>
+        <a href="/playzone">Playzones</a>
+        <a href="/camps">Camps</a>
+        <a href="/birthday-party">Birthday Party</a>
+        <a href="/faq/parents">Parent FAQs</a>
+        <a href="/faq/vendors">Vendor FAQs</a>
+        <a href="/cancellation-policy">Cancellation Policy</a>
+        <a href="/privacy">Privacy</a>
       </div>
     </div>
   </footer>
 
-  <nav class="jb-dock" aria-label="Primary quick navigation">
-    <a class="jb-dock__mark" href="/" aria-label="ONBOARDS Home">OB</a>
-    <a class="jb-dock__link" href="/">Home</a>
-    <a class="jb-dock__link" href="/kids">Kids</a>
-    <a class="jb-dock__link" href="/playzone">Playzones</a>
-    <a class="jb-dock__link" href="/birthday-party">Birthday</a>
-    <a class="jb-dock__link" href="/list-your-event">List Event</a>
-  </nav>
-
+  <script src="/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="/js/adventure-world.js" defer></script>
+  <script src="/js/editorial-blog.js" defer></script>
   <script src="/js/kidzcamp-pages.js" defer></script>
-  <script src="/js/onboards-3d-suite.js" defer></script>
+  <script src="/js/onboards-ui-polish.js" defer></script>
 </body>
 </html>

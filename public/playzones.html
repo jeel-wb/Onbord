@@ -6,52 +6,151 @@
   <title>Indoor Playzones & Soft-Play Arenas in Ahmedabad | ONBOARDS</title>
   <meta name="description" content="Book verified indoor playzones, toddler soft-play spaces, and birthday-ready play arenas across Ahmedabad.">
   <link rel="icon" type="image/png" href="/assets/icons/onbord-logo.png">
-  <link rel="stylesheet" href="/assets/css/janeb-onboards.css">
-  <link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
-  <link rel="stylesheet" href="/assets/css/forest-master.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/adventure-world.css">
+  <link rel="stylesheet" href="/assets/css/adventure-world-polish.css">
 </head>
-<body class="jb-body kc-body">
+<body class="aw-body">
 
-  <header class="jb-topbar" id="bms-header">
-    <div class="jb-topbar__inner">
-      <a class="jb-brand" href="/" aria-label="ONBOARDS Home">
+  <header class="aw-topbar" id="bms-header">
+    <div class="aw-topbar__inner">
+      <a class="aw-brand" href="/" aria-label="ONBOARDS Home">
         <img src="/assets/icons/onbord-logo.png" alt="ONBOARDS logo">
         <span>ONBOARDS</span>
       </a>
-      <div class="jb-topbar__actions">
-        <span class="kc-pill jb-hide-sm" style="white-space:nowrap;">📍 Ahmedabad • 66 Localities</span>
-        <a class="jb-pill-link jb-hide-sm" href="/">Education</a>
-        <a class="jb-pill-link jb-hide-sm" href="/kids">Kids & Events</a>
-        <a class="jb-pill-link jb-hide-sm" href="/playzone" style="background:var(--jb-mint);border-color:rgba(5,31,32,0.16);font-weight:700;">Playzones</a>
-        <a class="jb-pill-link jb-hide-sm" href="/camps">Camps</a>
-        <a class="jb-pill-link jb-hide-sm" href="/birthday-party">Birthday Party</a>
-        <a class="jb-pill-link jb-hide-sm" href="/blog">Blog</a>
-        <a class="jb-pill-link jb-hide-sm" href="/list-your-event">+ List Event</a>
-        <a class="jb-pill-link jb-pill-link--primary" id="jb-account-btn" href="/student-dashboard.html">Dashboard</a>
+      <nav class="aw-nav" aria-label="Main navigation">
+        <a href="/category.html?category=education">Education</a>
+        <a href="/kids" class="is-active">Kids &amp; Events</a>
+        <a href="/institutes.html">Institutes</a>
+        <a href="/contact.html">Contact Us</a>
+      </nav>
+      <div class="aw-nav-actions">
+        <a class="aw-btn-ghost" href="/list-your-event">+ List Event</a>
+        <a class="aw-btn-solid" id="jb-account-btn" href="/student-dashboard.html">Dashboard</a>
+        <button class="aw-burger" id="aw-burger-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
       </div>
+    </div>
+    <div class="aw-mobile-drawer" id="aw-mobile-drawer">
+      <a href="/category.html?category=education">Education</a>
+      <a href="/kids">Kids Hub</a>
+      <a href="/playzone">Playzones</a>
+      <a href="/camps">Seasonal Camps</a>
+      <a href="/birthday-party">Birthday Studio</a>
+      <a href="/institutes.html">Institutes</a>
+      <a href="/blog">Parent Guides</a>
     </div>
   </header>
 
-  <section class="kc-hero">
-      <div class="kc-wrap">
-        <span class="kc-hero-kicker">Ahmedabad Playzones Directory</span>
-        <h1 class="kc-h1">Safe Indoor Playzones &amp; Soft-Play Arenas in Ahmedabad</h1>
-        <p class="kc-lead">Sanitized soft-play zones across Bopal, Prahlad Nagar, Sindhu Bhavan, Satellite, and all 66 Ahmedabad localities.</p>
+  <div class="aw-wrap aw-subnav-wrap">
+    <nav class="aw-subnav" aria-label="Kids and Events sections">
+      <a href="/kids">✦ Kids Hub</a>
+      <a href="/playzone" class="is-active">Playzones</a>
+      <a href="/camps">Seasonal Camps</a>
+      <a href="/birthday-party">Birthday Studio</a>
+      <a href="/blog">Parent Guides</a>
+    </nav>
+  </div>
+
+  <section class="aw-hero">
+    <div class="aw-wrap">
+      <div class="aw-hero-card">
+        <div class="aw-hero-copy">
+          <span class="aw-kicker"><span class="aw-dot"></span> Ahmedabad Playzones Directory</span>
+          <h1 class="aw-h1">Safe indoor playzones &amp; <em>soft-play</em> arenas</h1>
+          <p class="aw-lead">Sanitized padded zones, toddler sensory spaces, climbing frames, and parent viewing cafés across Bopal, Prahlad Nagar, Satellite, and all 66 Ahmedabad localities.</p>
+          <div class="aw-hero-actions">
+            <a href="#aw-pz-directory" class="aw-btn-solid">Browse Verified Venues →</a>
+            <a href="/birthday-party" class="aw-btn-mint">Plan a Playzone Birthday</a>
+          </div>
+          <p style="margin:14px 0 0;font-size:0.78rem;color:var(--aw-muted);">Tap the numbered pins on our miniature arena to explore typical soft-play features. The model is a conceptual illustration, not an actual venue photograph.</p>
+        </div>
+
+        <div class="aw-stage" data-aw-stage>
+          <div class="aw-diorama">
+            <img src="/assets/images/adv-playzone-arena.webp" alt="Conceptual isometric 3D miniature indoor soft-play arena with curved slide, padded crawl tunnel, ball pit, toddler zone, and parent cafe">
+            <button type="button" class="aw-hotspot is-active" data-aw-hotspot style="left:38%;top:50%;" data-title="Curved Soft Slide" data-desc="Gentle padded descent designed for balanced active play and clear parent sightlines." aria-label="Inspect Curved Soft Slide">1</button>
+            <button type="button" class="aw-hotspot" data-aw-hotspot style="left:53%;top:48%;" data-title="Padded Crawl Tunnel" data-desc="Enclosed foam adventure tunnel encouraging gross-motor exploration and spatial confidence." aria-label="Inspect Padded Crawl Tunnel">2</button>
+            <button type="button" class="aw-hotspot" data-aw-hotspot style="left:39%;top:72%;" data-title="Shallow Sensory Ball Pit" data-desc="Low-entry cushioned basin ideal for toddlers and younger kids with soft rounded balls." aria-label="Inspect Ball Pit">3</button>
+            <button type="button" class="aw-hotspot" data-aw-hotspot style="left:71%;top:62%;" data-title="Parent Viewing Café" data-desc="Relaxed seating positioned right beside the play floor so guardians keep easy visual contact." aria-label="Inspect Parent Cafe">4</button>
+            <span class="aw-diorama-caption" style="top:12px;bottom:auto;left:12px;">Conceptual 3D Illustration — Not an Actual Venue</span>
+            <div class="aw-hotspot-card" id="aw-hotspot-card">
+              <h4 id="aw-hotspot-title">Curved Soft Slide</h4>
+              <p id="aw-hotspot-desc">Gentle padded descent designed for balanced active play and clear parent sightlines.</p>
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="aw-wrap">
+    <section class="aw-section" id="aw-pz-directory">
+      <div class="aw-sec-head">
+        <div>
+          <span class="aw-sec-kicker">Moderation-Approved Venues</span>
+          <h2>Verified Ahmedabad Playzones</h2>
+          <p>We only show real, verified playzones — zero placeholder venues or fabricated listings.</p>
+        </div>
+        <span class="aw-count-badge" id="aw-pz-count">Loading…</span>
+      </div>
+
+      <div class="aw-cmd-bar" role="search" aria-label="Filter Ahmedabad playzones">
+        <select id="kc-pz-locality" class="aw-select" aria-label="Filter by Ahmedabad Locality"></select>
+        <label class="aw-switch-chip"><input id="kc-pz-birthday" type="checkbox"><span class="aw-switch-track" aria-hidden="true"></span><span>Birthday Ready Only</span></label>
+        <a class="aw-btn-mint" href="/birthday-party" style="margin-left:auto;">Plan a Playzone Birthday →</a>
+      </div>
+
+      <div id="kc-playzones-grid" class="aw-grid"></div>
     </section>
 
-  <main id="main-content" class="kc-wrap kc-main">
-    
-      <div class="kc-filters">
-        <select id="kc-pz-locality" class="kc-select" aria-label="Filter by Ahmedabad Locality"></select>
-        <label class="kc-chip"><input id="kc-pz-birthday" type="checkbox"> 🎂 Birthday Party Ready Only</label>
-        <a class="kc-btn kc-btn-mint" href="/birthday-party" style="margin-left:auto;">Plan a Playzone Birthday</a>
+    <section class="aw-section aw-reveal">
+      <div class="aw-safety-shell">
+        <div class="aw-safety-head">
+          <div>
+            <span class="aw-kicker" style="background:rgba(255,255,255,0.12);border-color:rgba(82,229,168,0.4);color:var(--aw-mint);">Trust &amp; Operator Standards</span>
+            <h2>Built for calm, confident family visits</h2>
+          </div>
+          <a href="/blog" class="aw-btn-ghost" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.24);">Read Hygiene Checklist →</a>
+        </div>
+        <div class="aw-safety-grid">
+          <article class="aw-safety-card">
+            <div class="aw-safety-medallion" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#52e5a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3z"/><path d="M19 14v7"/><path d="M14 20h7"/></svg>
+            </div>
+            <h3>Controlled Drop-Off &amp; Pickup</h3>
+            <p>Verified bookings issue a unique QR Pickup Pass checked by the playzone team on exit.</p>
+          </article>
+          <article class="aw-safety-card">
+            <div class="aw-safety-medallion" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f7dca0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Parent Hygiene Standards</h3>
+            <p>Review our practical Ahmedabad indoor playzone hygiene checklist before you book.</p>
+            <a class="aw-safety-link" href="/blog">Parent Guides →</a>
+          </article>
+          <article class="aw-safety-card">
+            <div class="aw-safety-medallion" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#cfe9f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Clear Age Suitability</h3>
+            <p>Every venue displays honest age brackets, duration, and real batch availability.</p>
+          </article>
+          <article class="aw-safety-card">
+            <div class="aw-safety-medallion" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#52e5a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 11h6"/><path d="M12 8v6"/></svg>
+            </div>
+            <h3>Operate a Playzone?</h3>
+            <p>List your verified Ahmedabad indoor arena with ONBOARDS to reach local parents.</p>
+            <a class="aw-safety-link" href="/list-your-event">List Event →</a>
+          </article>
+        </div>
       </div>
-      <div id="kc-playzones-grid" class="kc-grid"></div>
-    
+    </section>
   </main>
 
-  <footer class="jb-footer" style="margin:24px auto 0;width:min(1240px,calc(100% - 32px));border-radius:36px;background:var(--jb-forest-950);color:#fff;padding:42px 32px;">
+  <footer class="aw-footer">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
       <div>
         <div style="display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:0.08em;margin-bottom:8px;">
@@ -60,30 +159,23 @@
         </div>
         <p style="margin:0;color:rgba(255,255,255,0.72);font-size:0.88rem;">Verified Education, Kids Playzones, Workshops &amp; Camps across all 66 Ahmedabad localities.</p>
       </div>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.88rem;">
-        <a href="/" style="color:var(--jb-mint);">Education</a>
-        <a href="/kids" style="color:var(--jb-mint);">Kids Hub</a>
-        <a href="/playzone" style="color:var(--jb-mint);">Playzones</a>
-        <a href="/camps" style="color:var(--jb-mint);">Camps</a>
-        <a href="/birthday-party" style="color:var(--jb-mint);">Birthday Party</a>
-        <a href="/faq/parents" style="color:var(--jb-mint);">Parent FAQs</a>
-        <a href="/faq/vendors" style="color:var(--jb-mint);">Vendor FAQs</a>
-        <a href="/cancellation-policy" style="color:var(--jb-mint);">Cancellation Policy</a>
-        <a href="/privacy" style="color:var(--jb-mint);">Privacy</a>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.86rem;">
+        <a href="/">Education</a>
+        <a href="/kids">Kids Hub</a>
+        <a href="/playzone">Playzones</a>
+        <a href="/camps">Camps</a>
+        <a href="/birthday-party">Birthday Party</a>
+        <a href="/faq/parents">Parent FAQs</a>
+        <a href="/faq/vendors">Vendor FAQs</a>
+        <a href="/cancellation-policy">Cancellation Policy</a>
+        <a href="/privacy">Privacy</a>
       </div>
     </div>
   </footer>
 
-  <nav class="jb-dock" aria-label="Primary quick navigation">
-    <a class="jb-dock__mark" href="/" aria-label="ONBOARDS Home">OB</a>
-    <a class="jb-dock__link" href="/">Home</a>
-    <a class="jb-dock__link" href="/kids">Kids</a>
-    <a class="jb-dock__link is-active" href="/playzone">Playzones</a>
-    <a class="jb-dock__link" href="/birthday-party">Birthday</a>
-    <a class="jb-dock__link" href="/list-your-event">List Event</a>
-  </nav>
-
   <script src="/js/kidzcamp-pages.js" defer></script>
-  <script src="/js/onboards-3d-suite.js" defer></script>
+  <script src="/vendor/gsap/gsap.min.js" defer></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="/js/adventure-world.js" defer></script>
 </body>
 </html>

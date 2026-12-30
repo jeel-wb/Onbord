@@ -1,156 +1,529 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Institutes Directory — ONBOARDS Ahmedabad</title>
-<meta name="description" content="Explore verified partner institutes, colleges, schools, and academies across Ahmedabad.">
-<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/onboards-theme.css">
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/css/framer-experience.css">
-<link rel="stylesheet" href="assets/css/premium-refresh.css">
-<link rel="stylesheet" href="assets/css/covilla-master.css">
-
-
-
-<link rel="stylesheet" href="/assets/css/editorial.css">
-<script defer src="/js/editorial.js"></script>
-<link rel="stylesheet" href="assets/css/onboards-2026.css">
-<link rel="stylesheet" href="assets/css/forest-master.css">
-  <link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institutes &amp; Campuses Directory — ONBOARDS Ahmedabad</title>
+  <meta name="description" content="Explore registered partner institutes, colleges, schools, and academic campuses across 66 Ahmedabad localities on ONBOARDS.">
+  <link rel="icon" type="image/png" href="assets/icons/onbord-logo.png">
+  <link rel="stylesheet" href="assets/css/janeb-onboards.css">
+  <link rel="stylesheet" href="/assets/css/final-enhancements.css">
+  <link rel="stylesheet" href="/assets/css/final-refinements.css">
+  <link rel="stylesheet" href="/assets/css/premium-motion.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/assets/css/directory-redesign.css">
+  <link rel="stylesheet" href="/assets/css/onboards-ui-polish.css">
 </head>
-<body>
-<a class="skip" href="#main-content">Skip to main content</a>
+<body class="jb-body dir-body">
+  <a class="dir-skip" href="#main-content">Skip to main content</a>
 
-<header class="bms-header" id="bms-header">
-  <div class="wrap bms-header__top">
-    <a class="bms-brand" href="index.html">
-      <img src="assets/icons/onbord-logo.png" alt="ONBOARDS Official Logo" width="52" height="36">
-      <span class="wordmark">ONBOARDS</span>
-    </a>
-    <form class="bms-search" id="bms-search-form" role="search">
-      <svg class="bms-search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="search" id="bms-search-input" placeholder="Search Tuitions, Courses, Institutes, or Localities..." autocomplete="off">
-      <div class="bms-suggestions" id="bms-search-suggestions" hidden></div>
-    </form>
-    <div class="bms-header__right">
-      <button type="button" class="bms-loc-btn" id="bms-locality-btn" aria-label="Select Ahmedabad locality">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span id="bms-locality-label">Ahmedabad (All 66)</span>
-        <span aria-hidden="true">&#9662;</span>
-      </button>
-      <div id="bms-header-auth" class="bms-header__auth">
-        <a href="account-type.html" class="ob-account-icon-btn" aria-label="Sign In or Register" title="Sign In / Register"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+  <!-- Approved ONBOARDS Single-Row Sticky Header -->
+  <header class="jb-topbar" id="bms-header">
+    <div class="jb-topbar__inner">
+      <a class="jb-brand" href="index.html" aria-label="ONBOARDS Home">
+        <img src="assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+        <span>ONBOARDS</span>
+      </a>
+
+      <nav class="ob-nav-center" aria-label="Primary navigation">
+        <div class="ob-nav-item" data-dropdown>
+          <button class="ob-nav-trigger" type="button" aria-expanded="false" data-nav-key="education">
+            Education
+            <svg class="ob-nav-trigger__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="ob-nav-panel" role="region" aria-label="Education menu">
+            <div class="ob-nav-panel__grid">
+              <a class="ob-nav-card" href="category.html?category=education">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-tuitions.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">All Education</span><span class="ob-nav-card__sub">Tuitions, skill courses &amp; coaching</span></span>
+              </a>
+              <a class="ob-nav-card" href="institutes.html">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/dir-hero-institutes.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Institutes Directory</span><span class="ob-nav-card__sub">Verified academies across 66 areas</span></span>
+              </a>
+              <a class="ob-nav-card" href="category.html?category=events">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/forest-events-workshop.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Workshops &amp; Events</span><span class="ob-nav-card__sub">Libraries, seminars &amp; hackathons</span></span>
+              </a>
+              <a class="ob-nav-card" href="institute-register.html">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/forest-education-studio.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">List Institute / Event</span><span class="ob-nav-card__sub">Partner portal for Ahmedabad hosts</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-nav-item" data-dropdown>
+          <button class="ob-nav-trigger ob-nav-link--kids" type="button" aria-expanded="false" data-nav-key="events">
+            Kids &amp; Events
+            <svg class="ob-nav-trigger__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="ob-nav-panel" role="region" aria-label="Kids and Events menu">
+            <div class="ob-nav-panel__grid">
+              <a class="ob-nav-card" href="/kids">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/age-curious-minds.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Kids Hub</span><span class="ob-nav-card__sub">5 age groups with QR pickup safety</span></span>
+              </a>
+              <a class="ob-nav-card" href="/playzone">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-playzones.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Playzones</span><span class="ob-nav-card__sub">Sanitized indoor soft-play arenas</span></span>
+              </a>
+              <a class="ob-nav-card" href="/birthday-party">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/age-play-learn.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Birthday Parties</span><span class="ob-nav-card__sub">Curated Ahmedabad venue packages</span></span>
+              </a>
+              <a class="ob-nav-card" href="/camps">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-maker-labs.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Weekend Camps</span><span class="ob-nav-card__sub">STEM, robotics &amp; holiday clubs</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a class="ob-nav-link is-current" href="institutes.html" data-nav-key="institutes">Institutes</a>
+        <a class="ob-nav-link" href="contact.html" data-nav-key="contact">Contact Us</a>
+      </nav>
+
+      <div class="ob-nav-right">
+        <a class="ob-nav-cta-list" href="institute-register.html">+ List Institute / Event</a>
+        <a class="ob-nav-signin" id="jb-account-btn" href="account-type.html">Sign In</a>
+        <button class="ob-nav-burger" id="ob-nav-burger" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
-  </div>
-  <nav class="bms-subnav" aria-label="Categories & Quick Links">
-    <div class="wrap bms-subnav__inner">
-      <div class="bms-subnav__links">
-        <a class="ob-subnav-pill" href="category.html?id=course"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg><span>Courses</span></a>
-        <a class="ob-subnav-pill" href="category.html?id=event"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Events</span></a>
-        <a class="ob-subnav-pill" href="institutes.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><span>Institutes Directory</span></a>
-        <a class="ob-subnav-pill" href="index.html#localities-section"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Localities</span></a>
-      </div>
-      <div class="bms-subnav__links bms-subnav__links--meta">
-        <a class="ob-subnav-pill ob-subnav-pill--cta" href="institute-register.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>List Your Institute</span></a>
-        <a class="ob-subnav-pill" href="about.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a>
-        <a class="ob-subnav-pill" href="contact.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Support</span></a>
-      </div>
-    </div>
-  </nav>
-</header>
+  </header>
 
-<main id="main-content">
-  <div class="wrap" style="padding-block:36px 72px;">
-    <div class="cat-banner">
-      <div>
-        <p class="label">Ahmedabad Partner &amp; Campus Network</p>
-        <h1 class="wide">Institutes &amp; Campuses Directory</h1>
-        <p style="color:var(--text-secondary);margin-top:6px;">Browse registered partner institutes and academic campuses across Ahmedabad.</p>
+  <!-- Mobile Navigation Drawer -->
+  <div class="ob-drawer-backdrop" id="ob-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="ob-drawer" id="ob-mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="ob-drawer__head">
+      <a class="jb-brand" href="index.html">
+        <img src="assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+        <span>ONBOARDS</span>
+      </a>
+      <button class="ob-drawer__close" id="ob-drawer-close" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <span class="ob-drawer__group-title">Education &amp; Institutes</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link" href="category.html?category=education">Education <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="institutes.html">Institutes <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="category.html?category=events">Events &amp; Workshops <span>&rarr;</span></a>
+    </div>
+    <span class="ob-drawer__group-title">ONBOARDS Kids</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link ob-drawer__link--accent" href="/kids">Kids &amp; Events Hub <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/playzone">Playzones <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/birthday-party">Birthday Parties <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/camps">Weekend Camps <span>&rarr;</span></a>
+    </div>
+    <span class="ob-drawer__group-title">Support &amp; Partners</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link" href="contact.html">Contact Us <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="institute-register.html">+ List Institute / Event <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="account-type.html">Sign In <span>&rarr;</span></a>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- Architectural Campus Discovery Hero -->
+    <section class="dir-hero" aria-label="Institutes and Campuses overview">
+      <div class="dir-wrap">
+        <div class="dir-hero-card">
+          <div class="dir-hero__content">
+            <div class="dir-kicker-row">
+              <span class="dir-kicker"><span class="dir-kicker__dot" aria-hidden="true"></span>Ahmedabad Partner &amp; Campus Network</span>
+              <span class="dir-count-pill" id="inst-total-pill">Loading...</span>
+            </div>
+            <h1 class="dir-hero__title">Institutes &amp; <em>Campuses</em> Directory</h1>
+            <p class="dir-hero__desc">Discover registered partner institutes, colleges, design schools, and academic academies across Ahmedabad neighbourhoods with direct campus profiles.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px;">
+              <a href="institute-register.html" class="dir-btn-primary">Register Your Institute <span aria-hidden="true">&rarr;</span></a>
+              <button type="button" class="dir-btn-soft" id="inst-toggle-map-hero">Explore Campus Map</button>
+            </div>
+          </div>
+
+          <div class="dir-hero__visual">
+            <div class="dir-hero-frame">
+              <img src="assets/images/dir-hero-institutes.webp" alt="Illustrative sunlit Ahmedabad university courtyard architecture">
+              <div class="dir-hero-caption">
+                <span>Navrangpura &middot; Paldi &middot; Vastrapur &middot; Gota &middot; Maninagar</span>
+                <span class="dir-hero-caption__tag">Illustrative Architecture</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <a href="institute-register.html" class="btn btn-sm">Register Your Institute &rarr;</a>
-    </div>
-
-    <div class="cat-filters-bar" style="margin-bottom:24px;">
-      <input type="search" id="inst-dir-q" placeholder="Filter institutes by name or area..." style="min-width:240px;flex:1;">
-      <select id="inst-dir-loc"><option value="">All Ahmedabad Localities</option></select>
-    </div>
-
-    <section id="inst-partners-section" style="margin-bottom:36px;" hidden>
-      <h2 style="font:700 1.25rem/1.3 var(--display);margin-bottom:14px;">Registered Partner Institutes</h2>
-      <div class="listings-grid" id="inst-partners-grid"></div>
     </section>
 
-    <section>
-      <h2 style="font:700 1.25rem/1.3 var(--display);margin-bottom:14px;">Academic Campuses &amp; Institutions</h2>
-      <div class="listings-grid" id="inst-campuses-grid"></div>
+    <!-- Controls + Spatial Map + Campus Cards -->
+    <section class="dir-workspace">
+      <div class="dir-wrap">
+        <div class="inst-controls-bar">
+          <div class="dir-search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="inst-dir-q" class="dir-filter-input" placeholder="Search institutes by name, stream, or locality..." aria-label="Search institutes">
+          </div>
+
+          <select id="inst-dir-loc" class="dir-filter-select" aria-label="Filter by Ahmedabad locality">
+            <option value="">All 66 Ahmedabad Localities</option>
+          </select>
+
+          <div class="dir-active-chips" id="inst-active-chips"></div>
+
+          <div class="dir-view-toggle" role="group" aria-label="Directory display mode" style="margin-left:auto;">
+            <button type="button" class="dir-view-btn is-active" data-inst-view="grid" aria-pressed="true">Cards</button>
+            <button type="button" class="dir-view-btn" data-inst-view="map" aria-pressed="false">Map + List</button>
+          </div>
+        </div>
+
+        <!-- Interactive Campus Map View (MapLibre GL + OpenFreeMap) -->
+        <div class="inst-map-shell" id="inst-map-shell" hidden>
+          <div class="inst-map-canvas-wrap">
+            <div id="inst-campus-map" aria-label="Interactive Ahmedabad Institutes Map"></div>
+          </div>
+          <div class="inst-map-sidebar" id="inst-map-sidebar" aria-label="Campuses on map"></div>
+        </div>
+
+        <!-- Registered Partner Institutes -->
+        <section id="inst-partners-section" hidden>
+          <div class="inst-section-head">
+            <div>
+              <h2>Registered Partner Institutes</h2>
+              <p>Active host organizations registered directly on ONBOARDS Ahmedabad.</p>
+            </div>
+          </div>
+          <div class="inst-grid" id="inst-partners-grid"></div>
+        </section>
+
+        <!-- Academic Campuses & Institutions -->
+        <section>
+          <div class="inst-section-head">
+            <div>
+              <h2>Academic Campuses &amp; Institutions</h2>
+              <p>Sample &amp; directory campus profiles across Ahmedabad study corridors (illustrative architecture where verified photos are pending).</p>
+            </div>
+          </div>
+          <div class="inst-grid" id="inst-campuses-grid" aria-live="polite"></div>
+
+          <div id="inst-error" class="dir-state-box" hidden style="margin-top:20px;">
+            <h3>Unable to load institutes</h3>
+            <p>Please check your connection and try again.</p>
+            <button type="button" class="dir-btn-primary" id="inst-retry-btn">Retry</button>
+          </div>
+
+          <div id="inst-empty" class="dir-state-box" hidden style="margin-top:20px;">
+            <h3>No matching institutes found</h3>
+            <p>Try clearing your search keyword or switching to All Ahmedabad Localities.</p>
+            <button type="button" class="dir-btn-primary" id="inst-reset-btn">Show All Campuses</button>
+          </div>
+        </section>
+      </div>
     </section>
-  </div>
-</main>
+  </main>
 
-<script defer src="js/api.js"></script>
-<script defer src="js/components.js"></script>
-<script>
-document.addEventListener('DOMContentLoaded', async function () {
-  const esc = (s) => window.ONBORDS_UI.esc(s);
-  const qEl = document.getElementById('inst-dir-q');
-  const locEl = document.getElementById('inst-dir-loc');
+  <footer class="dir-footer">
+    <div class="dir-wrap dir-footer__inner">
+      <span>&copy; 2026 ONBOARDS Ahmedabad &mdash; Hyper-Local Education &amp; Events</span>
+      <div class="dir-footer__links">
+        <a href="index.html">Home</a>
+        <a href="category.html?category=education">Education</a>
+        <a href="institutes.html">Institutes</a>
+        <a href="category.html?category=events">Events</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </footer>
 
-  const locRes = await window.ONBORDS_API.get('/api/localities');
-  (locRes.localities || []).forEach((l) => {
-    const o = document.createElement('option');
-    o.value = l.id;
-    o.textContent = l.name;
-    locEl.appendChild(o);
-  });
+  <script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script defer src="js/api.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/directory-enhancements.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', async function () {
+    const DIR = window.ONBOARDS_DIR;
+    const esc = (s) => DIR.esc(s);
+    DIR.initHeader('institutes');
 
-  async function load() {
-    const qs = new URLSearchParams();
-    if (qEl.value.trim()) qs.set('q', qEl.value.trim());
-    if (locEl.value) qs.set('locality', locEl.value);
-    const res = await window.ONBORDS_API.get('/api/institutes?' + qs.toString());
-
-    const partners = res.partnerProfiles || [];
+    const qEl = document.getElementById('inst-dir-q');
+    const locEl = document.getElementById('inst-dir-loc');
+    const chipsEl = document.getElementById('inst-active-chips');
+    const totalPill = document.getElementById('inst-total-pill');
     const pSec = document.getElementById('inst-partners-section');
     const pGrid = document.getElementById('inst-partners-grid');
-    if (partners.length) {
-      pSec.hidden = false;
-      pGrid.innerHTML = partners.map((p) =>
-        '<article class="listing-card"><div class="bms-card__body">' +
-          '<div class="bms-card__topmeta"><span class="bms-card__loc">' + esc(p.locality || 'Ahmedabad') + '</span>' +
-          '<span class="listing-badge--demo ' + (p.is_verified ? 'is-verified' : '') + '">' + (p.is_verified ? 'Verified Partner' : 'Registered Partner') + '</span></div>' +
-          '<h3 class="bms-card__title">' + esc(p.institute_name) + '</h3>' +
-          '<p class="bms-card__desc">' + esc(p.address || 'Ahmedabad, Gujarat') + '</p>' +
-          '<div class="bms-card__foot"><span class="bms-card__price">' + (p.listing_count || 0) + ' Active Program(s)</span>' +
-          '<a class="btn btn-sm bms-card__cta" href="institute-details.html?id=partner-' + encodeURIComponent(p.user_id) + '">View Profile &rarr;</a></div>' +
-        '</div></article>'
+    const cGrid = document.getElementById('inst-campuses-grid');
+    const emptyEl = document.getElementById('inst-empty');
+    const errorEl = document.getElementById('inst-error');
+    const mapShell = document.getElementById('inst-map-shell');
+    const mapSidebar = document.getElementById('inst-map-sidebar');
+
+    const COORDS = {
+      navrangpura: [72.5597, 23.0365],
+      paldi: [72.5612, 23.0128],
+      vastrapur: [72.5293, 23.0350],
+      gota: [72.5416, 23.1023],
+      maninagar: [72.6012, 22.9962],
+      satellite: [72.5177, 23.0268],
+      bopal: [72.4633, 23.0338],
+      'cg-road': [72.5602, 23.0285],
+      'sg-highway': [72.5078, 23.0468],
+      bodakdev: [72.5082, 23.0387],
+      thaltej: [72.5015, 23.0504],
+      prahladnagar: [72.5067, 23.0125],
+      'science-city': [72.4958, 23.0762],
+      chandkheda: [72.5872, 23.1116],
+      nikol: [72.6656, 23.0439],
+      naranpura: [72.5568, 23.0566]
+    };
+
+    let locList = [];
+    let currentView = 'grid';
+    let lastCampuses = [];
+    let lastPartners = [];
+    let mapInstance = null;
+    let mapMarkers = [];
+
+    try {
+      const locRes = await window.ONBORDS_API.get('/api/localities');
+      locList = locRes.localities || [];
+      locList.forEach((l) => {
+        const o = document.createElement('option');
+        o.value = l.id;
+        o.textContent = l.name + (l.zone ? ' (' + l.zone + ')' : '');
+        locEl.appendChild(o);
+      });
+    } catch (_e) {}
+
+    function renderChips() {
+      const chips = [];
+      if (qEl.value.trim()) chips.push({ key: 'q', label: '"' + qEl.value.trim() + '"' });
+      if (locEl.value) {
+        const found = locList.find((l) => l.id === locEl.value);
+        chips.push({ key: 'loc', label: 'Area: ' + (found ? found.name : locEl.value) });
+      }
+      chipsEl.innerHTML = chips.map((c) =>
+        '<button type="button" class="dir-chip" data-inst-rm="' + c.key + '">' +
+          esc(c.label) + ' <span class="dir-chip__x" aria-hidden="true">&times;</span>' +
+        '</button>'
       ).join('');
-    } else {
-      pSec.hidden = true;
     }
 
-    const campuses = res.institutes || [];
-    document.getElementById('inst-campuses-grid').innerHTML = campuses.length
-      ? campuses.map((c) => window.ONBORDS_UI.renderListingCard(c)).join('')
-      : '<p style="color:var(--text-secondary);">No matching campuses found.</p>';
-  }
+    function coordsFor(locIdOrName) {
+      const key = String(locIdOrName || '').toLowerCase().trim().replace(/\s+/g, '-');
+      return COORDS[key] || [72.5714, 23.0225];
+    }
 
-  qEl.addEventListener('input', load);
-  locEl.addEventListener('change', load);
-  load();
-});
-</script>
-<script defer src="js/chatbot.js"></script>
-<script defer src="/vendor/gsap/gsap.min.js"></script>
-<script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
-<script defer src="/js/motion-system.js"></script>
-<script defer src="js/framer-experience.js"></script>
-<script src="js/covilla-motion.js" defer></script>
-<script defer src="js/privacy-analytics.js"></script>
-  <script src="js/smooth-transitions.js" defer></script>
-  <script src="/js/onboards-3d-suite.js" defer></script>
+    function initOrUpdateMap() {
+      const allMapPoints = [
+        ...lastPartners.map((p) => ({
+          id: 'partner-' + p.user_id,
+          name: p.institute_name,
+          locality: p.locality || 'Ahmedabad',
+          sub: (p.listing_count || 0) + ' Active Program(s)',
+          href: 'institute-details.html?id=partner-' + encodeURIComponent(p.user_id),
+          coords: coordsFor(p.locality)
+        })),
+        ...lastCampuses.map((c) => ({
+          id: c.id,
+          name: c.name,
+          locality: c.locality_name || 'Ahmedabad',
+          sub: (c.price_label || 'View Campus').replace(/\s*\(Sample\)/i, ''),
+          href: 'listing-details.html?id=' + encodeURIComponent(c.id),
+          coords: coordsFor(c.locality_id || c.locality_name)
+        }))
+      ];
+
+      mapSidebar.innerHTML = allMapPoints.length
+        ? allMapPoints.map((pt, idx) =>
+            '<button type="button" class="inst-map-item ' + (idx === 0 ? 'is-selected' : '') + '" data-map-idx="' + idx + '">' +
+              '<div class="inst-map-item__loc">' + esc(pt.locality) + '</div>' +
+              '<div class="inst-map-item__title">' + esc(pt.name) + '</div>' +
+              '<div class="inst-map-item__foot"><span>' + esc(pt.sub) + '</span><a href="' + pt.href + '" style="color:#235347;font-weight:700;text-decoration:none;">Open &rarr;</a></div>' +
+            '</button>'
+          ).join('')
+        : '<p style="color:var(--dir-muted);padding:12px;">No campuses match the active filters.</p>';
+
+      if (typeof window.maplibregl === 'undefined') {
+        const container = document.getElementById('inst-campus-map');
+        if (container && !container.dataset.fallback) {
+          container.dataset.fallback = '1';
+          container.innerHTML = '<div style="padding:36px;text-align:center;color:#163832;"><strong>Ahmedabad Campus Map</strong><p style="margin-top:8px;color:#516662;">Interactive vector map tiles load automatically when online. Select any campus from the list on the right to inspect its profile.</p></div>';
+        }
+        return;
+      }
+
+      if (!mapInstance) {
+        mapInstance = new window.maplibregl.Map({
+          container: 'inst-campus-map',
+          style: 'https://tiles.openfreemap.org/styles/positron',
+          center: [72.5597, 23.035],
+          zoom: 11.4,
+          pitch: 32,
+          attributionControl: true
+        });
+        mapInstance.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        mapInstance.on('error', () => {
+          if (mapInstance && !mapInstance._rasterFallback) {
+            mapInstance._rasterFallback = true;
+            mapInstance.setStyle({
+              version: 8,
+              sources: {
+                carto: {
+                  type: 'raster',
+                  tiles: ['https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png'],
+                  tileSize: 256
+                }
+              },
+              layers: [{ id: 'carto-layer', type: 'raster', source: 'carto' }]
+            });
+          }
+        });
+      }
+
+      mapMarkers.forEach((m) => m.remove());
+      mapMarkers = [];
+
+      allMapPoints.forEach((pt, idx) => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'inst-map-pin' + (idx === 0 ? ' is-active' : '');
+        el.setAttribute('aria-label', pt.name + ' in ' + pt.locality);
+        el.innerHTML = '<span>' + (idx + 1) + '</span>';
+        el.addEventListener('click', () => focusPoint(idx, allMapPoints));
+        const marker = new window.maplibregl.Marker({ element: el }).setLngLat(pt.coords).addTo(mapInstance);
+        mapMarkers.push(marker);
+      });
+
+      mapSidebar.querySelectorAll('[data-map-idx]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          focusPoint(Number(btn.getAttribute('data-map-idx')), allMapPoints);
+        });
+      });
+
+      setTimeout(() => { if (mapInstance) mapInstance.resize(); }, 80);
+    }
+
+    function focusPoint(idx, pts) {
+      const pt = pts[idx];
+      if (!pt) return;
+      mapSidebar.querySelectorAll('[data-map-idx]').forEach((b, i) => b.classList.toggle('is-selected', i === idx));
+      mapMarkers.forEach((m, i) => m.getElement().classList.toggle('is-active', i === idx));
+      if (mapInstance) {
+        mapInstance.flyTo({ center: pt.coords, zoom: 13.4, duration: 700 });
+      }
+    }
+
+    async function load() {
+      renderChips();
+      errorEl.hidden = true;
+      emptyEl.hidden = true;
+      cGrid.innerHTML = DIR.renderSkeletons(6);
+
+      const qs = new URLSearchParams();
+      if (qEl.value.trim()) qs.set('q', qEl.value.trim());
+      if (locEl.value) qs.set('locality', locEl.value);
+
+      try {
+        const res = await window.ONBORDS_API.get('/api/institutes?' + qs.toString());
+        const partners = res.partnerProfiles || [];
+        const campuses = res.institutes || [];
+        lastPartners = partners;
+        lastCampuses = campuses;
+
+        const total = partners.length + campuses.length;
+        totalPill.textContent = total + (total === 1 ? ' Campus / Partner' : ' Campuses & Partners');
+
+        if (partners.length) {
+          pSec.hidden = false;
+          pGrid.innerHTML = partners.map((p) =>
+            '<article class="inst-partner-card">' +
+              '<div class="dir-card__meta">' +
+                '<span class="dir-card__loc"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' + esc(p.locality || 'Ahmedabad') + '</span>' +
+                '<span class="dir-badge ' + (p.is_verified ? 'dir-badge--verified' : 'dir-badge--sample') + '">' + (p.is_verified ? 'Verified Partner' : 'Registered Partner') + '</span>' +
+              '</div>' +
+              '<h3 class="dir-card__title" style="margin-top:4px;">' + esc(p.institute_name) + '</h3>' +
+              '<p class="dir-card__desc">' + esc(p.address || 'Ahmedabad, Gujarat') + '</p>' +
+              '<div class="dir-card__foot">' +
+                '<div class="dir-card__price-wrap"><span class="dir-card__price-label">Programs</span><span class="dir-card__price">' + (p.listing_count || 0) + ' Active Listing(s)</span></div>' +
+                '<a class="dir-card__cta" href="institute-details.html?id=partner-' + encodeURIComponent(p.user_id) + '">View Profile &rarr;</a>' +
+              '</div>' +
+            '</article>'
+          ).join('');
+        } else {
+          pSec.hidden = true;
+        }
+
+        if (!campuses.length && !partners.length) {
+          cGrid.innerHTML = '';
+          emptyEl.hidden = false;
+        } else if (!campuses.length) {
+          cGrid.innerHTML = '<p style="color:var(--dir-muted);">No academic campus profiles match this filter.</p>';
+        } else {
+          const usedImgs = new Set();
+          cGrid.innerHTML = campuses.map((c, idx) => DIR.renderPremiumCard(c, idx, usedImgs)).join('');
+          DIR.observeReveals(cGrid);
+        }
+
+        if (currentView === 'map') {
+          initOrUpdateMap();
+        }
+      } catch (err) {
+        console.error(err);
+        cGrid.innerHTML = '';
+        errorEl.hidden = false;
+        totalPill.textContent = 'Unavailable';
+      }
+    }
+
+    function setView(view) {
+      currentView = view;
+      document.querySelectorAll('[data-inst-view]').forEach((b) => {
+        const active = b.getAttribute('data-inst-view') === view;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      mapShell.hidden = view !== 'map';
+      if (view === 'map') initOrUpdateMap();
+    }
+
+    document.querySelectorAll('[data-inst-view]').forEach((btn) => {
+      btn.addEventListener('click', () => setView(btn.getAttribute('data-inst-view')));
+    });
+
+    document.getElementById('inst-toggle-map-hero')?.addEventListener('click', () => {
+      setView(currentView === 'map' ? 'grid' : 'map');
+      mapShell.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    chipsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-inst-rm]');
+      if (!btn) return;
+      const k = btn.getAttribute('data-inst-rm');
+      if (k === 'q') qEl.value = '';
+      if (k === 'loc') locEl.value = '';
+      load();
+    });
+
+    document.getElementById('inst-reset-btn')?.addEventListener('click', () => {
+      qEl.value = '';
+      locEl.value = '';
+      load();
+    });
+    document.getElementById('inst-retry-btn')?.addEventListener('click', load);
+
+    let qTimer = null;
+    qEl.addEventListener('input', () => {
+      clearTimeout(qTimer);
+      qTimer = setTimeout(load, 200);
+    });
+    locEl.addEventListener('change', load);
+
+    load();
+  });
+  </script>
+  <script defer src="js/chatbot.js"></script>
+  <script defer src="js/privacy-analytics.js"></script>
+  <script src="/js/onboards-ui-polish.js" defer></script>
 </body>
 </html>

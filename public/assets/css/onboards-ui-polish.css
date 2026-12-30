@@ -1,0 +1,559 @@
+/* ONBOARDS Website-Wide UI Consistency & Interactive Motion Polish */
+
+/* ---------- 1. UNIVERSAL CUSTOM DROPDOWN (matches Screenshot 173152.png) ---------- */
+.ob-dd {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  min-width: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.ob-dd-native {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+
+.ob-dd-btn {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid rgba(5, 31, 32, 0.14);
+  color: #051f20;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ob-dd-btn:hover {
+  border-color: rgba(11, 59, 44, 0.38);
+  background: #fbfffc;
+}
+
+.ob-dd.is-open .ob-dd-btn,
+.ob-dd-btn:focus-visible {
+  outline: none;
+  border-color: #0b3b2c;
+  box-shadow: 0 0 0 3px rgba(19, 138, 99, 0.15);
+}
+
+.ob-dd-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ob-dd-chev {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: #0b3b2c;
+  transition: transform 0.22s cubic-bezier(.22,1,.36,1);
+}
+
+.ob-dd.is-open .ob-dd-chev {
+  transform: rotate(180deg);
+}
+
+.ob-dd-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: max(100%, 220px);
+  max-width: min(320px, 90vw);
+  background: #ffffff;
+  border: 1px solid rgba(5, 31, 32, 0.09);
+  border-radius: 22px;
+  padding: 8px;
+  box-shadow: 0 22px 52px rgba(5, 31, 32, 0.16), 0 4px 12px rgba(5, 31, 32, 0.06);
+  z-index: 9500;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top center;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(.22,1,.36,1), visibility 0.18s;
+  pointer-events: none;
+}
+
+.ob-dd.is-open .ob-dd-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ob-dd.is-align-right .ob-dd-menu {
+  left: auto;
+  right: 0;
+}
+
+.ob-dd-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px;
+  max-height: 276px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Thin rounded scrollbar matching Screenshot 173152.png */
+.ob-dd-list::-webkit-scrollbar {
+  width: 6px;
+}
+.ob-dd-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ob-dd-list::-webkit-scrollbar-thumb {
+  background: rgba(5, 31, 32, 0.26);
+  border-radius: 999px;
+}
+.ob-dd-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(5, 31, 32, 0.42);
+}
+
+.ob-dd-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #102a27;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.ob-dd-opt:hover,
+.ob-dd-opt.is-focused {
+  background: #f2f9f5;
+  color: #051f20;
+}
+
+.ob-dd-opt.is-selected {
+  background: #eaf7f0;
+  color: #051f20;
+  font-weight: 800;
+}
+
+.ob-dd-check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: #0b3b2c;
+  opacity: 0;
+}
+
+.ob-dd-opt.is-selected .ob-dd-check {
+  opacity: 1;
+}
+
+/* Compact inline dropdown inside search bars / toolbars */
+.ob-dd--compact {
+  width: auto;
+  min-width: 158px;
+}
+
+/* ---------- 2. SMART DISCOVERY SWITCHBOARD GLOW (173259.jpg) ---------- */
+.ob-sw-glow-host {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(199, 242, 220, 0.25);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ob-sw-glow-host::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: radial-gradient(360px circle at var(--mx, 72%) var(--my, 45%), rgba(105, 240, 174, 0.22), transparent 62%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  z-index: 0;
+}
+
+.ob-sw-glow-host:hover::before,
+.ob-sw-glow-host:focus-within::before {
+  opacity: 1;
+}
+
+.ob-sw-glow-host > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 3. PREMIUM 3D DISCOVERY CARDS (173306.jpg) ---------- */
+.ob-elo-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease !important;
+  will-change: transform;
+}
+
+.ob-elo-card::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: radial-gradient(290px circle at var(--mx, 50%) var(--my, 35%), rgba(72, 219, 151, 0.28), transparent 65%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.ob-elo-card:hover::after {
+  opacity: 1;
+}
+
+.ob-elo-card > * {
+  z-index: 1;
+}
+.ob-elo-card__in {
+  position: absolute;
+  inset: 0;
+}
+
+.ob-elo-card img {
+  transition: transform 0.45s cubic-bezier(.22,1,.36,1);
+}
+
+.ob-elo-card:hover img {
+  transform: translateY(-4px) scale(1.035);
+}
+
+/* ---------- 4. INTERACTIVE EMAIL FIELD (173314.png) ---------- */
+.jb-contact-pill,
+.ob-email-pill-glow {
+  position: relative;
+  padding: 4px !important;
+  border-radius: 999px !important;
+  background: linear-gradient(120deg, #b8ead0 0%, #37b37e 38%, #d7f7e6 58%, #0b3b2c 100%) !important;
+  background-size: 220% 220% !important;
+  transition: box-shadow 0.3s ease, transform 0.25s ease !important;
+  animation: obEmailSheen 7s ease-in-out infinite;
+}
+
+@keyframes obEmailSheen {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.jb-contact-pill:hover,
+.jb-contact-pill:focus-within,
+.ob-email-pill-glow:hover,
+.ob-email-pill-glow:focus-within {
+  box-shadow: 0 0 0 4px rgba(55, 179, 126, 0.16), 0 16px 38px rgba(11, 59, 44, 0.18) !important;
+  transform: translateY(-1px);
+}
+
+.jb-contact-pill input[type="email"] {
+  background: #ffffff !important;
+  border-radius: 999px !important;
+  color: #051f20 !important;
+}
+
+.jb-contact-pill button[type="submit"],
+.jb-contact-pill__btn {
+  transition: box-shadow 0.25s ease, transform 0.2s ease !important;
+}
+
+.jb-contact-pill:focus-within button[type="submit"],
+.jb-contact-pill button[type="submit"]:hover {
+  box-shadow: 0 0 0 5px rgba(55, 179, 126, 0.22), 0 8px 18px rgba(11, 59, 44, 0.22) !important;
+  transform: scale(1.05);
+}
+
+/* ---------- 5. MAPLIBRE CLUSTER & MARKER GLOW (173247.jpg) ---------- */
+.ob-ml-marker {
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.ob-ml-marker:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 22px rgba(11, 59, 44, 0.28), 0 0 0 4px rgba(55, 179, 126, 0.22) !important;
+  z-index: 20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jb-contact-pill,
+  .ob-email-pill-glow {
+    animation: none !important;
+  }
+  .ob-dd-menu,
+  .ob-dd-chev,
+  .ob-elo-card,
+  .ob-elo-card img {
+    transition: none !important;
+  }
+}
+
+
+/* ---------- 5. GLOBAL "Ask ONBOARDS" AI CHATBOT (FOREST-GREEN / MINT) ---------- */
+.onbord-chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 220;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+.onbord-chat__fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 238, 209, 0.28);
+  cursor: pointer;
+  background: linear-gradient(135deg, #051f20 0%, #14453d 100%);
+  color: #ffffff;
+  font: 700 0.84rem/1 "Plus Jakarta Sans", system-ui, sans-serif;
+  box-shadow: 0 12px 28px rgba(5, 31, 32, 0.28);
+  transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
+}
+.onbord-chat__fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(5, 31, 32, 0.36);
+}
+.onbord-chat__fab-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  color: #051f20;
+  font: 800 0.68rem/1 "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+}
+.onbord-chat__panel {
+  position: fixed;
+  right: 20px;
+  bottom: 76px;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(540px, calc(100svh - 104px));
+  background: #ffffff;
+  border: 1px solid rgba(5, 31, 32, 0.14);
+  border-radius: 22px;
+  box-shadow: 0 24px 56px rgba(5, 31, 32, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 221;
+}
+.onbord-chat__panel[hidden] { display: none !important; }
+.onbord-chat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: linear-gradient(135deg, #051f20 0%, #14453d 100%);
+  color: #ffffff;
+}
+.onbord-chat__head strong { display: block; font: 700 0.95rem/1.2 "Plus Jakarta Sans", sans-serif; }
+.onbord-chat__head span { display: block; font-size: 0.72rem; opacity: 0.86; margin-top: 2px; }
+.onbord-chat__head-actions { display: flex; align-items: center; gap: 8px; }
+.onbord-chat__langs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.onbord-chat__langs button {
+  padding: 4px 7px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font: 700 0.66rem/1 "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+  opacity: 0.85;
+}
+.onbord-chat__langs button.is-active {
+  background: #ffffff;
+  color: #051f20;
+  opacity: 1;
+}
+.onbord-chat__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+.onbord-chat__messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  background: #f6fbf8;
+}
+.onbord-chat__msg {
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  max-width: 92%;
+}
+.onbord-chat__msg--bot {
+  background: #ffffff;
+  border: 1px solid rgba(5, 31, 32, 0.10);
+  color: #0a2422;
+  justify-self: start;
+}
+.onbord-chat__msg--user {
+  background: #051f20;
+  color: #ffffff;
+  justify-self: end;
+}
+.onbord-chat__results { display: grid; gap: 8px; margin-top: 8px; }
+.onbord-chat__card {
+  background: #f1f8f4;
+  border: 1px solid rgba(5, 31, 32, 0.08);
+  border-radius: 12px;
+  padding: 9px 11px;
+  display: grid;
+  gap: 4px;
+}
+.onbord-chat__card strong { font-size: 0.82rem; color: #051f20; }
+.onbord-chat__card span { font-size: 0.73rem; color: #4b635e; }
+.onbord-chat__card-btn {
+  justify-self: start;
+  margin-top: 2px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 0;
+  background: #051f20;
+  color: #ffffff;
+  font: 700 0.72rem/1.2 "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+}
+.onbord-chat__actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.onbord-chat__action-link {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 31, 32, 0.16);
+  background: #ffffff;
+  color: #14453d;
+  font: 700 0.72rem/1.2 "Plus Jakarta Sans", sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.onbord-chat__prompts-bar {
+  padding: 6px 12px 0;
+  background: #ffffff;
+  border-top: 1px solid rgba(5, 31, 32, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.onbord-chat__prompts-btn {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  cursor: pointer;
+  font: 700 0.72rem/1.2 "Plus Jakarta Sans", sans-serif;
+  color: #14453d;
+}
+.onbord-chat__chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  border-top: 1px solid rgba(5, 31, 32, 0.06);
+  background: #ffffff;
+  scrollbar-width: none;
+}
+.onbord-chat__chips.is-expanded {
+  flex-wrap: wrap;
+  max-height: 150px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.onbord-chat__chip {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 31, 32, 0.14);
+  background: #f4fbf7;
+  color: #0a2422;
+  font: 600 0.72rem/1.2 "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+}
+.onbord-chat__chip:hover {
+  background: #051f20;
+  color: #ffffff;
+  border-color: #051f20;
+}
+.onbord-chat__form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(5, 31, 32, 0.08);
+  background: #ffffff;
+}
+.onbord-chat__input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(5, 31, 32, 0.16);
+  background: #f6fbf8;
+  color: #0a2422;
+  font: 500 0.84rem/1 "Plus Jakarta Sans", sans-serif;
+  outline: none;
+}
+.onbord-chat__input:focus {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+.onbord-chat__send {
+  height: 38px;
+  padding: 0 14px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 0;
+  background: #051f20;
+  color: #ffffff;
+  font: 700 0.82rem/1 "Plus Jakarta Sans", sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 480px) {
+  .onbord-chat { right: 12px; bottom: 14px; }
+  .onbord-chat__panel { right: 12px; bottom: 70px; width: calc(100vw - 24px); }
+  .onbord-chat__fab-text { display: none; }
+  .onbord-chat__fab { padding: 0 10px; }
+}

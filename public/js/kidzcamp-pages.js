@@ -1,4 +1,4 @@
-/* ONBOARDS × KidzCamp — Shared Frontend Controller (Single-City Ahmedabad) */
+/* ONBOARDS Kids & Events — Shared Frontend Controller (Ahmedabad, 66 Localities) */
 (function () {
   'use strict';
 
@@ -34,37 +34,65 @@
     return `Ages ${fmt(lo)}–${fmt(hi)}`;
   }
 
-  function renderListingCard(item) {
+  function renderListingCard(item, opts) {
     const href = item.slug ? `/events/${encodeURIComponent(item.slug)}` : `/listing.html?id=${encodeURIComponent(item.id)}`;
     const isFree = Number(item.is_free) === 1 || Number(item.price_inr) === 0;
     const priceHtml = isFree
-      ? '<span class="kc-price kc-price-free">FREE</span>'
-      : `<span class="kc-price">₹${Number(item.price_inr || 0).toLocaleString('en-IN')}</span>`;
-    const ctaText = isFree ? 'Free Register' : 'Book Now';
+      ? '<span class="aw-price aw-price--free">FREE (₹0)</span>'
+      : `<span class="aw-price">₹${Number(item.price_inr || 0).toLocaleString('en-IN')}</span>`;
+    const ctaText = isFree ? 'Free Register →' : 'Book Now →';
     const batchCount = Number(item.batch_count || 0);
     const batchBadge = batchCount > 0 ? `<span>📅 ${batchCount} ${batchCount === 1 ? 'Batch' : 'Batches'}</span>` : '';
     const slotText = item.starts_at_ist ? `<span>🕒 ${esc(item.starts_at_ist)}</span>` : '';
     const durText = item.duration_minutes ? `<span>⏱ ${Number(item.duration_minutes)} min</span>` : '';
-    const bdayBadge = Number(item.accepts_birthdays) === 1 ? '<span class="kc-pill">🎂 Birthday Ready</span>' : '';
+    const imgSrc = '/' + esc((item.image_url || 'assets/images/stream-event.webp').replace(/^\//, ''));
 
-    return `<article class="kc-card">
-      <img src="/${esc((item.image_url || 'assets/images/stream-event.webp').replace(/^\//, ''))}" alt="${esc(item.name)}" loading="lazy">
-      <div class="kc-card-body">
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <span class="kc-pill">${esc(item.locality_name || 'Ahmedabad')}</span>
-          <span class="kc-pill">${esc(formatAgeBadge(item.min_age_months, item.max_age_months))}</span>
-          ${bdayBadge}
+    if (opts && opts.compactTicket) {
+      return `<article class="aw-ticket-card">
+        <img src="${imgSrc}" alt="${esc(item.name)}" loading="lazy">
+        <div style="min-width:0;display:flex;flex-direction:column;gap:5px;">
+          <div class="aw-chip-row">
+            <span class="aw-mini-pill">${esc(item.locality_name || 'Ahmedabad')}</span>
+            ${item.duration_minutes ? `<span class="aw-mini-pill" style="background:var(--aw-honey-soft);color:#5c3d00;">⏱ ${Number(item.duration_minutes)}m</span>` : ''}
+          </div>
+          <h3><a href="${href}">${esc(item.name)}</a></h3>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;">
+            <span style="font-weight:800;font-size:0.95rem;color:${isFree ? '#0d7a4f' : 'var(--aw-forest-950)'};">${isFree ? 'FREE ₹0' : '₹' + Number(item.price_inr || 0).toLocaleString('en-IN')}</span>
+            <a class="aw-btn-solid" style="padding:6px 12px;font-size:0.78rem;" href="${href}">${isFree ? 'Register' : 'Book'}</a>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    const cakeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><circle cx="7" cy="5" r="0.8" fill="#d99b26" stroke="none"/><circle cx="12" cy="5" r="0.8" fill="#d99b26" stroke="none"/><circle cx="17" cy="5" r="0.8" fill="#d99b26" stroke="none"/></svg>';
+    const bdayBadge = Number(item.accepts_birthdays) === 1
+      ? `<span class="aw-bday-chip">${cakeSvg}<span>Birthday Ready</span></span>`
+      : '';
+    const freeBadge = isFree ? '<span class="aw-badge-glass aw-badge-mint">FREE ₹0</span>' : '';
+
+    return `<article class="aw-card">
+      <div class="aw-card__media">
+        <img src="${imgSrc}" alt="${esc(item.name)}" loading="lazy">
+        <div class="aw-card__media-badges">
+          <span class="aw-badge-glass">${esc(item.locality_name || 'Ahmedabad')}</span>
+          ${freeBadge || bdayBadge}
+        </div>
+      </div>
+      <div class="aw-card__body">
+        <div class="aw-chip-row">
+          <span class="aw-mini-pill">${esc(formatAgeBadge(item.min_age_months, item.max_age_months))}</span>
+          ${item.pillar ? `<span class="aw-mini-pill">${esc(String(item.pillar).replace(/_/g, ' '))}</span>` : ''}
         </div>
         <h3><a href="${href}">${esc(item.name)}</a></h3>
-        <p>${esc(item.short_description || '')}</p>
-        <div class="kc-meta-row">
+        <p class="aw-card__desc">${esc(item.short_description || '')}</p>
+        <div class="aw-card__meta">
           ${slotText}
           ${durText}
           ${batchBadge}
         </div>
-        <div class="kc-card-foot">
+        <div class="aw-card__foot">
           ${priceHtml}
-          <a class="kc-btn" href="${href}">${ctaText}</a>
+          <a class="aw-btn-solid" href="${href}">${ctaText}</a>
         </div>
       </div>
     </article>`;
@@ -78,6 +106,7 @@
     selectEl.innerHTML =
       (includeAll ? '<option value="">All 66 Ahmedabad Localities</option>' : '<option value="">Select Ahmedabad Locality (Optional)</option>') +
       list.map((loc) => `<option value="${esc(loc.id)}">${esc(loc.name)} (${esc(loc.zone)})</option>`).join('');
+    selectEl.dispatchEvent(new Event('aw:options-updated'));
   }
 
   /* 1. /kids Hub */
@@ -91,35 +120,39 @@
     const searchInput = document.getElementById('kc-filter-q');
     const freeOnly = document.getElementById('kc-filter-free');
     const weekendOnly = document.getElementById('kc-filter-weekend');
+    const countBadge = document.getElementById('aw-results-count');
 
     await populateAhmedabadLocalities(locSel, true);
 
-    // Load home carousels & blog strip
     try {
       const hRes = await fetch('/api/kids/home');
       const home = await hRes.json();
-      const renderStrip = (elId, items) => {
+      const renderStrip = (elId, items, opts) => {
         const el = document.getElementById(elId);
         if (!el) return;
         el.innerHTML = items && items.length
-          ? items.map(renderListingCard).join('')
-          : '<div class="kc-empty">New Ahmedabad sessions opening soon.</div>';
+          ? items.map((item) => renderListingCard(item, opts)).join('')
+          : '<div class="aw-empty-state"><img src="/assets/images/adv-kids-world.webp" alt="Conceptual adventure world"><div><h3>New Ahmedabad sessions opening soon</h3><p>Check back shortly or explore other age groups and localities.</p></div></div>';
       };
       renderStrip('kc-carousel-weekend', home.weekendPicks);
-      renderStrip('kc-carousel-short', home.shortDuration);
+      renderStrip('kc-carousel-short', home.shortDuration, { compactTicket: true });
       renderStrip('kc-carousel-pocket', home.pocketFriendly);
 
       const blogEl = document.getElementById('kc-home-blogs');
       if (blogEl && home.blogs) {
-        blogEl.innerHTML = home.blogs.map((b) => `<article class="kc-card">
-          <img src="/${esc((b.cover_image || 'assets/images/event-library.webp').replace(/^\//, ''))}" alt="${esc(b.title)}" loading="lazy">
-          <div class="kc-card-body">
-            <span class="kc-pill">${esc(b.category)}</span>
+        blogEl.innerHTML = home.blogs.map((b) => `<article class="aw-card">
+          <div class="aw-card__media">
+            <img src="/${esc((b.cover_image || 'assets/images/event-library.webp').replace(/^\//, ''))}" alt="${esc(b.title)}" loading="lazy">
+            <div class="aw-card__media-badges">
+              <span class="aw-badge-glass">${esc(b.category)}</span>
+            </div>
+          </div>
+          <div class="aw-card__body">
             <h3><a href="/blog/${encodeURIComponent(b.slug)}">${esc(b.title)}</a></h3>
-            <p>${esc(b.excerpt || '')}</p>
-            <div class="kc-card-foot">
-              <span class="kc-meta-row">Ahmedabad Guide</span>
-              <a class="kc-btn kc-btn-outline" href="/blog/${encodeURIComponent(b.slug)}">Read Guide</a>
+            <p class="aw-card__desc">${esc(b.excerpt || '')}</p>
+            <div class="aw-card__foot">
+              <span style="font-size:0.78rem;font-weight:700;color:var(--aw-muted);">Ahmedabad Parent Guide</span>
+              <a class="aw-btn-ghost" href="/blog/${encodeURIComponent(b.slug)}">Read Guide →</a>
             </div>
           </div>
         </article>`).join('');
@@ -137,10 +170,86 @@
 
       const res = await fetch('/api/kids/listings?' + params.toString());
       const data = await res.json();
-      const items = data.listings || [];
+      let items = data.listings || [];
+      if (ageSel?.value) {
+        const ranges = {
+          '12m-3y': [12, 36],
+          '3-5y': [36, 60],
+          '5-8y': [60, 96],
+          '8-12y': [96, 144],
+          '12-16y': [144, 192]
+        };
+        const target = ranges[ageSel.value];
+        if (target) {
+          items = items.filter((it) => {
+            const lo = Number(it.min_age_months || 0);
+            const hi = Number(it.max_age_months || 240);
+            return lo < target[1] && hi > target[0];
+          });
+        }
+      }
+
+      if (countBadge) {
+        countBadge.textContent = `${items.length} ${items.length === 1 ? 'Activity' : 'Activities'}`;
+      }
+      const activeBar = document.getElementById('aw-active-filters');
+      if (activeBar) {
+        const chips = [];
+        if (searchInput?.value.trim()) chips.push({ label: `Search: "${esc(searchInput.value.trim())}"`, clear: () => { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); } });
+        if (kindSel?.value) chips.push({ label: kindSel.selectedOptions[0]?.textContent || kindSel.value, clear: () => { kindSel.value = ''; kindSel.dispatchEvent(new Event('change')); } });
+        if (locSel?.value) chips.push({ label: locSel.selectedOptions[0]?.textContent || locSel.value, clear: () => { locSel.value = ''; locSel.dispatchEvent(new Event('change')); } });
+        if (ageSel?.value) chips.push({ label: ageSel.selectedOptions[0]?.textContent || ageSel.value, clear: () => { ageSel.value = ''; document.querySelectorAll('[data-age-chip]').forEach((b) => b.classList.toggle('active', (b.getAttribute('data-age-chip') || '') === '')); ageSel.dispatchEvent(new Event('change')); } });
+        if (weekendOnly?.checked) chips.push({ label: 'Weekend Only', clear: () => { weekendOnly.checked = false; weekendOnly.dispatchEvent(new Event('change')); } });
+        if (freeOnly?.checked) chips.push({ label: 'Free Only (₹0)', clear: () => { freeOnly.checked = false; freeOnly.dispatchEvent(new Event('change')); } });
+        activeBar.classList.toggle('has-items', chips.length > 0);
+        activeBar.innerHTML = chips.length
+          ? chips.map((c, i) => `<span class="aw-active-tag">${c.label}<button type="button" data-clear-idx="${i}" aria-label="Remove filter">×</button></span>`).join('') +
+            '<button type="button" class="aw-clear-all-link" id="aw-active-clear-all">Clear all</button>'
+          : '';
+        activeBar.querySelectorAll('[data-clear-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => chips[Number(btn.getAttribute('data-clear-idx'))]?.clear());
+        });
+        document.getElementById('aw-active-clear-all')?.addEventListener('click', () => {
+          if (searchInput) { searchInput.value = ''; searchInput.dispatchEvent(new Event('input')); }
+          if (kindSel) kindSel.value = '';
+          if (locSel) locSel.value = '';
+          if (ageSel) ageSel.value = '';
+          if (weekendOnly) weekendOnly.checked = false;
+          if (freeOnly) freeOnly.checked = false;
+          document.querySelectorAll('[data-age-chip]').forEach((b) => b.classList.toggle('active', (b.getAttribute('data-age-chip') || '') === ''));
+          kindSel?.dispatchEvent(new Event('change'));
+          locSel?.dispatchEvent(new Event('change'));
+          ageSel?.dispatchEvent(new Event('change'));
+        });
+      }
+
+      grid.classList.toggle('aw-single-spotlight', items.length === 1);
       grid.innerHTML = items.length
-        ? items.map(renderListingCard).join('')
-        : '<div class="kc-empty">No Ahmedabad kids activities match your filters. Try clearing one filter.</div>';
+        ? items.map((x) => renderListingCard(x)).join('')
+        : `<div class="aw-empty-state">
+            <img src="/assets/images/adv-kids-world.webp" alt="Conceptual adventure world illustration">
+            <div>
+              <h3>No Ahmedabad activities matched those filters</h3>
+              <p>Try clearing one filter or switching to All Ages to explore verified sessions across all 66 Ahmedabad localities.</p>
+              <button type="button" class="aw-btn-solid" id="aw-clear-filters-btn">Show All Activities</button>
+            </div>
+          </div>`;
+
+      const clearBtn = document.getElementById('aw-clear-filters-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          if (locSel) locSel.value = '';
+          if (ageSel) ageSel.value = '';
+          if (kindSel) kindSel.value = '';
+          if (searchInput) searchInput.value = '';
+          if (freeOnly) freeOnly.checked = false;
+          if (weekendOnly) weekendOnly.checked = false;
+          document.querySelectorAll('[data-age-chip]').forEach((b) => {
+            b.classList.toggle('active', (b.getAttribute('data-age-chip') || '') === '');
+          });
+          loadFiltered();
+        });
+      }
     }
 
     [locSel, ageSel, kindSel, freeOnly, weekendOnly].forEach((el) => el && el.addEventListener('change', loadFiltered));
@@ -155,6 +264,20 @@
       });
     });
 
+    // Quick-jump filter links from 3D World Explorer
+    document.querySelectorAll('[data-aw-filter-kind]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const k = link.getAttribute('data-aw-filter-kind');
+        if (kindSel && k !== null) {
+          e.preventDefault();
+          kindSel.value = k;
+          kindSel.dispatchEvent(new Event('change', { bubbles: true }));
+          const sec = document.getElementById('aw-discover-section');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
     await loadFiltered();
   }
 
@@ -164,6 +287,7 @@
     if (!grid) return;
     const locSel = document.getElementById('kc-pz-locality');
     const bdayOnly = document.getElementById('kc-pz-birthday');
+    const countBadge = document.getElementById('aw-pz-count');
     await populateAhmedabadLocalities(locSel, true);
 
     async function load() {
@@ -173,9 +297,21 @@
       const data = await res.json();
       let items = data.listings || [];
       if (bdayOnly?.checked) items = items.filter((x) => Number(x.accepts_birthdays) === 1);
+
+      if (countBadge) {
+        countBadge.textContent = `${items.length} ${items.length === 1 ? 'Verified Venue' : 'Verified Venues'}`;
+      }
+      grid.classList.toggle('aw-single-spotlight', items.length === 1);
       grid.innerHTML = items.length
-        ? items.map(renderListingCard).join('')
-        : '<div class="kc-empty">No Ahmedabad playzones matched that filter.</div>';
+        ? items.map((x) => renderListingCard(x)).join('')
+        : `<div class="aw-empty-state">
+            <img src="/assets/images/adv-playzone-arena.webp" alt="Conceptual indoor soft-play arena illustration">
+            <div>
+              <h3>No verified playzones in that locality yet</h3>
+              <p>We only list moderation-approved Ahmedabad venues. Clear your locality filter to view available soft-play spaces or plan a private birthday party anywhere in Ahmedabad.</p>
+              <a class="aw-btn-solid" href="/birthday-party">Plan a Birthday Party →</a>
+            </div>
+          </div>`;
     }
     if (locSel) locSel.addEventListener('change', load);
     if (bdayOnly) bdayOnly.addEventListener('change', load);
@@ -186,12 +322,55 @@
   async function initCamps() {
     const grid = document.getElementById('kc-camps-grid');
     if (!grid) return;
+    const countBadge = document.getElementById('aw-camps-count');
     const res = await fetch('/api/kids/listings?kind=camp');
     const data = await res.json();
-    const items = data.listings || [];
-    grid.innerHTML = items.length
-      ? items.map(renderListingCard).join('')
-      : '<div class="kc-empty">Upcoming Ahmedabad Summer &amp; Winter Camps open soon.</div>';
+    const allItems = data.listings || [];
+
+    function renderSeason(season) {
+      const key = String(season || '').toLowerCase();
+      const filtered = !key
+        ? allItems
+        : allItems.filter((item) => {
+            const hay = `${item.name || ''} ${item.short_description || ''} ${item.season || ''}`.toLowerCase();
+            return hay.includes(key);
+          });
+
+      if (countBadge) {
+        countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Active Camp' : 'Active Camps'}`;
+      }
+      grid.classList.toggle('aw-single-spotlight', filtered.length === 1);
+      grid.innerHTML = filtered.length
+        ? filtered.map((x) => renderListingCard(x)).join('')
+        : `<div class="aw-empty-state">
+            <img src="/assets/images/adv-camp-summer-festive.webp" alt="Conceptual seasonal camp illustration">
+            <div>
+              <h3>No ${esc(season)} camps open for booking right now</h3>
+              <p>New moderation-approved Ahmedabad seasonal camps are published closer to school holidays. Browse all open camps or weekend workshops in the Kids Hub.</p>
+              <button type="button" class="aw-btn-solid" id="aw-reset-season-btn">View All Open Camps</button>
+            </div>
+          </div>`;
+
+      const resetBtn = document.getElementById('aw-reset-season-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          document.querySelectorAll('[data-aw-season]').forEach((b) => {
+            b.classList.toggle('is-active', !b.getAttribute('data-aw-season'));
+          });
+          renderSeason('');
+        });
+      }
+    }
+
+    document.querySelectorAll('[data-aw-season]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-aw-season]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        renderSeason(btn.getAttribute('data-aw-season') || '');
+      });
+    });
+
+    renderSeason('');
   }
 
   /* 4. /events/:slug Event Detail + Booking + QR Pass */
@@ -334,8 +513,8 @@
     if (!user) {
       if (gate) {
         gate.style.display = 'block';
-        gate.innerHTML = `<div class="kc-alert kc-alert-warn">
-          <strong>Sign in required:</strong> To protect parent contact details and track your Ahmedabad birthday inquiry, please <a href="/student-login.html?next=/birthday-party"><strong>Sign In or Register</strong></a> before submitting.
+        gate.innerHTML = `<div class="aw-alert aw-alert-warn">
+          <strong>Sign in required:</strong> To protect parent contact details and track your Ahmedabad birthday inquiry, please <a href="/student-login.html?next=/birthday-party" style="color:inherit;text-decoration:underline;"><strong>Sign In or Register</strong></a> before submitting.
         </div>`;
       }
       form.querySelectorAll('input, select, textarea, button').forEach((el) => { el.disabled = true; });
@@ -351,6 +530,7 @@
     if (document.getElementById('kc-bday-phone') && !document.getElementById('kc-bday-phone').value) {
       document.getElementById('kc-bday-phone').value = user.phone || '';
     }
+    window.dispatchEvent(new CustomEvent('aw:bday-updated'));
 
     // Enforce max-3 party type checkboxes
     const typeBoxes = Array.from(form.querySelectorAll('input[name="partyTypes"]'));
@@ -359,8 +539,9 @@
         const checked = typeBoxes.filter((x) => x.checked);
         if (checked.length > 3) {
           cb.checked = false;
-          statusEl.innerHTML = '<div class="kc-alert kc-alert-warn">You can pick up to 3 party styles.</div>';
+          statusEl.innerHTML = '<div class="aw-alert aw-alert-warn">You can pick up to 3 party styles.</div>';
         }
+        window.dispatchEvent(new CustomEvent('aw:bday-updated'));
       });
     });
 
@@ -368,10 +549,10 @@
       e.preventDefault();
       const partyTypes = typeBoxes.filter((x) => x.checked).map((x) => x.value);
       if (partyTypes.length < 1 || partyTypes.length > 3) {
-        statusEl.innerHTML = '<div class="kc-alert kc-alert-err">Please select between 1 and 3 party styles.</div>';
+        statusEl.innerHTML = '<div class="aw-alert aw-alert-err">Please select between 1 and 3 party styles.</div>';
         return;
       }
-      statusEl.innerHTML = '<div class="kc-alert kc-alert-info">Submitting your Ahmedabad birthday inquiry...</div>';
+      statusEl.innerHTML = '<div class="aw-alert aw-alert-info">Submitting your Ahmedabad birthday inquiry...</div>';
       const csrf = await getCsrfToken();
       const payload = {
         contactName: document.getElementById('kc-bday-name').value.trim(),
@@ -393,13 +574,14 @@
       });
       const data = await res.json();
       if (!res.ok) {
-        statusEl.innerHTML = `<div class="kc-alert kc-alert-err">${esc(data.error || 'Could not submit inquiry.')}</div>`;
+        statusEl.innerHTML = `<div class="aw-alert aw-alert-err">${esc(data.error || 'Could not submit inquiry.')}</div>`;
         return;
       }
-      statusEl.innerHTML = `<div class="kc-alert kc-alert-ok">
+      statusEl.innerHTML = `<div class="aw-alert aw-alert-ok">
         <strong>Inquiry Received!</strong> Our Ahmedabad Birthday Concierge will share curated venue quotes shortly. <a href="/student-dashboard.html">Track in My Dashboard →</a>
       </div>`;
       form.reset();
+      window.dispatchEvent(new CustomEvent('aw:bday-updated'));
     });
   }
 
@@ -432,11 +614,12 @@
 
   /* 7. /blog & /blog/:slug */
   async function initBlog() {
+    if (document.getElementById('ed-blog-app') || document.getElementById('ed-article-app')) return;
     const grid = document.getElementById('kc-blog-grid');
     if (grid) {
       const res = await fetch('/api/blog');
       const data = await res.json();
-      const posts = data.posts || [];
+      const posts = data.items || data.posts || [];
       grid.innerHTML = posts.length
         ? posts.map((p) => `<article class="kc-card">
             <img src="/${esc((p.cover_image || 'assets/images/event-library.webp').replace(/^\//, ''))}" alt="${esc(p.title)}" loading="lazy">

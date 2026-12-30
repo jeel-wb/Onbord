@@ -1,0 +1,897 @@
+/* ==========================================================================
+   ONBOARDS — SURGICAL UPGRADE FOR EXACTLY THREE SECTIONS:
+   1. #jb-process        — Monumental Ahmedabad Outdoor Hoarding (3D truss + urban dusk)
+   2. #jb-benefits       — Editorial Bento Morph Grid (unique photos, zero dark mud)
+   3. #jb-tunnel-section — Interactive 2.5D Ahmedabad City Diorama Map (accurate geography)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   SECTION 1: #jb-process — REALISTIC OUTDOOR STEEL BILLBOARD / HOARDING
+   -------------------------------------------------------------------------- */
+#jb-process.ob-proc-bb-section {
+  position: relative;
+  padding: 0 !important;
+  background: #0a1b1a !important;
+  overflow: visible !important;
+}
+#jb-process .ob-proc-bb-runway {
+  position: relative;
+  height: 360vh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+#jb-process .ob-proc-bb-sticky {
+  position: sticky;
+  top: 64px !important;
+  height: calc(100vh - 64px);
+  min-height: 540px;
+  padding: 12px 20px 68px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px !important;
+  overflow: hidden;
+  /* Real atmospheric Ahmedabad twilight urban environment */
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 62%, rgba(235, 178, 120, 0.28) 0%, rgba(45, 76, 70, 0.24) 44%, transparent 72%),
+    linear-gradient(180deg, #0b1c1f 0%, #152e31 38%, #263f3d 62%, #3d4843 74%, #101918 75%, #091110 100%);
+}
+/* Distant Ahmedabad urban skyline, trees, highway lamp glow */
+.ob-hoard-env {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.ob-hoard-env svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 44%;
+  display: block;
+}
+.ob-hoard-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background:
+    linear-gradient(180deg, rgba(16, 26, 25, 0.96) 0%, #07100f 100%);
+  border-top: 1px solid rgba(218, 241, 222, 0.14);
+}
+.ob-hoard-glow-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 5%, rgba(247, 210, 152, 0.42) 30%, rgba(218, 241, 222, 0.50) 50%, rgba(247, 210, 152, 0.42) 70%, transparent 95%);
+  filter: blur(2px);
+}
+
+/* Header inside #jb-process — NO "PROCESS" pill per user request */
+#jb-process .ob-proc-bb-head {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 820px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+#jb-process .ob-proc-bb-head .jb-eyebrow {
+  display: none !important;
+}
+#jb-process .ob-proc-bb-head .jb-h2 {
+  margin: 0 !important;
+  font-size: clamp(1.38rem, 2.5vw, 2.05rem) !important;
+  line-height: 1.08 !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+#jb-process .ob-proc-bb-head .jb-h2 strong {
+  color: #DAF1DE !important;
+}
+#jb-process .ob-proc-bb-head .jb-lead {
+  display: none !important;
+}
+
+/* Compact step selector bar right under heading */
+#jb-process .ob-pbb-controls {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 5px !important;
+  order: initial !important;
+}
+#jb-process .ob-pbb-progress {
+  max-width: 440px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.18);
+}
+#jb-process .ob-pbb-progress__fill {
+  background: #DAF1DE;
+}
+#jb-process .ob-pbb-pill {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #EBF5EE;
+  padding: 4px 11px !important;
+  font-size: 0.72rem !important;
+  backdrop-filter: blur(8px);
+}
+#jb-process .ob-pbb-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #DAF1DE;
+}
+#jb-process .ob-pbb-pill.is-active {
+  background: #DAF1DE;
+  color: #051F20;
+  border-color: #DAF1DE;
+}
+
+/* Monumental 3D Steel Billboard Stage (flower-signal camera feel) */
+.ob-hoard-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1060px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  perspective: 1500px;
+  padding-bottom: 0;
+}
+.ob-hoard-rig {
+  position: relative;
+  width: min(88vw, 900px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 62%;
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out;
+  will-change: transform;
+}
+
+/* Top steel gooseneck floodlight gantry */
+.ob-hoard-lights {
+  position: relative;
+  width: 90%;
+  height: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 12;
+  pointer-events: none;
+  margin-bottom: -2px;
+}
+.ob-hoard-arm {
+  position: relative;
+  width: 44px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ob-hoard-arm::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 4px;
+  height: 14px;
+  background: linear-gradient(90deg, #5d6a68, #283130);
+  transform: perspective(120px) rotateX(28deg);
+}
+.ob-hoard-fixture {
+  position: relative;
+  width: 34px;
+  height: 7px;
+  border-radius: 2px;
+  background: #1f2625;
+  border-bottom: 2px solid #f7f3e3;
+  box-shadow:
+    0 2px 14px 4px rgba(255, 244, 214, 0.34),
+    0 28px 46px 14px rgba(255, 246, 224, 0.14);
+}
+
+/* Heavy galvanized steel bezel & deep side truss box */
+.ob-hoard-box {
+  position: relative;
+  width: 100%;
+  padding: 12px 14px 10px;
+  border-radius: 4px;
+  background:
+    linear-gradient(155deg, #5c6a67 0%, #2b3534 22%, #1d2524 72%, #44504e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    -12px 14px 0 -4px #161d1c,
+    -12px 14px 0 -3px rgba(255, 255, 255, 0.08),
+    0 34px 68px rgba(0, 0, 0, 0.65),
+    inset 0 2px 0 rgba(255, 255, 255, 0.22);
+}
+/* Print vinyl advertising surface — NOT a web TV card */
+.ob-hoard-canvas {
+  position: relative;
+  width: 100%;
+  height: clamp(235px, 41vh, 330px);
+  overflow: hidden;
+  background: #FAF6EC;
+  border-radius: 2px;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.16);
+}
+.ob-hoard-vinyl-seams {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 24.8%, rgba(5, 31, 32, 0.10) 25%, rgba(255, 255, 255, 0.07) 25.15%, transparent 25.3%),
+    linear-gradient(90deg, transparent 49.8%, rgba(5, 31, 32, 0.11) 50%, rgba(255, 255, 255, 0.07) 50.15%, transparent 50.3%),
+    linear-gradient(90deg, transparent 74.8%, rgba(5, 31, 32, 0.10) 75%, rgba(255, 255, 255, 0.07) 75.15%, transparent 75.3%),
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 248, 224, 0.22) 0%, transparent 70%);
+}
+/* Bottom metal painted fascia strip with exact @onbords */
+.ob-hoard-fascia {
+  position: relative;
+  z-index: 8;
+  height: 32px;
+  margin-top: 6px;
+  padding: 0 14px;
+  border-radius: 2px;
+  background: #051F20;
+  border-top: 1px solid rgba(218, 241, 222, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #FFFFFF;
+}
+.ob-hoard-fascia__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.ob-hoard-fascia__brand img {
+  width: 17px;
+  height: 17px;
+  border-radius: 3px;
+  background: #DAF1DE;
+  padding: 1px;
+}
+.ob-hoard-fascia__handle {
+  font-size: 0.80rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #DAF1DE;
+}
+.ob-hoard-fascia__step {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #D2E8D8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Heavy galvanized steel substructure: catwalk + twin cross-braced lattice columns */
+.ob-hoard-catwalk {
+  position: relative;
+  width: 102%;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #4b5755 0 14px, #252e2d 14px 18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid #0e1413;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+  z-index: 6;
+}
+.ob-hoard-truss {
+  position: relative;
+  width: 68%;
+  height: clamp(66px, 12vh, 108px);
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  z-index: 2;
+  pointer-events: none;
+}
+.ob-hoard-truss__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.96;
+}
+
+/* Print-poster style slides inside the billboard */
+.ob-hoard-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: #FAF6EC;
+  color: #051F20;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(1.01);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+}
+.ob-hoard-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  z-index: 3;
+}
+.ob-hoard-slide--forest {
+  background: linear-gradient(125deg, #051F20 0%, #143730 100%);
+  color: #FFFFFF;
+}
+.ob-hoard-copy {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+}
+.ob-hoard-poster-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #235347;
+  font-variant-numeric: tabular-nums;
+}
+.ob-hoard-slide--forest .ob-hoard-poster-num {
+  color: #DAF1DE;
+}
+.ob-hoard-headline {
+  margin: 0;
+  font-size: clamp(1.38rem, 2.5vw, 2.15rem);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+.ob-hoard-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.44;
+  color: #2e4542;
+  max-width: 40ch;
+}
+.ob-hoard-slide--forest .ob-hoard-desc {
+  color: #EBF5EE;
+}
+.ob-hoard-cta {
+  margin-top: 4px;
+}
+.ob-hoard-photo {
+  position: relative;
+  overflow: hidden;
+  background: #102b26;
+}
+.ob-hoard-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.05);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ob-hoard-slide.is-active .ob-hoard-photo img {
+  transform: scale(1);
+}
+.ob-hoard-photo-caption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 7px 11px;
+  background: rgba(5, 31, 32, 0.88);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 2: #jb-benefits — EDITORIAL BENTO MORPH GRID (Sonu Studio inspired)
+   -------------------------------------------------------------------------- */
+#jb-benefits.ob-bento-section {
+  background: #F4F9F5 !important;
+  padding: 84px 24px !important;
+}
+.ob-bento-morph {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+.ob-bm-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(5, 31, 32, 0.09);
+  box-shadow: 0 12px 32px rgba(5, 31, 32, 0.06);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+  will-change: transform;
+}
+.ob-bm-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 46px rgba(5, 31, 32, 0.12);
+}
+.ob-bm-card:hover .ob-bm-media img {
+  transform: scale(1.045);
+}
+.ob-bm-media {
+  position: relative;
+  overflow: hidden;
+  background: #e6efe8;
+}
+.ob-bm-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ob-bm-body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.ob-bm-kicker {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.70rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.ob-bm-card h3 {
+  margin: 0;
+  font-size: clamp(1.18rem, 1.8vw, 1.48rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+.ob-bm-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* Specific asymmetric editorial bento placements */
+.ob-bm-hyper {
+  grid-column: span 7;
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  background: #FFFFFF;
+  color: #051F20;
+  min-height: 255px;
+}
+.ob-bm-hyper .ob-bm-kicker { background: #E3F3E7; color: #163832; }
+.ob-bm-hyper p { color: #36504d; }
+
+.ob-bm-privacy {
+  grid-column: span 5;
+  grid-row: span 2;
+  background: #051F20;
+  color: #FFFFFF;
+}
+.ob-bm-privacy .ob-bm-media {
+  flex: 1 1 auto;
+  min-height: 260px;
+}
+.ob-bm-privacy .ob-bm-kicker { background: rgba(218, 241, 222, 0.16); color: #DAF1DE; }
+.ob-bm-privacy p { color: #D7EBE0; }
+
+.ob-bm-sync {
+  grid-column: span 4;
+  background: #FFFFFF;
+  color: #051F20;
+}
+.ob-bm-sync .ob-bm-media { height: 170px; }
+.ob-bm-sync .ob-bm-kicker { background: #E3F3E7; color: #163832; }
+.ob-bm-sync p { color: #36504d; }
+
+.ob-bm-pillars {
+  grid-column: span 3;
+  background: #DAF1DE;
+  color: #051F20;
+}
+.ob-bm-pillars .ob-bm-media { height: 170px; }
+.ob-bm-pillars .ob-bm-kicker { background: #051F20; color: #FFFFFF; }
+.ob-bm-pillars p { color: #163832; }
+
+.ob-bm-portals {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: #FFFFFF;
+  color: #051F20;
+  min-height: 215px;
+}
+.ob-bm-portals .ob-bm-kicker { background: #E3F3E7; color: #163832; }
+.ob-bm-portals p { color: #36504d; }
+.ob-bm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.ob-bm-badge {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #F2F8F4;
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #051F20;
+}
+
+/* --------------------------------------------------------------------------
+   SECTION 3: #jb-tunnel-section — 2.5D AHMEDABAD CITY DIORAMA MAP (Basalt-inspired)
+   -------------------------------------------------------------------------- */
+#jb-tunnel-section.ob-map-section {
+  background: #FFFFFF !important;
+  padding: 84px 24px 92px !important;
+  overflow: hidden;
+}
+.ob-map-layout {
+  display: grid;
+  grid-template-columns: 1.28fr 0.72fr;
+  gap: 28px;
+  align-items: stretch;
+  margin-top: 34px;
+}
+.ob-diorama-wrap {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 48%, #ebf5ee 0%, #dcebe0 68%, #cfe3d5 100%);
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  box-shadow:
+    0 24px 58px rgba(5, 31, 32, 0.12),
+    inset 0 2px 0 rgba(255, 255, 255, 0.75);
+  min-height: 455px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+}
+.ob-diorama-board {
+  position: relative;
+  width: 96%;
+  aspect-ratio: 16 / 10.6;
+  transform: rotateX(10deg) scale(1);
+  transform-origin: center center;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 18px;
+  background: #F4F9F5;
+  box-shadow:
+    0 22px 0 -2px #b6ccb9,
+    0 26px 40px rgba(5, 31, 32, 0.18);
+  overflow: visible;
+}
+.ob-diorama-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  display: block;
+}
+.ob-map-tag-top {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 6;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(5, 31, 32, 0.90);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ob-map-tag-top .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #DAF1DE;
+}
+/* Selectable 3D floating pins on geographically accurate spots */
+.ob-pin {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  transform: translate(-50%, -88%);
+  appearance: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s;
+}
+.ob-pin:hover,
+.ob-pin.is-active {
+  transform: translate(-50%, -100%) scale(1.12);
+  z-index: 10;
+}
+.ob-pin__label {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #051F20;
+  font-size: 0.73rem;
+  font-weight: 800;
+  white-space: nowrap;
+  border: 1.5px solid rgba(5, 31, 32, 0.18);
+  box-shadow: 0 6px 16px rgba(5, 31, 32, 0.18);
+  margin-bottom: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.ob-pin.is-active .ob-pin__label {
+  background: #051F20;
+  color: #FFFFFF;
+  border-color: #051F20;
+}
+.ob-pin__head {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #163832;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(5, 31, 32, 0.35);
+}
+.ob-pin.is-active .ob-pin__head {
+  background: #DAF1DE;
+  border-color: #051F20;
+}
+.ob-pin.is-active .ob-pin__head::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px solid #051F20;
+  opacity: 0.35;
+  animation: obPinPulse 1.8s ease-out infinite;
+}
+@keyframes obPinPulse {
+  0% { transform: scale(0.75); opacity: 0.6; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Selected zone card overlay at bottom of diorama */
+.ob-map-callout {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 8;
+  background: rgba(5, 31, 32, 0.94);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px rgba(5, 31, 32, 0.28);
+}
+.ob-map-callout__zone {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #DAF1DE;
+}
+.ob-map-callout__name {
+  margin: 2px 0 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* Accessible Right-hand Locality List */
+.ob-loc-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+.ob-loc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ob-loc-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(5, 31, 32, 0.10);
+  background: #F8FBF9;
+  color: #051F20;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.ob-loc-item:hover {
+  border-color: #163832;
+  background: #EFF7F1;
+}
+.ob-loc-item.is-active {
+  background: #051F20;
+  border-color: #051F20;
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+.ob-loc-item__btn {
+  appearance: none;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  padding: 0;
+  flex: 1 1 auto;
+}
+.ob-loc-item__zone {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #3a5d58;
+}
+.ob-loc-item.is-active .ob-loc-item__zone {
+  color: #DAF1DE;
+}
+.ob-loc-item__name {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: inherit;
+}
+.ob-loc-item__go {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+  background: rgba(5, 31, 32, 0.08);
+  color: #051F20 !important;
+  white-space: nowrap;
+}
+.ob-loc-item.is-active .ob-loc-item__go {
+  background: #DAF1DE;
+  color: #051F20 !important;
+}
+.ob-loc-all {
+  margin-top: 4px;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE: TABLET & MOBILE
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .ob-bm-hyper { grid-column: span 12; }
+  .ob-bm-privacy { grid-column: span 6; grid-row: span 1; }
+  .ob-bm-sync { grid-column: span 6; }
+  .ob-bm-pillars { grid-column: span 12; }
+  .ob-map-layout { grid-template-columns: 1fr; }
+  .ob-loc-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  /* Mobile Hoarding */
+  #jb-process .ob-proc-bb-runway { height: auto !important; }
+  #jb-process .ob-proc-bb-sticky {
+    position: relative !important;
+    top: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 42px 14px 36px !important;
+  }
+  .ob-hoard-rig { width: 100%; }
+  .ob-hoard-canvas { height: 425px; }
+  .ob-hoard-slide {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 175px;
+  }
+  .ob-hoard-copy { padding: 18px 18px 12px; }
+  .ob-hoard-fascia__step { display: none; }
+  .ob-hoard-truss { width: 64%; height: 64px; }
+
+  /* Mobile Bento */
+  .ob-bm-hyper, .ob-bm-portals {
+    grid-template-columns: 1fr;
+  }
+  .ob-bm-hyper, .ob-bm-privacy, .ob-bm-sync, .ob-bm-pillars, .ob-bm-portals {
+    grid-column: span 12;
+  }
+  .ob-bm-hyper .ob-bm-media { height: 195px; }
+
+  /* Mobile Map */
+  .ob-diorama-wrap { min-height: 330px; }
+  .ob-diorama-board { width: 100%; transform: none; aspect-ratio: 4 / 3.4; }
+  .ob-pin__label { font-size: 0.65rem; padding: 3px 7px; }
+  .ob-map-callout { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .ob-loc-list { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-hoard-rig, .ob-hoard-slide, .ob-hoard-photo img, .ob-diorama-board, .ob-bm-card {
+    transition: none !important;
+    transform: none !important;
+  }
+  .ob-pin.is-active .ob-pin__head::after { animation: none !important; }
+}
+
+/* Ensure heading sits cleanly at TOP of #jb-process (overrides prior order rule) */
+#jb-process .ob-proc-bb-head { order: 0 !important; }
+#jb-process .ob-pbb-controls { order: 1 !important; }
+#jb-process .ob-hoard-stage  { order: 2 !important; }
+
+@media (max-width: 780px) {
+  .ob-diorama-wrap {
+    flex-direction: column !important;
+    padding: 12px !important;
+    gap: 12px !important;
+  }
+  .ob-map-callout {
+    position: static !important;
+    width: 100% !important;
+  }
+  .ob-diorama-board {
+    aspect-ratio: 4 / 3.2 !important;
+  }
+  .ob-pin__label {
+    font-size: 0.60rem !important;
+    padding: 2px 6px !important;
+  }
+}

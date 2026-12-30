@@ -306,6 +306,43 @@ async function initSchema() {
     const schemaPath = path.join(__dirname, 'schema.pg.sql');
     const schemaSql = fs.readFileSync(schemaPath, 'utf8');
     await exec(schemaSql);
+
+    // Safe, idempotent additive migrations for existing PostgreSQL databases
+    const pgAlters = [
+      'ALTER TABLE listings ADD COLUMN IF NOT EXISTS institute_name TEXT;',
+      'ALTER TABLE listings ADD COLUMN IF NOT EXISTS syllabus TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified INTEGER NOT NULL DEFAULT 0;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS dob TEXT;',
+      "ALTER TABLE users ADD COLUMN IF NOT EXISTS age_group TEXT NOT NULL DEFAULT 'adult';",
+      "ALTER TABLE users ADD COLUMN IF NOT EXISTS guardian_consent_status TEXT NOT NULL DEFAULT 'not_required';",
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS guardian_name TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS guardian_email TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS guardian_consent_token_hash TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS guardian_consent_expires_at TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS guardian_consent_verified_at TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS guardian_consent_revoked_at TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS guardian_consent_version TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS terms_version TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS terms_accepted_at TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS marketing_opt_in INTEGER NOT NULL DEFAULT 0;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS marketing_opt_in_at TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS marketing_unsubscribed_at TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS marketing_unsubscribe_token TEXT;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS analytics_opt_in INTEGER NOT NULL DEFAULT 0;',
+      'ALTER TABLE users ADD COLUMN IF NOT EXISTS analytics_opt_in_at TEXT;',
+      "ALTER TABLE reviews ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'published';",
+      "ALTER TABLE admin_activity_logs ADD COLUMN IF NOT EXISTS actor_role TEXT NOT NULL DEFAULT 'admin';",
+      'ALTER TABLE admin_activity_logs ADD COLUMN IF NOT EXISTS changed_fields TEXT;'
+    ];
+    for (const stmt of pgAlters) {
+      await exec(stmt);
+    }
+
+    const { runKidzCampMigrations } = require('./kidzcamp-migration');
+    await runKidzCampMigrations();
+    const { runAdminPortalMigrations } = require('./admin-portal-migration');
+    await runAdminPortalMigrations();
     return;
   }
 

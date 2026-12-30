@@ -1,0 +1,858 @@
+/* ==========================================================================
+   ONBOARDS — SURGICAL ADDITIONS ONLY
+   1. Retained Circular Video Reveal (#ob-cinema-section)
+   2. Retained Staggered Category Gallery (#ob-editorial)
+   3. Realistic Ahmedabad Outdoor Billboard (@onbords) ONLY inside #jb-process
+   4. Limited contrast, header & social-pill polish fixes
+   ========================================================================== */
+
+html, body {
+  overflow-x: clip;
+}
+
+/* Header single-row fix on tablet/desktop */
+.jb-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.jb-pill-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 980px) {
+  .jb-topbar__actions a[href="institute-register.html"],
+  .jb-topbar__actions a[href="contact.html"] {
+    display: none;
+  }
+}
+
+/* Footer social pills high-contrast spacing fix */
+.jb-social-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+.jb-social-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(218, 241, 222, 0.30) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #EBF5EE !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+.jb-social-link:hover {
+  background: rgba(218, 241, 222, 0.18) !important;
+  border-color: #DAF1DE !important;
+}
+
+/* Hide dock scrollbar if overflow on narrow screens */
+.jb-dock {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.jb-dock::-webkit-scrollbar {
+  display: none !important;
+}
+
+/* Italic editorial accent used only in retained blocks & process subtitle */
+.ob-editorial-italic {
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Shared high-contrast button pills for retained blocks & billboard */
+.ob-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.ob-btn:hover { transform: translateY(-1px); }
+.ob-btn--dark {
+  background: #051F20;
+  color: #FFFFFF;
+  border-color: #051F20;
+}
+.ob-btn--dark:hover { background: #163832; border-color: #163832; }
+.ob-btn--mint {
+  background: #DAF1DE;
+  color: #051F20;
+  border-color: #DAF1DE;
+}
+.ob-btn--mint:hover { background: #c5e8cc; }
+.ob-btn--ghost-light {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.42);
+}
+.ob-btn--ghost-light:hover {
+  background: rgba(255, 255, 255, 0.20);
+  border-color: #FFFFFF;
+}
+
+/* ==========================================================================
+   1. RETAINED SECTION: CIRCULAR-TO-EXPANDED VIDEO REVEAL
+   ========================================================================== */
+.ob-cinema-band {
+  position: relative;
+  padding: 64px 24px 72px;
+  background: #F6FBF7;
+  overflow: hidden;
+}
+.ob-cinema-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
+}
+.ob-cinema-outline {
+  margin: 0 0 -18px;
+  font-size: clamp(2.4rem, 7.2vw, 6.2rem);
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(5, 31, 32, 0.24);
+  user-select: none;
+  pointer-events: none;
+}
+.ob-cinema-mask-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  aspect-ratio: 16 / 9;
+  min-height: 360px;
+  margin: 0 auto;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #051F20;
+  box-shadow: 0 28px 70px rgba(5, 31, 32, 0.20);
+  clip-path: circle(34% at 50% 50%);
+  transition: clip-path 0.2s linear;
+  will-change: clip-path;
+}
+.ob-cinema-mask-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ob-cinema-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 31, 32, 0.18) 0%, rgba(5, 31, 32, 0.78) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 36px 28px;
+  text-align: center;
+}
+.ob-cinema-scrim h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.55rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+.ob-cinema-scrim p {
+  margin: 0 0 18px;
+  max-width: 56ch;
+  color: #EBF5EE;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+.ob-cinema-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   2. RETAINED SECTION: STAGGERED PHOTO COMPOSITION ("Two pillars. Seven real formats.")
+   ========================================================================== */
+.ob-editorial-band {
+  padding: 78px 24px 86px;
+  background: #FFFFFF;
+}
+.ob-editorial-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.ob-editorial-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 42px;
+}
+.ob-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.ob-ed-col-5 { grid-column: span 5; }
+.ob-ed-col-7 { grid-column: span 7; margin-top: 36px; }
+.ob-ed-col-6-a { grid-column: span 6; margin-top: -12px; }
+.ob-ed-col-6-b { grid-column: span 6; margin-top: 28px; }
+
+.ob-ed-card {
+  display: block;
+  text-decoration: none;
+  color: #051F20;
+  background: #F6FBF7;
+  border: 1px solid rgba(5, 31, 32, 0.09);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(5, 31, 32, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  will-change: transform;
+}
+.ob-ed-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px rgba(5, 31, 32, 0.13);
+}
+.ob-ed-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0b2b26;
+}
+.ob-ed-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.ob-ed-card:hover .ob-ed-card__media img {
+  transform: scale(1.04);
+}
+.ob-ed-card__body {
+  padding: 20px 22px 22px;
+}
+.ob-ed-card__eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #235347;
+  margin-bottom: 6px;
+}
+.ob-ed-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: #051F20;
+}
+.ob-ed-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #314845;
+}
+
+/* ==========================================================================
+   3. BILLBOARD EFFECT ONLY INSIDE #jb-process ("Five steps from search to seat.")
+   ========================================================================== */
+#jb-process.ob-proc-bb-section {
+  position: relative;
+  padding: 72px 20px 48px;
+  background: var(--jb-surface-soft, #F2F8F4);
+  overflow: visible;
+}
+.ob-proc-bb-runway {
+  position: relative;
+  height: 290vh;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.ob-proc-bb-sticky {
+  position: sticky;
+  top: 72px;
+  padding: 12px 0 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.ob-proc-bb-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.ob-proc-bb-head .jb-h2 {
+  margin: 10px 0 6px;
+}
+.ob-proc-bb-head .jb-lead {
+  margin: 0 auto;
+  font-size: 0.96rem;
+}
+
+/* Realistic Ahmedabad Steel-Framed Outdoor Billboard */
+.ob-pbb-stage {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  margin: 4px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1400px;
+}
+.ob-pbb-assembly {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+.ob-pbb-frame {
+  position: relative;
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #2b3433 0%, #141a1a 48%, #262e2d 100%);
+  box-shadow:
+    0 26px 56px rgba(5, 31, 32, 0.26),
+    inset 0 2px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.55);
+  border: 1px solid #3c4846;
+}
+.ob-pbb-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.2;
+  min-height: 360px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #0b1f1c;
+}
+/* Subtle 3-sheet physical vinyl seam texture */
+.ob-pbb-seams {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 33.1%, rgba(5, 31, 32, 0.12) 33.3%, rgba(255, 255, 255, 0.06) 33.5%, transparent 33.7%),
+    linear-gradient(90deg, transparent 66.4%, rgba(5, 31, 32, 0.12) 66.6%, rgba(255, 255, 255, 0.06) 66.8%, transparent 67.0%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, transparent 12%, transparent 88%, rgba(5, 31, 32, 0.22) 100%);
+}
+/* Bottom LED floodlight catwalk */
+.ob-pbb-catwalk {
+  position: relative;
+  width: 103%;
+  left: -1.5%;
+  height: 11px;
+  margin-top: -1px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #3c4745 0%, #171e1d 100%);
+  box-shadow: 0 8px 18px rgba(5, 31, 32, 0.26);
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  z-index: 8;
+}
+.ob-pbb-lamp {
+  width: 24px;
+  height: 6px;
+  margin-top: -5px;
+  border-radius: 2px;
+  background: #202625;
+  border-top: 2px solid #e7f6ea;
+  box-shadow: 0 -10px 24px 8px rgba(218, 241, 222, 0.26);
+}
+/* Twin steel support columns (desktop/tablet) / monopole (mobile) */
+.ob-pbb-supports {
+  width: 68%;
+  height: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  pointer-events: none;
+}
+.ob-pbb-pillar {
+  width: 24px;
+  background: linear-gradient(90deg, #1b2221 0%, #44514f 44%, #181e1d 100%);
+  box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.45);
+}
+.ob-pbb-pillar--center {
+  display: none;
+  width: 30px;
+}
+
+/* Fascia bar inside screen with exact requested @onbords handle */
+.ob-pbb-fascia {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 40px;
+  padding: 0 18px;
+  background: rgba(5, 31, 32, 0.94);
+  border-top: 1px solid rgba(218, 241, 222, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 7;
+  color: #FFFFFF;
+}
+.ob-pbb-fascia__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+.ob-pbb-fascia__brand img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #DAF1DE;
+  padding: 1px;
+}
+.ob-pbb-fascia__handle {
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #DAF1DE;
+}
+.ob-pbb-fascia__step {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: rgba(235, 245, 238, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slides inside the billboard screen */
+.ob-pbb-slide {
+  position: absolute;
+  inset: 0;
+  bottom: 40px;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+  background: #FAF8F3;
+  color: #051F20;
+}
+.ob-pbb-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  z-index: 3;
+}
+.ob-pbb-slide--forest {
+  background: linear-gradient(135deg, #051F20 0%, #163832 100%);
+  color: #FFFFFF;
+}
+.ob-pbb-copy {
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.ob-pbb-kicker {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: rgba(5, 31, 32, 0.08);
+  color: #163832;
+}
+.ob-pbb-slide--forest .ob-pbb-kicker {
+  background: rgba(218, 241, 222, 0.16);
+  color: #DAF1DE;
+}
+.ob-pbb-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+.ob-pbb-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: #314845;
+  max-width: 44ch;
+}
+.ob-pbb-slide--forest .ob-pbb-desc {
+  color: #EBF5EE;
+}
+.ob-pbb-media {
+  position: relative;
+  overflow: hidden;
+  background: #0d2b25;
+}
+.ob-pbb-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ob-pbb-slide.is-active .ob-pbb-media img {
+  transform: scale(1);
+}
+.ob-pbb-badge {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: rgba(5, 31, 32, 0.84);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(8px);
+}
+
+/* Progress bar + clickable 5-step pills below the billboard */
+.ob-pbb-controls {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-top: -6px;
+}
+.ob-pbb-progress {
+  width: 100%;
+  max-width: 520px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(5, 31, 32, 0.14);
+  overflow: hidden;
+}
+.ob-pbb-progress__fill {
+  height: 100%;
+  width: 20%;
+  border-radius: inherit;
+  background: #051F20;
+  transition: width 0.28s ease;
+}
+.ob-pbb-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.ob-pbb-pill {
+  appearance: none;
+  border: 1.5px solid rgba(5, 31, 32, 0.16);
+  background: #FFFFFF;
+  color: #051F20;
+  font-weight: 700;
+  font-size: 0.80rem;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.ob-pbb-pill:hover {
+  border-color: #051F20;
+}
+.ob-pbb-pill.is-active {
+  background: #051F20;
+  color: #FFFFFF;
+  border-color: #051F20;
+}
+
+/* ==========================================================================
+   RESPONSIVE: TABLET & MOBILE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ob-pbb-screen {
+    aspect-ratio: 16 / 9.5;
+    min-height: 360px;
+  }
+  .ob-pbb-copy {
+    padding: 22px 24px;
+  }
+}
+
+@media (max-width: 780px) {
+  .ob-cinema-mask-stage {
+    clip-path: none !important;
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
+  }
+  .ob-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+  .ob-ed-col-5, .ob-ed-col-7, .ob-ed-col-6-a, .ob-ed-col-6-b {
+    grid-column: span 1;
+    margin-top: 0;
+  }
+  /* Mobile vertical hoarding — clean natural height, zero scroll trapping */
+  #jb-process.ob-proc-bb-section {
+    padding: 56px 14px 44px;
+  }
+  .ob-proc-bb-runway {
+    height: auto;
+  }
+  .ob-proc-bb-sticky {
+    position: relative;
+    top: 0;
+    padding: 0;
+  }
+  .ob-pbb-frame {
+    padding: 9px;
+  }
+  .ob-pbb-screen {
+    aspect-ratio: auto;
+    min-height: 455px;
+  }
+  .ob-pbb-slide {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 180px;
+  }
+  .ob-pbb-copy {
+    padding: 18px 18px 12px;
+    gap: 8px;
+  }
+  .ob-pbb-title {
+    font-size: 1.45rem;
+  }
+  .ob-pbb-desc {
+    font-size: 0.85rem;
+  }
+  .ob-pbb-fascia {
+    padding: 0 12px;
+  }
+  .ob-pbb-fascia__step {
+    display: none;
+  }
+  .ob-pbb-supports {
+    width: 100%;
+    height: 28px;
+    justify-content: center;
+  }
+  .ob-pbb-pillar {
+    display: none;
+  }
+  .ob-pbb-pillar--center {
+    display: block;
+  }
+  .ob-pbb-pills {
+    gap: 6px;
+  }
+  .ob-pbb-pill {
+    padding: 6px 11px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-cinema-mask-stage {
+    clip-path: none !important;
+  }
+  .ob-pbb-slide,
+  .ob-pbb-media img,
+  .ob-pbb-assembly {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* High-contrast link specificity override against global forest-master.css */
+a.ob-btn--dark,
+a.ob-btn--dark:hover,
+a.ob-btn--dark:visited,
+button.ob-btn--dark {
+  color: #FFFFFF !important;
+  background-color: #051F20 !important;
+}
+a.ob-btn--ghost-light,
+a.ob-btn--ghost-light:hover,
+a.ob-btn--ghost-light:visited {
+  color: #FFFFFF !important;
+  background-color: rgba(5, 31, 32, 0.56) !important;
+  border-color: rgba(255, 255, 255, 0.72) !important;
+}
+a.ob-btn--mint,
+a.ob-btn--mint:hover,
+a.ob-btn--mint:visited {
+  color: #051F20 !important;
+  background-color: #DAF1DE !important;
+}
+
+@media (max-width: 780px) {
+  .ob-cinema-mask-stage {
+    min-height: 310px !important;
+  }
+  .ob-cinema-scrim {
+    justify-content: center !important;
+    padding: 24px 18px !important;
+  }
+  .ob-cinema-scrim h3 {
+    font-size: 1.45rem !important;
+  }
+  .ob-cinema-scrim p {
+    font-size: 0.86rem !important;
+    margin-bottom: 14px !important;
+  }
+  #jb-process.ob-proc-bb-section {
+    scroll-margin-top: 72px;
+  }
+  .ob-proc-bb-head {
+    padding-top: 12px;
+  }
+}
+
+/* ==========================================================================
+   COMPACT ABOVE-THE-FOLD BILLBOARD & SMOOTH STICKY SCROLL EFFECT (#jb-process)
+   Fits heading + full billboard + @onbords + progress + 5 pills inside 100vh
+   even on shorter laptop screens (e.g. 1366x640 / 1280x720) above bottom dock.
+   ========================================================================== */
+#jb-process.ob-proc-bb-section {
+  padding: 28px 20px 36px !important;
+  overflow: visible !important;
+}
+.ob-proc-bb-runway {
+  height: 340vh !important;
+  overflow: visible !important;
+}
+.ob-proc-bb-sticky {
+  top: 68px !important;
+  padding: 6px 0 12px !important;
+  gap: 8px !important;
+}
+.ob-proc-bb-head {
+  max-width: 920px !important;
+}
+.ob-proc-bb-head .jb-eyebrow {
+  padding: 4px 11px !important;
+  font-size: 0.68rem !important;
+}
+.ob-proc-bb-head .jb-h2 {
+  font-size: clamp(1.45rem, 2.6vw, 2.15rem) !important;
+  line-height: 1.08 !important;
+  margin: 4px 0 2px !important;
+}
+.ob-proc-bb-head .jb-lead {
+  font-size: 0.84rem !important;
+  line-height: 1.35 !important;
+}
+.ob-pbb-stage {
+  max-width: 920px !important;
+  margin: 2px auto 0 !important;
+}
+.ob-pbb-frame {
+  padding: 10px !important;
+}
+.ob-pbb-screen {
+  aspect-ratio: auto !important;
+  height: clamp(290px, 50vh, 380px) !important;
+  min-height: 0 !important;
+}
+.ob-pbb-copy {
+  padding: 20px 26px !important;
+  gap: 9px !important;
+}
+.ob-pbb-title {
+  font-size: clamp(1.35rem, 2.3vw, 2.0rem) !important;
+}
+.ob-pbb-desc {
+  font-size: 0.88rem !important;
+  line-height: 1.45 !important;
+}
+.ob-pbb-fascia {
+  height: 36px !important;
+}
+.ob-pbb-slide {
+  bottom: 36px !important;
+}
+.ob-pbb-supports {
+  height: 18px !important;
+}
+.ob-pbb-controls {
+  margin-top: -2px !important;
+  gap: 7px !important;
+  padding-bottom: 66px; /* clears floating bottom pill dock */
+}
+.ob-pbb-pill {
+  padding: 5px 12px !important;
+  font-size: 0.76rem !important;
+}
+
+@media (max-width: 780px) {
+  #jb-process.ob-proc-bb-section {
+    padding: 40px 14px 36px !important;
+  }
+  .ob-proc-bb-runway {
+    height: auto !important;
+  }
+  .ob-proc-bb-sticky {
+    position: relative !important;
+    top: 0 !important;
+    padding: 0 !important;
+    gap: 10px !important;
+  }
+  .ob-pbb-screen {
+    height: auto !important;
+    min-height: 440px !important;
+  }
+  .ob-pbb-controls {
+    padding-bottom: 72px !important;
+  }
+}
+
+/* Place compact 5-step pills + progress bar right above billboard so dock never hides them */
+@media (min-width: 781px) {
+  .ob-proc-bb-head { order: 1; }
+  .ob-pbb-controls {
+    order: 2;
+    margin-top: 2px !important;
+    padding-bottom: 0 !important;
+    gap: 6px !important;
+  }
+  .ob-pbb-stage { order: 3; }
+  .ob-pbb-screen {
+    height: clamp(275px, 47vh, 360px) !important;
+  }
+}

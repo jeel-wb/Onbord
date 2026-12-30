@@ -1,0 +1,941 @@
+/* ==========================================================================
+   ONBOARDS — Final Targeted Refinements
+   1. Clean 4-item Top Navbar spacing & dropdown polish
+   2. Hero Quick Locality Finder & leaf-enhanced wind state
+   3. ONBOARDS Kids seamless pure-white age character cards
+   4. Interactive 3D Pop-Up Book Learning Journey (#jb-process — replaces hoarding)
+   5. Subtle 3D hover lift for 3 Illustrated Categories (#ob-elo-spotlight)
+   6. Real Ahmedabad MapLibre GL + OpenFreeMap & 66-Locality Search (#jb-tunnel-section)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SIMPLIFIED 4-ITEM NAVBAR POLISH
+   -------------------------------------------------------------------------- */
+.ob-nav-center {
+  gap: 8px;
+}
+.ob-nav-panel {
+  border-radius: 20px;
+  box-shadow: 0 24px 56px rgba(5, 31, 32, 0.16), 0 4px 12px rgba(5, 31, 32, 0.06);
+}
+.ob-nav-trigger:focus-visible,
+.ob-nav-link:focus-visible,
+.ob-nav-cta-list:focus-visible,
+.ob-nav-signin:focus-visible {
+  outline: 2px solid #235347;
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO QUICK LOCALITY FINDER (Compact, Uncluttered, Real Filter Action)
+   -------------------------------------------------------------------------- */
+.ob-hero-finder {
+  margin: 22px auto 0;
+  max-width: 650px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  box-shadow: 0 14px 34px rgba(5, 31, 32, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  z-index: 4;
+}
+.ob-hero-finder__field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ob-hero-finder__icon {
+  color: #235347;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.ob-hero-finder__select {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #051F20;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 7px 4px;
+  cursor: pointer;
+  outline: none;
+  text-overflow: ellipsis;
+}
+.ob-hero-finder__sep {
+  width: 1px;
+  height: 22px;
+  background: rgba(5, 31, 32, 0.12);
+  flex-shrink: 0;
+}
+.ob-hero-finder__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #051F20;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.ob-hero-finder__btn:hover {
+  background: #163832;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(5, 31, 32, 0.18);
+}
+
+/* Smooth wind acceleration for hero pinwheels */
+#jb-hero[data-wind-state="on"] .jb-pinwheel {
+  transition: filter 0.35s ease;
+  filter: drop-shadow(0 0 8px rgba(35, 83, 71, 0.16));
+}
+
+@media (max-width: 640px) {
+  .ob-hero-finder {
+    flex-direction: column;
+    align-items: stretch;
+    border-radius: 20px;
+    padding: 12px;
+    gap: 8px;
+  }
+  .ob-hero-finder__sep {
+    width: 100%;
+    height: 1px;
+  }
+  .ob-hero-finder__btn {
+    width: 100%;
+    padding: 11px 16px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. ONBOARDS KIDS — SEAMLESS PURE-WHITE AGE CARD PRESENTATION
+   -------------------------------------------------------------------------- */
+.ob-kids-age-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid rgba(218, 241, 222, 0.55) !important;
+}
+.ob-kids-age-card__art {
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  padding: 2px;
+}
+.ob-kids-age-card__art img {
+  mix-blend-mode: multiply;
+  filter: none !important;
+  border-radius: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. INTERACTIVE 3D POP-UP BOOK LEARNING JOURNEY (#jb-process)
+      Completely replaces the outdoor hoarding with a warm editorial book
+   -------------------------------------------------------------------------- */
+#jb-process.ob-book-journey {
+  position: relative;
+  padding: 74px 0 86px !important;
+  min-height: auto !important;
+  height: auto !important;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, #EDF6EF 0%, #F7FAF7 55%, #FAF9F4 100%) !important;
+  color: #051F20 !important;
+  overflow: clip;
+  border-top: 1px solid rgba(5, 31, 32, 0.06);
+  border-bottom: 1px solid rgba(5, 31, 32, 0.06);
+}
+
+.ob-book-journey__wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.ob-book-journey__head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 28px;
+}
+.ob-book-journey__head .jb-h2 {
+  color: #051F20 !important;
+  margin: 10px 0 8px;
+}
+.ob-book-journey__head .jb-lead {
+  color: #3a5550;
+  margin: 0 auto;
+  font-size: 0.98rem;
+}
+
+/* Chapter step tabs */
+.ob-pbook-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.ob-pbook-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 31, 32, 0.14);
+  background: #FFFFFF;
+  color: #1c3d37;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+.ob-pbook-tab:hover {
+  border-color: #235347;
+  transform: translateY(-1px);
+}
+.ob-pbook-tab.is-active {
+  background: #051F20;
+  color: #FFFFFF;
+  border-color: #051F20;
+  box-shadow: 0 10px 22px rgba(5, 31, 32, 0.18);
+}
+.ob-pbook-tab__num {
+  font-size: 0.72rem;
+  opacity: 0.72;
+  letter-spacing: 0.04em;
+}
+
+/* 3D Open Hardcover Book Stage */
+.ob-pbook-stage {
+  perspective: 1800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ob-pbook-desk {
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  transform-style: preserve-3d;
+  transform: rotateX(4deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Soft desk cast shadow beneath the open hardcover */
+.ob-pbook-desk::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -22px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(5, 31, 32, 0.24) 0%, rgba(5, 31, 32, 0.08) 55%, transparent 78%);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Forest-green linen hardcover shell */
+.ob-pbook-cover {
+  position: relative;
+  z-index: 2;
+  padding: 13px 15px 17px;
+  border-radius: 20px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(145deg, #0B2B26 0%, #163832 52%, #071F1E 100%);
+  box-shadow:
+    0 24px 54px rgba(5, 31, 32, 0.24),
+    0 6px 14px rgba(5, 31, 32, 0.14),
+    inset 0 1px 0 rgba(218, 241, 222, 0.25);
+}
+
+/* Stacked cream paper block inside hardcover */
+.ob-pbook-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+  min-height: 410px;
+  border-radius: 12px;
+  background: #FFFDF8;
+  box-shadow:
+    0 5px 0 #ECE6D8,
+    0 9px 0 #DFD7C5,
+    inset 0 0 0 1px rgba(5, 31, 32, 0.08);
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+
+/* Realistic book spine crease down the center */
+.ob-pbook-spine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48.5%;
+  width: 34px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(5, 31, 32, 0.04) 22%,
+    rgba(5, 31, 32, 0.18) 49%,
+    rgba(255, 255, 255, 0.55) 52%,
+    rgba(5, 31, 32, 0.10) 68%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Left Page — Editorial Copy & Working CTA */
+.ob-pbook-left {
+  position: relative;
+  padding: 34px 36px 30px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #FCF9F1 0%, #FFFDF8 86%, #F3EFE4 100%);
+  border-radius: 12px 0 0 12px;
+}
+
+.ob-pbook-folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(5, 31, 32, 0.09);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #235347;
+}
+.ob-pbook-folio__brand {
+  color: #5b726d;
+  font-weight: 700;
+}
+
+.ob-pbook-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  color: #051F20;
+}
+.ob-pbook-desc {
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #36504b;
+}
+
+.ob-pbook-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+.ob-pbook-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #E9F5EC;
+  color: #163832;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ob-pbook-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+}
+.ob-pbook-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ob-pbook-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(5, 31, 32, 0.16);
+  background: #FFFFFF;
+  color: #051F20;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.ob-pbook-arrow:hover:not(:disabled) {
+  background: #051F20;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+.ob-pbook-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Right Page — 3D Pop-Up Paper-Craft Scene */
+.ob-pbook-right {
+  position: relative;
+  padding: 28px 32px 26px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse 75% 60% at 55% 48%, rgba(218, 241, 222, 0.42) 0%, transparent 72%),
+    linear-gradient(270deg, #FCF9F1 0%, #FFFDF8 86%, #F3EFE4 100%);
+  border-radius: 0 12px 12px 0;
+  transform-style: preserve-3d;
+}
+
+.ob-pbook-popup-stage {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 276px;
+  perspective: 1100px;
+}
+
+/* Ground fold shadow under the pop-up diorama */
+.ob-pbook-popup-shadow {
+  position: absolute;
+  bottom: 8px;
+  left: 10%;
+  right: 10%;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(5, 31, 32, 0.26) 0%, transparent 72%);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+/* Rising 3D Pop-Up Card */
+.ob-pbook-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  padding: 10px 10px 14px;
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  box-shadow:
+    0 22px 42px rgba(5, 31, 32, 0.18),
+    0 4px 10px rgba(5, 31, 32, 0.08);
+  transform-origin: center bottom;
+  transform: rotateX(-8deg) rotateY(-4deg) translateZ(18px);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.ob-pbook-spread.is-turning .ob-pbook-popup-card {
+  transform: rotateX(-34deg) scale(0.94) translateY(10px);
+  opacity: 0.45;
+}
+
+.ob-pbook-popup-imgwrap {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #0d2e29;
+}
+.ob-pbook-popup-imgwrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ob-pbook-popup-card:hover .ob-pbook-popup-imgwrap img {
+  transform: scale(1.04);
+}
+
+.ob-pbook-popup-chip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(5, 31, 32, 0.86);
+  color: #DAF1DE;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+}
+
+.ob-pbook-popup-caption {
+  margin-top: 11px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #163832;
+}
+.ob-pbook-popup-caption span:last-child {
+  color: #4f6a64;
+  font-weight: 600;
+}
+
+/* Turning paper leaf overlay */
+.ob-pbook-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48.5%;
+  width: 51.5%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #F1ECDF 0%, #FFFDF8 24%, #F9F5EB 100%);
+  border-radius: 0 12px 12px 0;
+  box-shadow: -8px 0 24px rgba(5, 31, 32, 0.14);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 8;
+}
+.ob-pbook-leaf.is-flipping-next {
+  animation: obLeafNext 0.56s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+.ob-pbook-leaf.is-flipping-prev {
+  animation: obLeafPrev 0.56s cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+}
+
+@keyframes obLeafNext {
+  0%   { opacity: 0.96; transform: rotateY(0deg); }
+  50%  { opacity: 0.98; transform: rotateY(-95deg); }
+  100% { opacity: 0;    transform: rotateY(-178deg); }
+}
+@keyframes obLeafPrev {
+  0%   { opacity: 0.96; transform: rotateY(-178deg); }
+  50%  { opacity: 0.98; transform: rotateY(-85deg); }
+  100% { opacity: 0;    transform: rotateY(0deg); }
+}
+
+.ob-pbook-foot {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #4f6a64;
+}
+
+/* Progress dots below book */
+.ob-pbook-progress {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ob-pbook-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(5, 31, 32, 0.18);
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.ob-pbook-dot.is-active {
+  width: 28px;
+  background: #051F20;
+}
+
+@media (max-width: 860px) {
+  #jb-process.ob-book-journey {
+    padding: 54px 0 64px !important;
+  }
+  .ob-pbook-desk {
+    transform: none;
+  }
+  .ob-pbook-cover {
+    padding: 10px 10px 13px;
+    border-radius: 18px;
+  }
+  .ob-pbook-spread {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .ob-pbook-spine,
+  .ob-pbook-leaf {
+    display: none;
+  }
+  .ob-pbook-right {
+    order: -1;
+    border-radius: 12px 12px 0 0;
+    padding: 20px 18px 14px;
+  }
+  .ob-pbook-left {
+    border-radius: 0 0 12px 12px;
+    padding: 20px 20px 22px;
+  }
+  .ob-pbook-popup-stage {
+    min-height: 210px;
+  }
+  .ob-pbook-popup-card {
+    transform: none;
+    max-width: 100%;
+  }
+  .ob-pbook-popup-imgwrap {
+    height: 185px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. THREE ILLUSTRATED CATEGORIES — SUBTLE DEPTH LIFT (#ob-elo-spotlight)
+   -------------------------------------------------------------------------- */
+#ob-elo-spotlight .ob-elo-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+#ob-elo-spotlight .ob-elo-card:hover {
+  transform: translateY(-6px);
+}
+#ob-elo-spotlight .ob-elo-card:hover .ob-elo-photo img {
+  transform: scale(1.04);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   6. REAL AHMEDABAD MAP (MAPLIBRE GL + OPENFREEMAP) (#jb-tunnel-section)
+   -------------------------------------------------------------------------- */
+.ob-realmap-layout {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.ob-realmap-stage {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  min-height: 500px;
+  background: #EAF3EC;
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  box-shadow: 0 22px 54px rgba(5, 31, 32, 0.11);
+}
+
+.ob-realmap-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top-left badge & 3D/2D view toggle */
+.ob-realmap-hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ob-realmap-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(5, 31, 32, 0.90);
+  color: #DAF1DE;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+.ob-realmap-badge .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7EE0A5;
+}
+.ob-realmap-viewbtn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 31, 32, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  color: #051F20;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(5, 31, 32, 0.10);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.ob-realmap-viewbtn:hover,
+.ob-realmap-viewbtn[aria-pressed="true"] {
+  background: #051F20;
+  color: #DAF1DE;
+}
+
+/* Custom MapLibre HTML Locality Marker */
+.ob-ml-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 999px;
+  border: 1.5px solid #FFFFFF;
+  background: #051F20;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(5, 31, 32, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+  white-space: nowrap;
+}
+.ob-ml-marker__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8BE0AC;
+  flex-shrink: 0;
+}
+.ob-ml-marker:hover,
+.ob-ml-marker.is-active {
+  background: #235347;
+  transform: scale(1.08);
+  z-index: 5;
+}
+.ob-ml-marker.is-active .ob-ml-marker__dot {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(139, 224, 172, 0.45);
+}
+
+/* Bottom floating callout over map */
+.ob-realmap-callout {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: rgba(5, 31, 32, 0.92);
+  color: #FFFFFF;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 32px rgba(5, 31, 32, 0.26);
+}
+.ob-realmap-callout__zone {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #A7DFB9;
+}
+.ob-realmap-callout__name {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+/* Graceful 2D / Offline / Reduced-Motion Fallback inside map container */
+.ob-realmap-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 26px 104px;
+  background:
+    radial-gradient(ellipse 80% 60% at 80% 20%, rgba(167, 223, 185, 0.35), transparent 65%),
+    linear-gradient(155deg, #EEF6F0 0%, #F8FBF8 100%);
+  color: #051F20;
+}
+.ob-realmap-stage.is-fallback .ob-realmap-fallback {
+  display: flex;
+}
+.ob-realmap-fallback__title {
+  margin: 0 0 6px;
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: #051F20;
+}
+.ob-realmap-fallback__sub {
+  margin: 0 0 18px;
+  font-size: 0.88rem;
+  color: #3a5550;
+  max-width: 54ch;
+}
+.ob-realmap-fallback__zones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ob-fb-zone-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(5, 31, 32, 0.10);
+  border-radius: 14px;
+  padding: 13px;
+}
+.ob-fb-zone-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #235347;
+}
+.ob-fb-zone-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ob-fb-zone-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  background: #F4F9F5;
+  color: #051F20;
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ob-fb-zone-chip.is-active,
+.ob-fb-zone-chip:hover {
+  background: #051F20;
+  color: #FFFFFF;
+  border-color: #051F20;
+}
+
+/* Right-hand Locality Search & List Panel */
+.ob-realmap-panel {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 18px;
+  border: 1px solid rgba(5, 31, 32, 0.10);
+  box-shadow: 0 18px 42px rgba(5, 31, 32, 0.07);
+}
+.ob-loc-search-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+.ob-loc-search {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border-radius: 14px;
+  border: 1px solid rgba(5, 31, 32, 0.15);
+  background: #F6FAF7;
+  color: #051F20;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.ob-loc-search:focus {
+  border-color: #235347;
+  background: #FFFFFF;
+}
+.ob-loc-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #3a5550;
+  pointer-events: none;
+}
+.ob-realmap-panel .ob-loc-list {
+  flex: 1 1 auto;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin: 0 0 12px;
+}
+.ob-realmap-attr {
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: #546e68;
+  text-align: center;
+}
+.ob-realmap-attr a {
+  color: #163832;
+  font-weight: 600;
+}
+
+/* Keep MapLibre attribution cleanly above callout */
+.ob-realmap-stage .maplibregl-ctrl-bottom-right {
+  bottom: 92px;
+  right: 10px;
+}
+.ob-realmap-stage .maplibregl-ctrl-top-right {
+  top: 12px;
+  right: 12px;
+}
+
+@media (max-width: 960px) {
+  .ob-realmap-layout {
+    grid-template-columns: 1fr;
+  }
+  .ob-realmap-stage {
+    min-height: 430px;
+  }
+  .ob-realmap-fallback__zones {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-pbook-desk,
+  .ob-pbook-popup-card,
+  .ob-pbook-leaf {
+    transition: none !important;
+    animation: none !important;
+  }
+}

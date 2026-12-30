@@ -261,10 +261,30 @@ router.get('/kids/seo/:category/:locality', async (req, res, next) => {
 });
 
 // 5. Blog Endpoints
+function enrichBlogPost(row) {
+  const md = String(row.body_md || '');
+  const words = md.replace(/[#*_`>\-[\]()]/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+  const readingTimeMin = Math.max(1, Math.ceil(words / 180));
+  const titleAndCat = `${row.title || ''} ${row.category || ''}`.toLowerCase();
+  const isGuide = /guide|checklist|planning|safety|playzone|how to/.test(titleAndCat);
+  const articleType = isGuide ? 'guide' : 'blog';
+  const { body_md, ...rest } = row;
+  return {
+    ...rest,
+    word_count: words,
+    reading_time_min: readingTimeMin,
+    article_type: articleType,
+    article_type_label: isGuide ? 'Parent Guide' : 'Activity Blog'
+  };
+}
+
 router.get('/blog', async (_req, res, next) => {
   try {
-    const items = await all('SELECT id, slug, title, category, excerpt, cover_image, view_count, published_at FROM blog_posts WHERE is_published = 1 ORDER BY published_at DESC');
-    res.json({ city: APP_CITY, items });
+    const rows = await all(
+      'SELECT id, slug, title, category, excerpt, body_md, cover_image, view_count, published_at FROM blog_posts WHERE is_published = 1 ORDER BY published_at DESC, id DESC'
+    );
+    const items = rows.map(enrichBlogPost);
+    res.json({ city: APP_CITY, items, posts: items });
   } catch (err) { next(err); }
 });
 
@@ -273,7 +293,17 @@ router.get('/blog/:slug', async (req, res, next) => {
     const post = await get('SELECT * FROM blog_posts WHERE slug = ? AND is_published = 1', [String(req.params.slug || '').trim()]);
     if (!post) return res.status(404).json({ error: 'Article not found.' });
     await run('UPDATE blog_posts SET view_count = view_count + 1 WHERE id = ?', [post.id]);
-    res.json({ city: APP_CITY, post });
+    const meta = enrichBlogPost(post);
+    const relatedRows = await all(
+      'SELECT id, slug, title, category, excerpt, body_md, cover_image, view_count, published_at FROM blog_posts WHERE is_published = 1 AND id != ? ORDER BY published_at DESC, id DESC LIMIT 3',
+      [post.id]
+    );
+    const related = relatedRows.map(enrichBlogPost);
+    res.json({
+      city: APP_CITY,
+      post: { ...post, reading_time_min: meta.reading_time_min, word_count: meta.word_count, article_type: meta.article_type, article_type_label: meta.article_type_label },
+      related
+    });
   } catch (err) { next(err); }
 });
 

@@ -1,245 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Select Account Category — ONBOARDS Profile</title>
-<meta name="description" content="Choose whether you are signing in or registering as a Student / Parent or a College / Institute.">
-<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/onboards-theme.css">
-<script>document.documentElement.classList.add('js');</script>
-
-<link rel="stylesheet" href="assets/css/framer-experience.css">
-<link rel="stylesheet" href="assets/css/premium-refresh.css">
-<link rel="stylesheet" href="assets/css/covilla-master.css">
-
-
-
-<link rel="stylesheet" href="/assets/css/editorial.css">
-<script defer src="/js/editorial.js"></script>
-<link rel="stylesheet" href="assets/css/onboards-2026.css">
-<link rel="stylesheet" href="assets/css/forest-master.css">
-  <link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Choose Your Account | ONBOARDS Ahmedabad</title>
+  <meta name="description" content="Choose your ONBOARDS Ahmedabad portal — Student / Parent or College / Institute — across all 66 Ahmedabad localities.">
+  <link rel="icon" type="image/png" href="/assets/icons/onbord-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/adventure-world.css">
+  <link rel="stylesheet" href="/assets/css/adventure-world-polish.css">
+  <link rel="stylesheet" href="/assets/css/onboards-ui-polish.css">
+  <link rel="stylesheet" href="/assets/css/ob-final-polish.css">
 </head>
-<body class="ob-auth-compact">
-<a class="skip" href="#main-content">Skip to main content</a>
+<body class="aw-body obf-body">
 
-<div class="loader" aria-hidden="true">
-  <div class="loader-inner">
-    <div class="loader-brand">
-      <img class="loader-logo" src="assets/icons/onbord-logo.png" alt="" width="114" height="76">
-      <div class="loader-text-group">
-        <div class="loader-stamp"><span class="wordmark">ONBOARDS <i>•</i> AHM</span></div>
-        <p class="loader-sub">Hyper-Local Education Discovery • Ahmedabad, Gujarat</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<header class="pill" data-header>
-  <a class="pill-book" href="index.html#discovery-section">
-    <span class="pb-l">Find Listings</span>
-    <span class="pb-s">Explore</span>
-  </a>
-  <a class="pill-logo" href="index.html" aria-label="ONBOARDS Home">
-    <span class="brand-logo-zone">
-      <img class="brand-logo-zone__img" src="assets/icons/onbord-logo.png" alt="ONBOARDS Official Logo" width="52" height="35">
-      <span class="brand-logo-zone__text wordmark">ONBOARDS</span>
-    </span>
-  </a>
-  <button class="pill-menu" type="button" aria-expanded="false" aria-controls="overlay" aria-label="Open navigation menu">
-    <span class="pill-menu-label">Menu</span>
-    <span class="burger" aria-hidden="true"><i></i><i></i></span>
-  </button>
-</header>
-
-<div class="overlay" id="overlay" hidden>
-  <div class="overlay-inner">
-    <nav class="overlay-nav" aria-label="Primary Navigation">
-      <a href="index.html" style="--i:0" data-img="assets/images/hero-campus.webp">
-        <small>01</small><span>Discover</span><em>65 Ahmedabad Areas</em>
+  <header class="aw-topbar" id="bms-header">
+    <div class="aw-topbar__inner">
+      <a class="aw-brand" href="/" aria-label="ONBOARDS Home">
+        <img src="/assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+        <span>ONBOARDS</span>
       </a>
-      <a href="index.html#discovery-section" style="--i:1" data-img="assets/images/learning-studio.webp">
-        <small>02</small><span>Streams &amp; Listings</span><em>30 Demo Listings</em>
-      </a>
-      <a href="about.html" style="--i:2" data-img="assets/images/hero-campus.webp">
-        <small>03</small><span>About ONBOARDS</span><em>Area-First Mission</em>
-      </a>
-      <a href="account-type.html" style="--i:3" data-img="assets/images/hero-campus.webp" aria-current="page">
-        <small>04</small><span>Profile / Account</span><em>Student or Institute</em>
-      </a>
-      <a href="student-login.html" style="--i:4" data-img="assets/images/learning-studio.webp">
-        <small>05</small><span>Student / Parent</span><em>Demo Login</em>
-      </a>
-      <a href="institute-login.html" style="--i:5" data-img="assets/images/hero-campus.webp">
-        <small>06</small><span>College / Institute</span><em>Partner Portal</em>
-      </a>
-      <a href="contact.html" style="--i:6" data-img="assets/images/event-library.webp">
-        <small>07</small><span>Contact Us</span><em>Ahmedabad Support</em>
-      </a>
-</nav>
-    <div class="overlay-side">
-      <div class="overlay-img">
-        <img src="assets/images/hero-campus.webp" alt="ONBOARDS Ahmedabad Education Discovery Preview">
-      </div>
-      <div class="overlay-info">
-        <span>Ahmedabad, Gujarat • 5 Streams • 65 Localities</span>
-        <button class="motion-btn" id="reduce-motion-btn" type="button" role="switch" aria-checked="false">Reduce Motion: Off</button>
-      </div>
-    </div>
-  </div>
-</div>
-<main id="main-content">
-  <section class="phead">
-    <div class="wrap phead-inner">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="index.html">Home</a><span>/</span><span aria-current="page">Account Category</span>
+      <nav class="aw-nav" aria-label="Main navigation">
+        <a href="/category.html?category=education">Education</a>
+        <a href="/kids">Kids &amp; Events</a>
+        <a href="/institutes.html">Institutes</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact Us</a>
       </nav>
-      <p class="label">Dual Account Journeys</p>
-      <h1 class="mega mega--sm" data-split>Who Are You? Select Your Account Category</h1>
-      <p class="phead-lead">Choose your ONBOARDS prototype portal to test login or registration flows. No passwords are saved in browser storage.</p>
+      <div class="aw-nav-actions">
+        <a class="aw-btn-ghost" href="/account-type.html" aria-current="page">Sign In</a>
+        <a class="aw-btn-solid" href="/category.html?category=education">Explore →</a>
+        <button class="aw-burger" id="aw-burger-btn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
     </div>
-  </section>
+    <div class="aw-mobile-drawer" id="aw-mobile-drawer">
+      <a href="/category.html?category=education">Education</a>
+      <a href="/kids">Kids &amp; Events</a>
+      <a href="/institutes.html">Institutes</a>
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact Us</a>
+      <a href="/account-type.html">Sign In</a>
+    </div>
+  </header>
 
-  <section class="section-pad">
-    <div class="wrap pgrid pgrid--2">
-      <article class="pcard" data-reveal style="--i:0">
-        <img src="assets/images/learning-studio.webp" alt="Student and Parent Journey" style="width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:16px">
-        <p class="label">Learner Portal</p>
-        <h2>Student / Parents</h2>
-        <p>Discover nearby Tuition, Courses, Events, Institutions, and Study Spaces across 65 Ahmedabad localities.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
-          <a class="btn btn-sm" href="student-login.html">Student Login <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <a class="btn btn-sm btn-ghost" href="student-register.html">Register Profile</a>
+  <main id="main-content" class="obf-wrap">
+    <nav class="obf-crumb" aria-label="Breadcrumb">
+      <a href="/">Home</a> <span>/</span> <span>Choose Account</span>
+    </nav>
+
+    <section class="obf-gateway-head obf-reveal">
+      <span class="obf-kicker"><span class="obf-dot"></span> Ahmedabad • 66 Localities</span>
+      <h1 class="obf-h1">Your learning journey <em>starts here.</em></h1>
+      <p class="obf-lead">Select your portal to sign in or create an account. Every learner, parent, and partner institute gets a dedicated workspace with real-time seat tracking.</p>
+    </section>
+
+    <section class="obf-worlds-grid" aria-label="Select your account type">
+      <!-- Student / Parent World -->
+      <article class="obf-world-card ob-glow-card obf-reveal">
+        <div class="obf-world-stage">
+          <img src="/assets/images/world-student-desk.webp" alt="3D miniature illustration of a cozy student and parent study desk with books, tablet schedule, and the ONBOARDS green felt mascot">
+          <span class="obf-world-pill">Learner &amp; Family Portal</span>
+          <span class="obf-world-pill obf-world-pill--light">Conceptual 3D World</span>
+        </div>
+        <div class="obf-world-body">
+          <div class="obf-world-role">Student / Parent</div>
+          <h2 class="obf-world-title">Explore, compare &amp; book seats</h2>
+          <p class="obf-world-desc">Discover tuitions, skill courses, kids playzones, STEM labs, workshops, and study spaces across all 66 Ahmedabad localities.</p>
+          <div class="obf-world-perks">
+            <span class="obf-perk">Instant Bookings</span>
+            <span class="obf-perk">QR Pickup Pass</span>
+            <span class="obf-perk">Saved Shortlists</span>
+          </div>
+          <div class="obf-world-actions">
+            <a class="obf-btn-primary" href="/student-login.html">Student Login →</a>
+            <a class="obf-btn-secondary" href="/student-register.html">Register Profile</a>
+          </div>
         </div>
       </article>
 
-      <article class="pcard" data-reveal style="--i:1">
-        <img src="assets/images/hero-campus.webp" alt="College and Institute Journey" style="width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:16px">
-        <p class="label">Partner Portal</p>
-        <h2>College / Institute</h2>
-        <p>Onboard your coaching centre, academy, college, or event organizer profile by Ahmedabad locality and stream.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
-          <a class="btn btn-sm" href="institute-login.html">Institute Login <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <a class="btn btn-sm btn-ghost" href="institute-register.html">Register Institute</a>
+      <!-- College / Institute World -->
+      <article class="obf-world-card ob-glow-card obf-reveal">
+        <div class="obf-world-stage">
+          <img src="/assets/images/world-institute-campus.webp" alt="3D miniature illustration of a modern Ahmedabad college campus courtyard with classrooms and a floating translucent schedule dashboard">
+          <span class="obf-world-pill">Partner Workspace</span>
+          <span class="obf-world-pill obf-world-pill--light">Conceptual 3D World</span>
+        </div>
+        <div class="obf-world-body">
+          <div class="obf-world-role">College / Institute</div>
+          <h2 class="obf-world-title">Manage batches &amp; enquiries</h2>
+          <p class="obf-world-desc">Publish verified courses, coaching batches, campus profiles, and weekend kids events with live seat counts and parent leads.</p>
+          <div class="obf-world-perks">
+            <span class="obf-perk">Batch Capacity</span>
+            <span class="obf-perk">QR Check-In</span>
+            <span class="obf-perk">Lead Tracking</span>
+          </div>
+          <div class="obf-world-actions">
+            <a class="obf-btn-primary" href="/institute-login.html">Institute Login →</a>
+            <a class="obf-btn-secondary" href="/institute-register.html">Register Institute</a>
+          </div>
         </div>
       </article>
-    </div>
-  </section>
-</main>
-<footer class="foot">
-  <div class="ticker ticker--foot" aria-hidden="true">
-    <div class="ticker-track">
-      <span>ONBOARDS • AHMEDABAD, GUJARAT</span><i>•</i>
-      <span>TUITION</span><i>•</i>
-      <span>COURSE</span><i>•</i>
-      <span>EVENT</span><i>•</i>
-      <span>INSTITUTION</span><i>•</i>
-      <span>OTHER</span><i>•</i>
-      <span>NAVRANGPURA • SATELLITE • BOPAL • VASTRAPUR • MANINAGAR</span><i>•</i>
-      <span>ONBOARDS • AHMEDABAD, GUJARAT</span><i>•</i>
-      <span>TUITION</span><i>•</i>
-      <span>COURSE</span><i>•</i>
-      <span>EVENT</span><i>•</i>
-      <span>INSTITUTION</span><i>•</i>
-      <span>OTHER</span><i>•</i>
-      <span>NAVRANGPURA • SATELLITE • BOPAL • VASTRAPUR • MANINAGAR</span><i>•</i>
-    </div>
-  </div>
+    </section>
 
-  <div class="foot-frame">
-    <div class="foot-stamps" data-stamps title="Click anywhere to stamp">
-      <span class="foot-stamp is-main" style="--x:50%;--y:44%;--r:-3deg"><span class="wordmark">ONBOARDS <i>•</i> AHMEDABAD</span></span>
-      <span class="foot-stamp" style="--x:20%;--y:28%;--r:-11deg"><span class="wordmark">TUITION</span></span>
-      <span class="foot-stamp" style="--x:80%;--y:32%;--r:9deg"><span class="wordmark">INSTITUTION</span></span>
-      <span class="foot-clic" aria-hidden="true">Click</span>
-      <div class="foot-cta">
-        <a class="btn btn-sm" href="index.html#discovery-section">Explore 65 Localities <span class="arr" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-        <a class="btn btn-sm btn-ghost" href="account-type.html">Select Account Category</a>
+    <div class="obf-gateway-trust obf-reveal">
+      <span>Protected sessions with role-based access &amp; guardian consent checks for minors.</span>
+      <a href="/contact.html?topic=booking">Need help signing in? Contact Support →</a>
+      <a href="/about.html">About ONBOARDS</a>
+    </div>
+  </main>
+
+  <footer class="obf-footer" aria-label="ONBOARDS Footer">
+    <div class="obf-footer__top">
+      <div class="obf-footer__brand">
+        <a class="obf-footer__logo" href="/" aria-label="ONBOARDS Home">
+          <img class="obf-footer__logo-mark" src="/assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+          <span>ONBOARDS</span>
+        </a>
+        <p class="obf-footer__tagline">Hyper-local learning, kids activities, events, and institute discovery for Ahmedabad families.</p>
+        <span class="obf-footer__badge">66 Ahmedabad Localities</span>
+      </div>
+      <div class="obf-footer__col">
+        <h4>Education</h4>
+        <ul>
+          <li><a href="/category.html?category=education">All Opportunities</a></li>
+          <li><a href="/category.html?category=tuition">Tuition Classes</a></li>
+          <li><a href="/category.html?category=course">Skill Courses</a></li>
+        </ul>
+      </div>
+      <div class="obf-footer__col">
+        <h4>Kids &amp; Events</h4>
+        <ul>
+          <li><a href="/kids">Kids Hub</a></li>
+          <li><a href="/playzone">Playzones</a></li>
+          <li><a href="/camps">Seasonal Camps</a></li>
+          <li><a href="/birthday-party">Birthday Studio</a></li>
+          <li><a href="/blog">Parent Guides</a></li>
+        </ul>
+      </div>
+      <div class="obf-footer__col">
+        <h4>Institutes</h4>
+        <ul>
+          <li><a href="/institutes.html">Campuses Directory</a></li>
+          <li><a href="/institute-login.html">Partner Login</a></li>
+          <li><a href="/institute-register.html">Register Institute</a></li>
+          <li><a href="/list-your-event">List an Event</a></li>
+        </ul>
+      </div>
+      <div class="obf-footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about.html">About Us</a></li>
+          <li><a href="/contact.html">Contact Us</a></li>
+          <li><a href="/account-type.html">Account Portal</a></li>
+        </ul>
+      </div>
+      <div class="obf-footer__col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="/faq/parents">Parent FAQs</a></li>
+          <li><a href="/faq/vendors">Vendor FAQs</a></li>
+          <li><a href="/cancellation-policy">Cancellation Policy</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+        </ul>
       </div>
     </div>
-
-    <div class="foot-grid">
+    <div class="obf-footer__mid">
       <div>
-        <h3>Platform Scope</h3>
-        <p>Hyper-local education discovery prototype for Ahmedabad, Gujarat across Tuition, Course, Event, Institution, and Other streams.</p>
+        <div class="obf-footer__news-label">Request Ahmedabad updates</div>
+        <div class="obf-footer__news-sub">Submit your email to send an updates request via our enquiry desk.</div>
       </div>
-      <div>
-        <h3>Official Contact</h3>
-        <p>[Client Official Email — To Be Supplied]<br>[Client Official Phone — To Be Supplied]<br>[Client Registered Office Address — Ahmedabad, Gujarat]</p>
-      </div>
-      <div>
-        <h3>Prototype Notice</h3>
-        <p>All 30 listings carry a Sample Demo Listing badge. Passwords are never stored in browser storage.</p>
-      </div>
-      <div>
-        <h3>Prototype Updates</h3>
-        <form class="newsletter" data-form novalidate>
-          <label class="sr" for="foot-newsletter-email">Email address</label>
-          <input id="foot-newsletter-email" type="email" placeholder="you@example.com" required>
-          <button type="submit">Notify &rarr;</button>
-          <p class="form-msg" role="status" aria-live="polite"></p>
-        </form>
+      <form class="obf-footer__news-form" data-ob-updates-form novalidate>
+        <input type="email" placeholder="you@example.com" aria-label="Email for Ahmedabad updates request" required>
+        <button type="submit">Request →</button>
+      </form>
+      <div data-ob-updates-msg style="width:100%;font-size:0.78rem;color:#b8eed1;"></div>
+    </div>
+    <div class="obf-footer__bottom">
+      <span>© 2026 ONBOARDS • Ahmedabad, Gujarat</span>
+      <div class="obf-footer__legal">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/contact.html">Support Enquiry</a>
+        <button type="button" class="obf-back-top" data-ob-top>Back to top ↑</button>
       </div>
     </div>
+  </footer>
 
-    <div class="foot-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="account-type.html">Account Type</a>
-      <a href="student-login.html">Student Login</a>
-      <a href="institute-login.html">Institute Login</a>
-      <a href="contact.html">Contact Us</a>
-    </div>
-
-    <div class="foot-legal">
-      <span>&copy; ONBOARDS • Hyper-Local Education Discovery Prototype (Ahmedabad, Gujarat)</span>
-      <span>
-        <button class="linklike" type="button" data-cookie-open>Cookie Preferences</button>
-        <a href="about.html">Prototype Scope</a>
-      </span>
-    </div>
-  </div>
-</footer>
-
-<aside class="cookie" data-cookie hidden aria-label="Cookie Preferences">
-  <p class="cookie-title">Local Preferences</p>
-  <p>ONBOARDS prototype stores only local UI preferences (motion &amp; consent). No credentials or passwords are ever saved.</p>
-  <div class="cookie-prefs" data-cookie-prefs hidden>
-    <label class="switch">
-      <input type="checkbox" name="analytics">
-      <span></span>
-      <strong>Discovery Analytics</strong>
-      <small>Local stream and locality filter preferences</small>
-    </label>
-    <label class="switch">
-      <input type="checkbox" name="marketing">
-      <span></span>
-      <strong>Prototype Alerts</strong>
-      <small>Optional local notification preferences</small>
-    </label>
-  </div>
-  <div class="cookie-actions">
-    <button class="cookie-yes" type="button" data-cookie-accept>Accept</button>
-    <button type="button" data-cookie-reject>Essential Only</button>
-    <button type="button" data-cookie-custom>Preferences</button>
-    <button type="button" data-cookie-save hidden>Save</button>
-  </div>
-</aside>
-
-
-<script src="js/data.js"></script>
-
-<script src="js/main.js"></script>
-<script src="assets/js/site.js"></script>
-<script defer src="js/chatbot.js"></script>
-<script defer src="/vendor/gsap/gsap.min.js"></script>
-<script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
-<script defer src="/js/motion-system.js"></script>
-<script defer src="js/framer-experience.js"></script>
-<script src="js/covilla-motion.js" defer></script>
-  <script src="js/smooth-transitions.js" defer></script>
-  <script src="/js/onboards-3d-suite.js" defer></script>
+  <script src="/js/adventure-world.js" defer></script>
+  <script src="/js/ob-final-polish.js" defer></script>
 </body>
 </html>

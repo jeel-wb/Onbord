@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   ONBOARDS — SIGNATURE AHMEDABAD OUTDOOR BILLBOARD & EDITORIAL JOURNEY
+   Unified Forest (#051F20 / #0B2B26 / #163832 / #235347), Mint (#DAF1DE),
+   Sage (#8EB69B), Ivory (#F7F5EE). Accessible high-contrast tokens.
+   Zero Google Fonts — crisp local editorial serif + neo-grotesque sans.
+   ========================================================================== */
+
+:root {
+  --ob-ink: #051F20;
+  --ob-forest-900: #0B2B26;
+  --ob-forest-800: #163832;
+  --ob-forest-700: #235347;
+  --ob-sage: #8EB69B;
+  --ob-mint: #DAF1DE;
+  --ob-ivory: #F7F5EE;
+  --ob-surface: #FFFFFF;
+  --ob-muted: #465B55;
+  --ob-border: rgba(5, 31, 32, 0.12);
+  --ob-serif-accent: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --ob-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Global accessible contrast fixes across all buttons & dark surfaces */
+.jb-topbar .jb-pill-link {
+  color: var(--ob-ink) !important;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(5, 31, 32, 0.14);
+}
+.jb-topbar .jb-pill-link:hover {
+  background: var(--ob-mint);
+  color: var(--ob-ink) !important;
+}
+.jb-topbar .jb-pill-link--primary,
+.jb-topbar .jb-pill-link--primary:visited {
+  background: var(--ob-ink) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ob-ink) !important;
+}
+.jb-topbar .jb-pill-link--primary:hover {
+  background: var(--ob-forest-700) !important;
+  color: #FFFFFF !important;
+}
+
+.ob-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: var(--ob-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+.ob-btn:focus-visible {
+  outline: 3px solid var(--ob-sage);
+  outline-offset: 2px;
+}
+.ob-btn:hover { transform: translateY(-1px); }
+
+.ob-btn--mint {
+  background: var(--ob-mint) !important;
+  color: var(--ob-ink) !important;
+  border-color: var(--ob-mint) !important;
+}
+.ob-btn--mint:hover {
+  background: #FFFFFF !important;
+  color: var(--ob-ink) !important;
+}
+.ob-btn--dark {
+  background: var(--ob-ink) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ob-ink) !important;
+}
+.ob-btn--dark:hover {
+  background: var(--ob-forest-700) !important;
+  color: #FFFFFF !important;
+}
+.ob-btn--glass {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(218, 241, 222, 0.58) !important;
+  backdrop-filter: blur(8px);
+}
+.ob-btn--glass:hover {
+  background: rgba(218, 241, 222, 0.26) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ob-mint) !important;
+}
+.ob-btn--outline-dark {
+  background: #FFFFFF !important;
+  color: var(--ob-ink) !important;
+  border-color: rgba(5, 31, 32, 0.28) !important;
+}
+.ob-btn--outline-dark:hover {
+  background: var(--ob-mint) !important;
+  border-color: var(--ob-forest-700) !important;
+  color: var(--ob-ink) !important;
+}
+
+.ob-editorial-italic {
+  font-family: var(--ob-serif-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   1. SIGNATURE REALISTIC OUTDOOR BILLBOARD STAGE (Ahmedabad Street Hoarding)
+   ========================================================================== */
+.ob-bb-runway {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 18%, rgba(35, 83, 71, 0.34) 0%, transparent 62%),
+    linear-gradient(180deg, #061719 0%, #0A2221 48%, #0E2925 74%, #051617 100%);
+  color: #FFFFFF;
+  overflow-x: clip;
+  padding: 28px 0 0;
+}
+
+/* Scroll-linked sticky stage on desktop/tablet (never traps scrolling) */
+.ob-bb-sticky {
+  position: relative;
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 78px 24px 96px;
+  overflow: hidden;
+  perspective: 1600px;
+}
+
+/* Optional lightweight Three.js twilight particle & depth canvas */
+.ob-bb-webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* Authentic Ahmedabad twilight street skyline silhouette & warm horizon glow */
+.ob-bb-skyline {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 36%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 44% at 50% 96%, rgba(218, 241, 222, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, transparent 0%, rgba(5, 22, 23, 0.72) 56%, #041213 100%);
+}
+.ob-bb-skyline svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 145px;
+  opacity: 0.34;
+}
+
+/* Architectural Hoarding Assembly */
+.ob-bb-assembly {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Top ambient eyebrow outside the metal frame */
+.ob-bb-stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1040px;
+  margin-bottom: 14px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ob-bb-loc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(218, 241, 222, 0.12);
+  border: 1px solid rgba(218, 241, 222, 0.32);
+  color: var(--ob-mint);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ob-bb-loc-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8EB69B;
+  box-shadow: 0 0 0 3px rgba(142, 182, 155, 0.28);
+}
+.ob-bb-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ob-bb-progress-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(218, 241, 222, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+.ob-bb-progress-track {
+  width: 120px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.ob-bb-progress-fill {
+  height: 100%;
+  width: 25%;
+  border-radius: 999px;
+  background: var(--ob-mint);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Galvanized steel outer hoarding frame */
+.ob-bb-frame {
+  position: relative;
+  width: 100%;
+  padding: 16px;
+  border-radius: 6px;
+  background:
+    linear-gradient(145deg, #525B59 0%, #2C3331 32%, #1E2422 68%, #47504E 100%);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.62),
+    0 12px 28px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+/* Corner steel gusset bolts */
+.ob-bb-frame::before,
+.ob-bb-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Inner vinyl display face (real photographic texture + crisp DOM typography) */
+.ob-bb-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 8.8;
+  min-height: 410px;
+  background: var(--ob-ivory);
+  border-radius: 2px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: inset 0 0 42px rgba(5, 31, 32, 0.14);
+}
+
+/* Realistic subtle vinyl panel seams (matching real Ahmedabad 3-sheet hoardings!) */
+.ob-bb-seams {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 33.1%, rgba(5, 31, 32, 0.09) 33.3%, transparent 33.5%, transparent 66.4%, rgba(5, 31, 32, 0.09) 66.6%, transparent 66.8%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, transparent 18%, transparent 72%, rgba(218, 241, 222, 0.18) 100%);
+}
+
+/* Uplight floodlight glow cones from bottom catwalk lamps */
+.ob-bb-lightcones {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 20% 42% at 15% 102%, rgba(255, 250, 232, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 22% 46% at 39% 102%, rgba(255, 250, 232, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 22% 46% at 62% 102%, rgba(255, 250, 232, 0.28) 0%, transparent 72%),
+    radial-gradient(ellipse 20% 42% at 86% 102%, rgba(255, 250, 232, 0.24) 0%, transparent 72%);
+}
+
+/* Individual billboard slides inside hoarding */
+.ob-bb-slide {
+  position: absolute;
+  inset: 0 0 46px 0;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  align-items: stretch;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+  background: var(--ob-ivory);
+  color: var(--ob-ink);
+  z-index: 2;
+}
+.ob-bb-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  z-index: 3;
+}
+.ob-bb-slide--forest {
+  background: linear-gradient(135deg, #072221 0%, #10352F 60%, #1B473D 100%);
+  color: #FFFFFF;
+}
+
+.ob-bb-slide__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px 40px;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+.ob-bb-kicker {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(5, 31, 32, 0.08);
+  color: var(--ob-forest-700);
+}
+.ob-bb-slide--forest .ob-bb-kicker {
+  background: rgba(218, 241, 222, 0.16);
+  color: var(--ob-mint);
+}
+.ob-bb-headline {
+  margin: 0;
+  font-family: var(--ob-sans);
+  font-size: clamp(2rem, 4.1vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: var(--ob-ink);
+}
+.ob-bb-slide--forest .ob-bb-headline {
+  color: #FFFFFF;
+}
+.ob-bb-desc {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  line-height: 1.5;
+  color: var(--ob-muted);
+  max-width: 44ch;
+}
+.ob-bb-slide--forest .ob-bb-desc {
+  color: #EBF5EE;
+}
+.ob-bb-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ob-bb-tag {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  color: var(--ob-ink);
+  border: 1px solid rgba(5, 31, 32, 0.14);
+}
+.ob-bb-slide--forest .ob-bb-tag {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+  border-color: rgba(218, 241, 222, 0.34);
+}
+.ob-bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ob-bb-slide__media {
+  position: relative;
+  overflow: hidden;
+  background: var(--ob-forest-900);
+}
+.ob-bb-slide__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.03);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ob-bb-slide.is-active .ob-bb-slide__media img {
+  transform: scale(1);
+}
+.ob-bb-media-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(5, 31, 32, 0.84);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid rgba(218, 241, 222, 0.25);
+}
+
+/* Exact @onbords bottom fascia bar (authentic to Ahmedabad C.G. Road hoardings) */
+.ob-bb-fascia {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px;
+  background: #051F20;
+  color: #FFFFFF;
+  border-top: 2px solid var(--ob-sage);
+}
+.ob-bb-fascia__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ob-mint);
+}
+.ob-bb-fascia__brand img {
+  width: 24px;
+  height: 16px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: var(--ob-mint);
+  padding: 1px 2px;
+}
+.ob-bb-fascia__handle {
+  font-family: var(--ob-sans);
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+.ob-bb-fascia__city {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(218, 241, 222, 0.86);
+}
+
+/* Physical catwalk rail + 4 gooseneck LED floodlight lamps */
+.ob-bb-catwalk {
+  position: relative;
+  width: 103%;
+  height: 14px;
+  background: linear-gradient(180deg, #4B5452 0%, #1F2624 100%);
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.52);
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+.ob-bb-lamp {
+  position: relative;
+  width: 34px;
+  height: 8px;
+  background: #1B211F;
+  border: 1px solid #6C7774;
+  border-radius: 2px;
+  margin-top: -12px;
+  box-shadow: 0 -6px 18px 6px rgba(255, 250, 224, 0.42);
+}
+.ob-bb-lamp::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 14px;
+  transform: translateX(-50%);
+  background: #2B3331;
+}
+
+/* Heavy steel monopole / twin support columns */
+.ob-bb-supports {
+  position: relative;
+  width: 58%;
+  height: 92px;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  pointer-events: none;
+}
+.ob-bb-pillar {
+  width: 34px;
+  background: linear-gradient(90deg, #1E2422 0%, #525B58 34%, #2B3230 72%, #131817 100%);
+  box-shadow: inset 0 10px 18px rgba(0, 0, 0, 0.65), 14px 0 36px rgba(0, 0, 0, 0.42);
+}
+.ob-bb-pillar--center {
+  display: none;
+  margin: 0 auto;
+  width: 44px;
+}
+
+/* Clickable Beat Switcher below the hoarding frame */
+.ob-bb-controls {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.ob-bb-beat-btn {
+  appearance: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 241, 222, 0.28);
+  background: rgba(11, 43, 38, 0.78);
+  color: #EBF5EE;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.ob-bb-beat-btn:hover {
+  border-color: var(--ob-mint);
+  color: #FFFFFF;
+}
+.ob-bb-beat-btn.is-active {
+  background: var(--ob-mint);
+  color: var(--ob-ink);
+  border-color: var(--ob-mint);
+}
+.ob-bb-beat-btn:focus-visible {
+  outline: 3px solid var(--ob-sage);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. CHITRA-INSPIRED EXPANDING CIRCULAR VIDEO MASK SECTION
+   ========================================================================== */
+.ob-cinema-band {
+  position: relative;
+  background: var(--ob-ivory);
+  padding: 84px 20px;
+  overflow: hidden;
+  border-top: 1px solid var(--ob-border);
+  border-bottom: 1px solid var(--ob-border);
+}
+.ob-cinema-wrap {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ob-cinema-outline-type {
+  font-family: var(--ob-sans);
+  font-size: clamp(2.6rem, 8.2vw, 7.2rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(5, 31, 32, 0.24);
+  margin: 0 0 28px;
+  user-select: none;
+}
+.ob-cinema-mask-stage {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  aspect-ratio: 16 / 8.2;
+  min-height: 300px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--ob-ink);
+  box-shadow: 0 28px 70px rgba(5, 31, 32, 0.20);
+  clip-path: circle(var(--ob-mask-radius, 34%) at 50% 50%);
+  transition: clip-path 0.08s linear;
+  will-change: clip-path;
+}
+.ob-cinema-mask-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.84;
+}
+.ob-cinema-mask-wash {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 31, 32, 0.26) 0%, rgba(5, 31, 32, 0.80) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 36px 28px;
+  gap: 12px;
+  color: #FFFFFF;
+}
+.ob-cinema-mask-wash h3 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: #FFFFFF;
+}
+.ob-cinema-mask-wash p {
+  margin: 0;
+  max-width: 56ch;
+  color: #EBF5EE;
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   3. OFFSET EDITORIAL GALLERY (Staggered Parallax Compositions)
+   ========================================================================== */
+.ob-editorial-band {
+  background: #FFFFFF;
+  padding: 88px 24px;
+}
+.ob-editorial-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.ob-editorial-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 42px;
+}
+.ob-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+.ob-ed-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--ob-ivory);
+  border: 1px solid var(--ob-border);
+  text-decoration: none;
+  color: var(--ob-ink);
+  display: block;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.ob-ed-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(5, 31, 32, 0.12);
+}
+.ob-ed-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--ob-forest-900);
+}
+.ob-ed-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ob-ed-card__body {
+  padding: 18px 20px;
+}
+.ob-ed-card__kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ob-forest-700);
+}
+.ob-ed-card__title {
+  margin: 6px 0 4px;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--ob-ink);
+}
+.ob-ed-card__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ob-muted);
+  line-height: 1.48;
+}
+.ob-ed-col-5 { grid-column: span 5; }
+.ob-ed-col-7 { grid-column: span 7; margin-top: 38px; }
+.ob-ed-col-6-a { grid-column: span 6; }
+.ob-ed-col-6-b { grid-column: span 6; margin-top: 44px; }
+
+/* ==========================================================================
+   4. VISUAL 5-STEP BOOKING TIMELINE (Replaces plain "Five steps" cards)
+   ========================================================================== */
+.ob-journey-band {
+  background: var(--ob-ivory);
+  padding: 88px 24px 104px;
+  border-top: 1px solid var(--ob-border);
+}
+.ob-journey-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+.ob-journey-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 44px;
+}
+.ob-journey-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  position: relative;
+}
+.ob-j-step {
+  appearance: none;
+  text-align: left;
+  padding: 20px 18px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(5, 31, 32, 0.12);
+  background: #FFFFFF;
+  color: var(--ob-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+.ob-j-step:hover {
+  border-color: var(--ob-forest-700);
+  transform: translateY(-2px);
+}
+.ob-j-step.is-active {
+  background: var(--ob-ink);
+  color: #FFFFFF;
+  border-color: var(--ob-ink);
+  box-shadow: 0 18px 36px rgba(5, 31, 32, 0.22);
+}
+.ob-j-step__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ob-j-step__num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ob-forest-700);
+  font-variant-numeric: tabular-nums;
+}
+.ob-j-step.is-active .ob-j-step__num {
+  color: var(--ob-mint);
+}
+.ob-j-step__icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(218, 241, 222, 0.65);
+  color: var(--ob-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ob-j-step.is-active .ob-j-step__icon {
+  background: rgba(218, 241, 222, 0.18);
+  color: var(--ob-mint);
+}
+.ob-j-step h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: inherit;
+}
+.ob-j-step p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ob-muted);
+}
+.ob-j-step.is-active p {
+  color: #EBF5EE;
+}
+
+.ob-journey-spotlight {
+  margin-top: 22px;
+  padding: 26px 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #051F20 0%, #163832 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.ob-journey-spotlight__kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ob-mint);
+}
+.ob-journey-spotlight h3 {
+  margin: 6px 0 6px;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  color: #FFFFFF;
+}
+.ob-journey-spotlight p {
+  margin: 0;
+  color: #EBF5EE;
+  max-width: 60ch;
+  font-size: 0.94rem;
+}
+
+/* Fix floating bottom pill dock clearance so it never covers process/content */
+.jb-footer-wrap {
+  padding-bottom: 92px;
+}
+.jb-dock {
+  bottom: 14px !important;
+  z-index: 900 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(5, 31, 32, 0.14) !important;
+  box-shadow: 0 12px 34px rgba(5, 31, 32, 0.18) !important;
+}
+.jb-dock__link {
+  color: var(--ob-ink) !important;
+}
+.jb-dock__link.is-active {
+  background: var(--ob-mint) !important;
+  color: var(--ob-ink) !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE: TABLET (768–1024px) & MOBILE (320–430px Vertical Billboard)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .ob-bb-screen {
+    aspect-ratio: 16 / 10;
+    min-height: 390px;
+  }
+  .ob-bb-slide__copy {
+    padding: 28px;
+  }
+  .ob-journey-timeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .ob-bb-sticky {
+    min-height: auto;
+    padding: 76px 14px 44px;
+  }
+  .ob-bb-frame {
+    padding: 10px;
+  }
+  .ob-bb-screen {
+    aspect-ratio: auto;
+    min-height: 460px;
+  }
+  .ob-bb-slide {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 190px;
+  }
+  .ob-bb-slide__copy {
+    padding: 22px 20px 16px;
+    gap: 10px;
+  }
+  .ob-bb-headline {
+    font-size: 1.75rem;
+  }
+  .ob-bb-fascia {
+    padding: 0 14px;
+    height: 42px;
+  }
+  .ob-bb-fascia__city {
+    display: none;
+  }
+  .ob-bb-supports {
+    height: 54px;
+    width: 100%;
+    justify-content: center;
+  }
+  .ob-bb-pillar {
+    display: none;
+  }
+  .ob-bb-pillar--center {
+    display: block;
+  }
+  .ob-cinema-mask-stage {
+    clip-path: none !important;
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
+  }
+  .ob-editorial-grid {
+    grid-template-columns: 1fr;
+  }
+  .ob-ed-col-5, .ob-ed-col-7, .ob-ed-col-6-a, .ob-ed-col-6-b {
+    grid-column: span 1;
+    margin-top: 0;
+  }
+  .ob-journey-timeline {
+    grid-template-columns: 1fr;
+  }
+  .jb-dock {
+    width: calc(100% - 20px);
+    max-width: 420px;
+    overflow-x: auto;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-bb-assembly,
+  .ob-bb-slide,
+  .ob-bb-slide__media img,
+  .ob-cinema-mask-stage {
+    transition: none !important;
+    transform: none !important;
+  }
+  .ob-cinema-mask-stage {
+    clip-path: none !important;
+  }
+  .ob-bb-webgl {
+    display: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   QA POLISH PASS: Navbar single-row, Mobile/Tablet billboard photo framing,
+   Footer social pills, Dock scrollbar & Scroll-margin offsets
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+}
+
+section[id],
+div[id="jb-process"],
+div[id="ob-editorial"] {
+  scroll-margin-top: 84px;
+}
+
+.jb-topbar__inner {
+  gap: 12px;
+}
+.jb-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.jb-pill-link {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 980px) {
+  .jb-topbar__actions .jb-hide-sm {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+  .jb-topbar__actions a[href="institute-register.html"],
+  .jb-topbar__actions a[href="contact.html"] {
+    display: none;
+  }
+}
+
+.jb-social-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+.jb-social-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(218, 241, 222, 0.28) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #EBF5EE !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+.jb-social-link:hover {
+  background: rgba(218, 241, 222, 0.16) !important;
+  border-color: var(--ob-mint) !important;
+}
+
+.jb-dock {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.jb-dock::-webkit-scrollbar {
+  display: none !important;
+}
+
+@media (max-width: 780px) {
+  .ob-bb-screen {
+    min-height: 560px !important;
+  }
+  .ob-bb-slide {
+    grid-template-rows: 1fr 195px !important;
+  }
+  .ob-bb-slide__media {
+    min-height: 195px;
+    height: 195px;
+  }
+  .ob-bb-slide__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ob-bb-slide__copy {
+    padding: 20px 18px 14px !important;
+  }
+  .ob-bb-headline {
+    font-size: 1.55rem !important;
+    line-height: 1.1 !important;
+  }
+  .ob-bb-desc {
+    font-size: 0.86rem !important;
+  }
+  .ob-bb-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ob-bb-actions .ob-btn {
+    padding: 10px 16px;
+    font-size: 0.82rem;
+  }
+}

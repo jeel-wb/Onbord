@@ -1,0 +1,420 @@
+/* ==========================================================================
+   ONBOARDS — Premium Art-Directed Motion System
+   1. Client Search Bar (above-the-fold polish & responsive stacking)
+   2. Hero Wind-Triggered 3D Paper Advertisement (Logo-Only Reveal)
+   3. ONBOARDS Kids Dimensional Library Shelf & Interactive Shelf Tabs
+   4. Night-Kitchen Binder / Book-Archive Bending-Page 3D Learning Journey
+   5. Services Spatial Depth & Editorial Vision Reveal Unification
+   6. Bento Morph Studio + Glassmorphic Feature Tabs (#jb-benefits)
+   7. Spatial Ahmedabad Map Framing (#jb-tunnel-section)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HERO ABOVE-THE-FOLD TUNING & CLIENT SEARCH BAR
+   -------------------------------------------------------------------------- */
+#jb-hero.jb-hero {
+  min-height: calc(100vh - 148px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: clamp(28px, 4vh, 52px);
+  padding-bottom: clamp(64px, 9vh, 104px);
+  overflow: clip;
+}
+
+@media (max-width: 768px) {
+  #jb-hero.jb-hero {
+    min-height: calc(100vh - 164px);
+    padding-top: 32px;
+    padding-bottom: 72px;
+  }
+}
+
+.ob-local-cap-l {
+  display: inline-block;
+  position: relative;
+}
+
+.ob-hero-finder {
+  margin: 20px auto 0;
+  max-width: 670px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid rgba(5, 31, 32, 0.11);
+  box-shadow:
+    0 18px 40px rgba(5, 31, 32, 0.09),
+    0 2px 6px rgba(5, 31, 32, 0.04);
+  position: relative;
+  z-index: 6;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.ob-hero-finder:focus-within {
+  border-color: rgba(35, 83, 71, 0.42);
+  box-shadow:
+    0 20px 44px rgba(5, 31, 32, 0.13),
+    0 0 0 4px rgba(218, 241, 222, 0.55);
+}
+.ob-hero-finder__field {
+  flex: 1.15 1 0;
+}
+.ob-hero-finder__field--cat {
+  flex: 1 1 0;
+}
+.ob-hero-finder__select {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #051F20;
+  padding-right: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO WIND-TRIGGERED 3D PAPER ADVERTISEMENT (ONLY ONBOARDS LOGO)
+   -------------------------------------------------------------------------- */
+.ob-wind-paper-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+.ob-wind-paper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 148px;
+  height: 176px;
+  opacity: 0;
+  visibility: hidden;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+/* Crisp cream paper sheet with realistic fold lighting & subtle curl */
+.ob-wind-paper__sheet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px 12px 6px 8px;
+  background:
+    radial-gradient(ellipse 90% 80% at 30% 20%, #FFFFFF 0%, #FBF9F2 56%, #EFECE1 100%);
+  border: 1px solid rgba(5, 31, 32, 0.11);
+  box-shadow:
+    0 22px 38px rgba(5, 31, 32, 0.16),
+    0 6px 12px rgba(5, 31, 32, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Subtle diagonal paper crease & specular light bend */
+.ob-wind-paper__crease {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(5, 31, 32, 0.04) 44%,
+    rgba(255, 255, 255, 0.65) 52%,
+    rgba(5, 31, 32, 0.07) 100%
+  );
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* Subtle curled corner shadow */
+.ob-wind-paper__curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, transparent 48%, rgba(5, 31, 32, 0.08) 52%, #E6E1D3 58%, #FAF7EE 100%);
+  border-top-left-radius: 6px;
+  pointer-events: none;
+}
+
+/* ONLY the original ONBOARDS logo — zero text, zero slogans, zero offers */
+.ob-wind-paper__logo {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(5, 31, 32, 0.12));
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .ob-wind-paper {
+    width: 74px;
+    height: 88px;
+  }
+  .ob-wind-paper__logo {
+    width: 46px;
+    height: 46px;
+  }
+}
+@media (max-width: 640px) {
+  .ob-hero-finder {
+    border-radius: 22px !important;
+    padding: 12px 14px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. ONBOARDS KIDS — DIMENSIONAL BOOK-LIBRARY SHELF & INTERACTIVE TABS
+   -------------------------------------------------------------------------- */
+.ob-kids-age-card {
+  position: relative;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+/* Dimensional mint bookmark ribbon at top of each age card */
+.ob-kids-age-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 5px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(90deg, #8BE0AC, #235347);
+  opacity: 0.78;
+  transition: width 0.28s ease, opacity 0.28s ease;
+}
+.ob-kids-age-card:hover::before {
+  width: 72px;
+  opacity: 1;
+}
+
+/* Interactive Kids Shelf Filter Bar */
+.ob-kids-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 0 20px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(218, 241, 222, 0.20);
+  width: fit-content;
+  max-width: 100%;
+}
+.ob-kids-tab {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #DDF0E3;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease;
+}
+.ob-kids-tab:hover {
+  background: rgba(218, 241, 222, 0.14);
+  color: #FFFFFF;
+}
+.ob-kids-tab.is-active {
+  background: #DAF1DE;
+  color: #051F20;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+.ob-kids-shelf-panel {
+  transition: opacity 0.28s ease;
+}
+.ob-kids-shelf-panel.is-hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. BENDING-PAGE 3D BINDER / BOOK UPGRADE (#jb-process)
+   -------------------------------------------------------------------------- */
+.ob-pbook-spine-rings {
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 48.5%;
+  transform: translateX(-50%);
+  width: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 7;
+}
+.ob-pbook-spine-rings span {
+  display: block;
+  width: 24px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #98ADA6 0%, #3E544F 55%, #162926 100%);
+  box-shadow: 0 2px 4px rgba(5, 31, 32, 0.32);
+}
+
+/* Interactive dog-ear corner button on right page */
+.ob-pbook-corner-btn {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  padding: 0;
+  background: linear-gradient(135deg, transparent 48%, rgba(5, 31, 32, 0.10) 50%, #E7E0CF 54%, #FBF7EC 100%);
+  border-bottom-right-radius: 12px;
+  cursor: pointer;
+  transition: width 0.24s ease, height 0.24s ease;
+}
+.ob-pbook-corner-btn:hover {
+  width: 60px;
+  height: 60px;
+}
+.ob-pbook-corner-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* Enhanced bending leaf with specular paper sheen */
+.ob-pbook-leaf {
+  background:
+    linear-gradient(90deg, rgba(5, 31, 32, 0.14) 0%, #FFFDF8 18%, #FBF7EC 84%, rgba(5, 31, 32, 0.08) 100%);
+}
+
+@media (max-width: 860px) {
+  .ob-pbook-spine-rings,
+  .ob-pbook-corner-btn {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. GLASSMORPHIC FEATURE TABS + BENTO MORPH STUDIO (#jb-benefits)
+   -------------------------------------------------------------------------- */
+.ob-bento-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 24px auto 28px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(5, 31, 32, 0.10);
+  box-shadow: 0 12px 30px rgba(5, 31, 32, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  width: fit-content;
+  max-width: 100%;
+}
+.ob-bento-tab {
+  padding: 9px 17px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #24453f;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.2s ease, box-shadow 0.22s ease;
+}
+.ob-bento-tab:hover {
+  color: #051F20;
+  background: rgba(218, 241, 222, 0.45);
+}
+.ob-bento-tab.is-active {
+  background: #051F20;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px rgba(5, 31, 32, 0.18);
+}
+
+.ob-bm-card {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.34s ease,
+    box-shadow 0.34s ease,
+    filter 0.34s ease !important;
+}
+.ob-bm-card.is-dimmed {
+  opacity: 0.38 !important;
+  transform: scale(0.975) !important;
+  filter: saturate(0.6);
+}
+.ob-bm-card.is-highlighted {
+  box-shadow: 0 26px 56px rgba(5, 31, 32, 0.16), 0 0 0 2px rgba(35, 83, 71, 0.28) !important;
+  transform: translateY(-4px) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. SERVICES SPATIAL POLISH & COHESIVE SECTION RHYTHM
+   -------------------------------------------------------------------------- */
+#jb-services .jb-stack-card {
+  border-radius: 26px;
+  border: 1px solid rgba(5, 31, 32, 0.09);
+  box-shadow: 0 22px 48px rgba(5, 31, 32, 0.08);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+#jb-services .jb-stack-card:hover {
+  box-shadow: 0 28px 60px rgba(5, 31, 32, 0.13);
+}
+#jb-services .jb-chip {
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+#jb-services .jb-chip:hover {
+  background: #051F20;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Cohesive editorial transitions across lower sections */
+#jb-wheel-section .jb-wheel-tier {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+#jb-wheel-section .jb-wheel-tier:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-wind-paper,
+  .ob-bm-card,
+  .ob-kids-age-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Seamless hover bridge between navbar trigger and dropdown panel so moving cursor down never closes menu */
+.ob-nav-item[data-dropdown] {
+  position: relative;
+}
+.ob-nav-panel {
+  margin-top: 0 !important;
+}
+.ob-nav-panel::before {
+  content: "";
+  position: absolute;
+  top: -24px;
+  left: -12px;
+  right: -12px;
+  height: 26px;
+  background: transparent;
+}

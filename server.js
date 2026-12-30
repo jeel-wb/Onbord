@@ -24,19 +24,47 @@ const birthdayRoutes = require('./src/routes/birthdays');
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
 
+// Render sits behind a single reverse proxy hop; trust 1 hop (never boolean true)
+// so express-rate-limit identifies client IPs safely without ERR_ERL_UNEXPECTED_X_FORWARDED_FOR.
+const trustProxyHops = process.env.TRUST_PROXY !== undefined ? Number(process.env.TRUST_PROXY) : 1;
+app.set('trust proxy', Number.isFinite(trustProxyHops) ? trustProxyHops : 1);
+
 const rawAdminPath = String(process.env.ADMIN_SECRET_PATH || '/control-center-9f4a8c2e').trim();
 const ADMIN_SECRET_PATH = rawAdminPath.startsWith('/') ? rawAdminPath : `/${rawAdminPath}`;
 
 app.use(
   helmet({
+    crossOriginEmbedderPolicy: false,
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        scriptSrc: ["'self'", "'unsafe-inline'"],
-        styleSrc: ["'self'", "'unsafe-inline'"],
-        fontSrc: ["'self'", 'data:'],
-        imgSrc: ["'self'", 'data:', 'blob:'],
-        connectSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", 'blob:', 'https://cdn.jsdelivr.net', 'https://unpkg.com'],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://cdn.jsdelivr.net', 'https://unpkg.com', 'https://tiles.openfreemap.org'],
+        fontSrc: ["'self'", 'data:', 'https://tiles.openfreemap.org', 'https://*.openfreemap.org'],
+        imgSrc: [
+          "'self'",
+          'data:',
+          'blob:',
+          'https://tiles.openfreemap.org',
+          'https://*.openfreemap.org',
+          'https://tile.openstreetmap.org',
+          'https://*.tile.openstreetmap.org',
+          'https://*.basemaps.cartocdn.com'
+        ],
+        connectSrc: [
+          "'self'",
+          'blob:',
+          'data:',
+          'https://tiles.openfreemap.org',
+          'https://*.openfreemap.org',
+          'https://tile.openstreetmap.org',
+          'https://*.tile.openstreetmap.org',
+          'https://*.basemaps.cartocdn.com',
+          'https://cdn.jsdelivr.net',
+          'https://unpkg.com'
+        ],
+        workerSrc: ["'self'", 'blob:'],
+        childSrc: ["'self'", 'blob:'],
         upgradeInsecureRequests: process.env.FORCE_HTTPS === '1' ? [] : null
       }
     }
@@ -379,6 +407,21 @@ app.use((req, res) => {
     return res.status(404).json({ error: 'API endpoint not found.' });
   }
   return res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+});
+
+// Global error handler prevents unhandled Express errors from crashing the process
+app.use((err, req, res, _next) => {
+  console.error('[ONBOARDS Server Error]', req.method, req.originalUrl, err && err.code ? err.code : '', err && err.message ? err.message : err);
+  if (res.headersSent) return;
+  const status = err && Number.isInteger(err.status) && err.status >= 400 && err.status < 600 ? err.status : 500;
+  if (req.path.startsWith('/api/')) {
+    return res.status(status).json({ error: status === 500 ? 'Internal server error.' : err.message });
+  }
+  return res.status(status).sendFile(path.join(__dirname, 'public', '404.html'));
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('[ONBOARDS UnhandledRejection]', reason && reason.message ? reason.message : reason);
 });
 
 async function startServer() {

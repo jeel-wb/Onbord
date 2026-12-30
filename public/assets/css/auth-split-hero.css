@@ -567,3 +567,61 @@ body.ob-split-auth {
   z-index: -2;
   filter: saturate(0.95) contrast(1.04);
 }
+
+/* Registration Split-Hero Modifiers: keep left video hero sticky while right card scrolls cleanly */
+.ob-split-hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.ob-split-card-wrap--register {
+  align-items: flex-start;
+  padding-block: 36px;
+}
+.ob-split-card--register {
+  max-width: 520px;
+}
+.ob-split-card--register .ob-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ob-split-card--register .ob-consent-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F4F7F5;
+  border: 1px solid rgba(5, 31, 32, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ob-split-card--register .ob-consent-box--minor {
+  background: #FFFBEB;
+  border-color: #FCD34D;
+}
+.ob-split-card--register .ob-consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #163832;
+}
+.ob-split-card--register .ob-consent-check input[type="checkbox"] {
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+.ob-split-card--register .ob-consent-check a {
+  color: #051F20;
+  font-weight: 600;
+  text-decoration: underline;
+}
+@media (max-width: 960px) {
+  .ob-split-hero {
+    position: relative;
+    height: auto;
+  }
+  .ob-split-card-wrap--register {
+    padding-block: 24px;
+  }
+}

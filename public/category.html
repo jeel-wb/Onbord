@@ -1,237 +1,367 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Browse &amp; Filter Learning — ONBOARDS Ahmedabad</title>
-<meta name="description" content="Filter and book Tuition, Courses, Events, Institutions, and Study Spaces across Ahmedabad localities.">
-<link rel="icon" type="image/png" href="assets/icons/onbord-icon.png">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/onboards-theme.css">
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="assets/css/framer-experience.css">
-<link rel="stylesheet" href="assets/css/premium-refresh.css">
-<link rel="stylesheet" href="assets/css/covilla-master.css">
-
-
-
-<link rel="stylesheet" href="/assets/css/editorial.css">
-<script defer src="/js/editorial.js"></script>
-<link rel="stylesheet" href="assets/css/onboards-2026.css">
-<link rel="stylesheet" href="assets/css/forest-master.css">
-  <link rel="stylesheet" href="/assets/css/onboards-3d-suite.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Learning Opportunities — ONBOARDS Ahmedabad</title>
+  <meta name="description" content="Discover and book Tuition, Courses, Events, Institutions, and Study Spaces across 66 Ahmedabad localities on ONBOARDS.">
+  <link rel="icon" type="image/png" href="assets/icons/onbord-logo.png">
+  <link rel="stylesheet" href="assets/css/janeb-onboards.css">
+  <link rel="stylesheet" href="/assets/css/final-enhancements.css">
+  <link rel="stylesheet" href="/assets/css/final-refinements.css">
+  <link rel="stylesheet" href="/assets/css/premium-motion.css">
+  <link rel="stylesheet" href="/assets/css/directory-redesign.css">
+  <link rel="stylesheet" href="/assets/css/onboards-ui-polish.css">
 </head>
-<body>
-<a class="skip" href="#main-content">Skip to main content</a>
+<body class="jb-body dir-body">
+  <a class="dir-skip" href="#main-content">Skip to main content</a>
 
-<header class="bms-header" id="bms-header">
-  <div class="wrap bms-header__top">
-    <a class="bms-brand" href="index.html" aria-label="ONBOARDS Home">
-      <img src="assets/icons/onbord-logo.png" alt="ONBOARDS Official Logo" width="52" height="36">
-      <span class="wordmark">ONBOARDS</span>
-    </a>
-    <form class="bms-search" id="bms-search-form" role="search">
-      <svg class="bms-search__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="search" id="bms-search-input" placeholder="Search for Tuitions, Skill Courses, Institutes, Events, or Localities..." autocomplete="off">
-      <div class="bms-suggestions" id="bms-search-suggestions" hidden></div>
-    </form>
-    <div class="bms-header__right">
-      <button type="button" class="bms-loc-btn" id="bms-locality-btn" aria-label="Select Ahmedabad locality">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span id="bms-locality-label">Ahmedabad (All 66)</span>
-        <span aria-hidden="true">&#9662;</span>
-      </button>
-      <div id="bms-header-auth" class="bms-header__auth">
-        <a href="account-type.html" class="ob-account-icon-btn" aria-label="Sign In or Register" title="Sign In / Register"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
-      </div>
-    </div>
-  </div>
-  <nav class="bms-subnav" aria-label="Categories & Quick Links">
-    <div class="wrap bms-subnav__inner">
-      <div class="bms-subnav__links">
-        <a class="ob-subnav-pill" href="category.html?id=course"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg><span>Courses</span></a>
-        <a class="ob-subnav-pill" href="category.html?id=event"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Events</span></a>
-        <a class="ob-subnav-pill" href="institutes.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg><span>Institutes Directory</span></a>
-        <a class="ob-subnav-pill" href="index.html#localities-section"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Localities</span></a>
-      </div>
-      <div class="bms-subnav__links bms-subnav__links--meta">
-        <a class="ob-subnav-pill ob-subnav-pill--cta" href="institute-register.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>List Institute / Event</span></a>
-        <a class="ob-subnav-pill" href="about.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>About</span></a>
-        <a class="ob-subnav-pill" href="contact.html"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Contact Us</span></a>
-      </div>
-    </div>
-  </nav>
-</header>
+  <!-- Approved ONBOARDS Single-Row Sticky Header -->
+  <header class="jb-topbar" id="bms-header">
+    <div class="jb-topbar__inner">
+      <a class="jb-brand" href="index.html" aria-label="ONBOARDS Home">
+        <img src="assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+        <span>ONBOARDS</span>
+      </a>
 
-<main id="main-content" class="category-page">
-  <div class="wrap" style="padding-block:32px 72px;">
-    <div class="cat-banner">
-      <div>
-        <p class="label" id="cat-kicker">ONBOARDS Directory • Ahmedabad</p>
-        <h1 class="wide" id="cat-title">All Learning Opportunities</h1>
-        <p id="cat-desc" style="color:var(--text-secondary);margin-top:6px;">Filter by Ahmedabad locality, learning mode, fee, duration, and batch availability.</p>
-      </div>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm btn-ghost cat-mobile-filter-btn" id="cat-mobile-filter-open">Filters</button>
-        <span class="results-count-badge" id="cat-count-badge">0 results</span>
-      </div>
-    </div>
-
-    <div class="cat-layout">
-      <!-- Left Faceted Filter Sidebar / Mobile Drawer -->
-      <aside class="cat-sidebar" id="cat-sidebar" aria-label="Filter Options">
-        <div class="cat-sidebar__head">
-          <strong>Filters</strong>
-          <div style="display:flex;gap:10px;align-items:center;">
-            <button type="button" class="linklike" id="cat-sidebar-reset" style="font-size:.82rem;">Clear All</button>
-            <button type="button" class="cat-sidebar__close" id="cat-mobile-filter-close" aria-label="Close filters">&times;</button>
-          </div>
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Search Keyword</h3>
-          <input type="search" id="cat-search-input" class="cat-filter-input" placeholder="Course, tuition, or institute...">
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Category / Stream</h3>
-          <div class="cat-check-list" id="cat-filter-categories">
-            <label><input type="checkbox" value="tuition"> Tuition</label>
-            <label><input type="checkbox" value="course"> Courses</label>
-            <label><input type="checkbox" value="event"> Events</label>
-            <label><input type="checkbox" value="institution"> Institutions</label>
-            <label><input type="checkbox" value="other"> Other</label>
-          </div>
-        </div>
-
-        <div class="cat-filter-group" id="cat-group-event-types">
-          <h3>Event Type</h3>
-          <div class="cat-check-list" id="cat-filter-event-types">
-            <label><input type="checkbox" value="fun"> Fun Events</label>
-            <label><input type="checkbox" value="tech"> Tech Events</label>
-            <label><input type="checkbox" value="arts"> Arts Events</label>
-            <label><input type="checkbox" value="cultural"> Cultural Events</label>
-          </div>
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Age Group</h3>
-          <div class="cat-check-list" id="cat-filter-ages">
-            <label><input type="checkbox" value="12m-3y"> 12m&ndash;3y (Toddler)</label>
-            <label><input type="checkbox" value="3-5y"> 3&ndash;5y (Pre-Primary)</label>
-            <label><input type="checkbox" value="5-8y"> 5&ndash;8y (Primary)</label>
-            <label><input type="checkbox" value="8-12y"> 8&ndash;12y (Middle)</label>
-            <label><input type="checkbox" value="12-16y"> 12&ndash;16y (Teen)</label>
-            <label><input type="checkbox" value="16+"> 16y+ (College &amp; Adult)</label>
-          </div>
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Education Stream</h3>
-          <div class="cat-check-list" id="cat-filter-streams">
-            <label><input type="checkbox" value="science"> Science</label>
-            <label><input type="checkbox" value="commerce"> Commerce</label>
-            <label><input type="checkbox" value="arts"> Arts &amp; Humanities</label>
-            <label><input type="checkbox" value="stem"> STEM &amp; Coding</label>
-            <label><input type="checkbox" value="languages"> Languages &amp; Skills</label>
-            <label><input type="checkbox" value="competitive"> Competitive Exams</label>
-          </div>
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Language</h3>
-          <div class="cat-check-list" id="cat-filter-languages">
-            <label><input type="checkbox" value="english"> English</label>
-            <label><input type="checkbox" value="gujarati"> Gujarati</label>
-            <label><input type="checkbox" value="hindi"> Hindi</label>
-            <label><input type="checkbox" value="bilingual"> Bilingual (EN / Gujarati)</label>
-          </div>
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Ahmedabad Locality</h3>
-          <select id="cat-locality-select" class="cat-filter-select" aria-label="Filter by locality">
-            <option value="">All 66 Ahmedabad Localities</option>
-          </select>
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Learning Mode</h3>
-          <div class="cat-check-list" id="cat-filter-modes">
-            <label><input type="checkbox" value="offline"> Offline / In-Person</label>
-            <label><input type="checkbox" value="online"> Online</label>
-            <label><input type="checkbox" value="hybrid"> Hybrid</label>
-          </div>
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Maximum Fee</h3>
-          <select id="cat-price-select" class="cat-filter-select" aria-label="Filter by max fee">
-            <option value="">Any Fee</option>
-            <option value="0">Free / Open Entry</option>
-            <option value="2500">Up to ₹2,500</option>
-            <option value="5000">Up to ₹5,000</option>
-            <option value="10000">Up to ₹10,000</option>
-            <option value="25000">Up to ₹25,000</option>
-          </select>
-        </div>
-
-        <div class="cat-filter-group">
-          <h3>Rating &amp; Availability</h3>
-          <select id="cat-rating-select" class="cat-filter-select" aria-label="Filter by rating">
-            <option value="">Any Rating</option>
-            <option value="4">4.0+ Verified Reviews</option>
-            <option value="3">3.0+ Verified Reviews</option>
-          </select>
-          <label class="cat-single-check" style="margin-top:10px;">
-            <input type="checkbox" id="cat-has-seats"> Only show open batch seats
-          </label>
-        </div>
-      </aside>
-
-      <!-- Results Area -->
-      <div class="cat-main">
-        <div class="cat-toolbar">
-          <div class="cat-active-chips" id="cat-active-chips"></div>
-          <div class="cat-toolbar__right">
-            <select id="cat-sort-select" aria-label="Sort results">
-              <option value="featured">Sort: Featured</option>
-              <option value="price_asc">Fee: Low to High</option>
-              <option value="price_desc">Fee: High to Low</option>
-              <option value="rating">Highest Rated</option>
-              <option value="newest">Newest Added</option>
-            </select>
-            <div class="cat-view-toggle" role="group" aria-label="View mode">
-              <button type="button" class="btn btn-sm is-active" data-view="grid">Grid</button>
-              <button type="button" class="btn btn-sm btn-ghost" data-view="list">List</button>
+      <nav class="ob-nav-center" aria-label="Primary navigation">
+        <div class="ob-nav-item" data-dropdown>
+          <button class="ob-nav-trigger" type="button" aria-expanded="false" data-nav-key="education">
+            Education
+            <svg class="ob-nav-trigger__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="ob-nav-panel" role="region" aria-label="Education menu">
+            <div class="ob-nav-panel__grid">
+              <a class="ob-nav-card" href="category.html?category=education">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-tuitions.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">All Education</span><span class="ob-nav-card__sub">Tuitions, skill courses &amp; coaching</span></span>
+              </a>
+              <a class="ob-nav-card" href="institutes.html">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/dir-hero-institutes.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Institutes Directory</span><span class="ob-nav-card__sub">Verified academies across 66 areas</span></span>
+              </a>
+              <a class="ob-nav-card" href="category.html?category=events">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/forest-events-workshop.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Workshops &amp; Events</span><span class="ob-nav-card__sub">Libraries, seminars &amp; hackathons</span></span>
+              </a>
+              <a class="ob-nav-card" href="institute-register.html">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/forest-education-studio.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">List Institute / Event</span><span class="ob-nav-card__sub">Partner portal for Ahmedabad hosts</span></span>
+              </a>
             </div>
           </div>
         </div>
 
-        <div class="listings-grid" id="cat-listings-grid"></div>
-        <div id="cat-empty" class="empty-results-state" hidden>
-          <h3>No matching listings found</h3>
-          <p>Try clearing a filter or switching to another Ahmedabad locality.</p>
-          <button type="button" class="btn btn-sm" id="cat-reset-btn">Reset All Filters</button>
+        <div class="ob-nav-item" data-dropdown>
+          <button class="ob-nav-trigger ob-nav-link--kids" type="button" aria-expanded="false" data-nav-key="events">
+            Kids &amp; Events
+            <svg class="ob-nav-trigger__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="ob-nav-panel" role="region" aria-label="Kids and Events menu">
+            <div class="ob-nav-panel__grid">
+              <a class="ob-nav-card" href="/kids">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/age-curious-minds.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Kids Hub</span><span class="ob-nav-card__sub">5 age groups with QR pickup safety</span></span>
+              </a>
+              <a class="ob-nav-card" href="/playzone">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-playzones.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Playzones</span><span class="ob-nav-card__sub">Sanitized indoor soft-play arenas</span></span>
+              </a>
+              <a class="ob-nav-card" href="/birthday-party">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/age-play-learn.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Birthday Parties</span><span class="ob-nav-card__sub">Curated Ahmedabad venue packages</span></span>
+              </a>
+              <a class="ob-nav-card" href="/camps">
+                <span class="ob-nav-card__thumb"><img src="/assets/images/illus-maker-labs.webp" alt=""></span>
+                <span><span class="ob-nav-card__title">Weekend Camps</span><span class="ob-nav-card__sub">STEM, robotics &amp; holiday clubs</span></span>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div class="cat-pagination" id="cat-pagination"></div>
+        <a class="ob-nav-link" href="institutes.html" data-nav-key="institutes">Institutes</a>
+        <a class="ob-nav-link" href="contact.html" data-nav-key="contact">Contact Us</a>
+      </nav>
+
+      <div class="ob-nav-right">
+        <a class="ob-nav-cta-list" href="institute-register.html">+ List Institute / Event</a>
+        <a class="ob-nav-signin" id="jb-account-btn" href="account-type.html">Sign In</a>
+        <button class="ob-nav-burger" id="ob-nav-burger" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
-  </div>
-</main>
+  </header>
 
-<script defer src="js/api.js"></script>
-<script defer src="js/components.js"></script>
-<script defer src="js/category.js"></script>
-<script defer src="js/chatbot.js"></script>
-<script defer src="/vendor/gsap/gsap.min.js"></script>
-<script defer src="/vendor/gsap/ScrollTrigger.min.js"></script>
-<script defer src="/js/motion-system.js"></script>
-<script defer src="js/framer-experience.js"></script>
-<script src="js/covilla-motion.js" defer></script>
-<script defer src="js/privacy-analytics.js"></script>
-  <script src="js/smooth-transitions.js" defer></script>
-  <script src="/js/onboards-3d-suite.js" defer></script>
+  <!-- Mobile Navigation Drawer -->
+  <div class="ob-drawer-backdrop" id="ob-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="ob-drawer" id="ob-mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="ob-drawer__head">
+      <a class="jb-brand" href="index.html">
+        <img src="assets/icons/onbord-logo.png" alt="ONBOARDS logo">
+        <span>ONBOARDS</span>
+      </a>
+      <button class="ob-drawer__close" id="ob-drawer-close" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <span class="ob-drawer__group-title">Education &amp; Institutes</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link" href="category.html?category=education">Education <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="institutes.html">Institutes <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="category.html?category=events">Events &amp; Workshops <span>&rarr;</span></a>
+    </div>
+    <span class="ob-drawer__group-title">ONBOARDS Kids</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link ob-drawer__link--accent" href="/kids">Kids &amp; Events Hub <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/playzone">Playzones <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/birthday-party">Birthday Parties <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="/camps">Weekend Camps <span>&rarr;</span></a>
+    </div>
+    <span class="ob-drawer__group-title">Support &amp; Partners</span>
+    <div class="ob-drawer__links">
+      <a class="ob-drawer__link" href="contact.html">Contact Us <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="institute-register.html">+ List Institute / Event <span>&rarr;</span></a>
+      <a class="ob-drawer__link" href="account-type.html">Sign In <span>&rarr;</span></a>
+    </div>
+  </aside>
+
+  <main id="main-content" class="category-page">
+    <!-- Illustrated Editorial Directory Hero -->
+    <section class="dir-hero" aria-label="Directory overview">
+      <div class="dir-wrap">
+        <div class="dir-hero-card">
+          <div class="dir-hero__content">
+            <div class="dir-kicker-row">
+              <span class="dir-kicker" id="cat-kicker"><span class="dir-kicker__dot" aria-hidden="true"></span>ONBOARDS Directory &bull; Ahmedabad</span>
+              <span class="dir-count-pill" id="cat-count-badge">Loading...</span>
+            </div>
+            <h1 class="dir-hero__title" id="cat-title">All Learning <em>Opportunities</em></h1>
+            <p class="dir-hero__desc" id="cat-desc">Explore tuitions, skill courses, campuses, and local events across 66 Ahmedabad localities with transparent fees and real seat availability.</p>
+
+            <!-- Education Quick Track Tabs (hidden in Events mode) -->
+            <div class="dir-track-tabs" id="dir-edu-tabs" role="tablist" aria-label="Learning tracks">
+              <button type="button" class="dir-track-tab" data-track-cats="tuition,course,institution">All Education</button>
+              <button type="button" class="dir-track-tab" data-track-cats="tuition">Tuition</button>
+              <button type="button" class="dir-track-tab" data-track-cats="course">Courses</button>
+              <button type="button" class="dir-track-tab" data-track-cats="institution">Institutes</button>
+              <button type="button" class="dir-track-tab" data-track-cats="other">Libraries &amp; Other</button>
+            </div>
+
+            <!-- Events Quick Category Tabs (shown in Events mode) -->
+            <div class="dir-track-tabs" id="dir-event-tabs" role="tablist" aria-label="Event categories" hidden>
+              <button type="button" class="dir-track-tab" data-event-tab="">All Events</button>
+              <button type="button" class="dir-track-tab" data-event-tab="tech">Workshops &amp; STEM</button>
+              <button type="button" class="dir-track-tab" data-event-tab="fun">Fun &amp; Playzones</button>
+              <button type="button" class="dir-track-tab" data-event-tab="arts">Arts &amp; Craft</button>
+              <button type="button" class="dir-track-tab" data-event-tab="cultural">Cultural &amp; Seminars</button>
+            </div>
+
+            <!-- Data-backed Events Schedule & Entry Quick Filters (shown in Events mode) -->
+            <div class="dir-event-date-row" id="dir-event-quick-row" hidden>
+              <button type="button" class="dir-event-pill is-active" data-event-when="all">All Dates</button>
+              <button type="button" class="dir-event-pill" data-event-when="weekend">Weekend Only</button>
+              <button type="button" class="dir-event-pill" data-event-free="1">Free / Open Entry</button>
+            </div>
+          </div>
+
+          <div class="dir-hero__visual">
+            <div class="dir-hero-frame">
+              <img id="dir-hero-img" src="assets/images/dir-hero-education.webp" alt="Editorial illustration of books, sketchbook, and learning tools">
+              <div class="dir-hero-caption">
+                <span id="dir-hero-caption-text">66 Ahmedabad Neighbourhoods</span>
+                <span class="dir-hero-caption__tag" id="dir-hero-caption-tag">Direct Booking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Filter + Listings Workspace -->
+    <section class="dir-workspace">
+      <div class="dir-wrap">
+        <div class="dir-filter-backdrop" id="cat-filter-backdrop" aria-hidden="true"></div>
+
+        <div class="dir-layout">
+          <!-- Sticky Desktop Filter Panel / Slide-Over Mobile Drawer -->
+          <aside class="dir-sidebar" id="cat-sidebar" aria-label="Filter Options">
+            <div class="dir-sidebar__head">
+              <span class="dir-sidebar__title">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                Filters
+              </span>
+              <div class="dir-sidebar__actions">
+                <button type="button" class="dir-text-btn" id="cat-sidebar-reset">Clear All</button>
+                <button type="button" class="dir-sidebar__close" id="cat-mobile-filter-close" aria-label="Close filters">&times;</button>
+              </div>
+            </div>
+
+            <div class="dir-search-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="cat-search-input" class="dir-filter-input" placeholder="Search title, skill, or area..." aria-label="Search listings">
+            </div>
+
+            <details class="dir-filter-group" open>
+              <summary>Category / Stream</summary>
+              <div class="dir-check-list" id="cat-filter-categories">
+                <label><input type="checkbox" value="tuition"> Tuition</label>
+                <label><input type="checkbox" value="course"> Courses</label>
+                <label><input type="checkbox" value="event"> Events</label>
+                <label><input type="checkbox" value="institution"> Institutions</label>
+                <label><input type="checkbox" value="other"> Libraries &amp; Other</label>
+              </div>
+            </details>
+
+            <details class="dir-filter-group" id="cat-group-event-types" open>
+              <summary>Event Type</summary>
+              <div class="dir-check-list" id="cat-filter-event-types">
+                <label><input type="checkbox" value="fun"> Fun Events</label>
+                <label><input type="checkbox" value="tech"> Tech &amp; Workshops</label>
+                <label><input type="checkbox" value="arts"> Arts Events</label>
+                <label><input type="checkbox" value="cultural"> Cultural &amp; Seminars</label>
+              </div>
+            </details>
+
+            <details class="dir-filter-group" open>
+              <summary>Ahmedabad Locality</summary>
+              <div style="margin-top:10px;">
+                <select id="cat-locality-select" class="dir-filter-select" aria-label="Filter by locality">
+                  <option value="">All 66 Ahmedabad Localities</option>
+                </select>
+              </div>
+            </details>
+
+            <details class="dir-filter-group" open>
+              <summary>Fee &amp; Availability</summary>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+                <select id="cat-price-select" class="dir-filter-select" aria-label="Filter by max fee">
+                  <option value="">Any Fee</option>
+                  <option value="0">Free / Open Entry</option>
+                  <option value="2500">Up to ₹2,500</option>
+                  <option value="5000">Up to ₹5,000</option>
+                  <option value="10000">Up to ₹10,000</option>
+                  <option value="25000">Up to ₹25,000</option>
+                </select>
+                <select id="cat-rating-select" class="dir-filter-select" aria-label="Filter by rating">
+                  <option value="">Any Rating</option>
+                  <option value="4">4.0+ Verified Reviews</option>
+                  <option value="3">3.0+ Verified Reviews</option>
+                </select>
+                <label class="dir-single-check">
+                  <input type="checkbox" id="cat-has-seats"> Only show open batch seats
+                </label>
+              </div>
+            </details>
+
+            <details class="dir-filter-group">
+              <summary>Age Group</summary>
+              <div class="dir-check-list" id="cat-filter-ages">
+                <label><input type="checkbox" value="12m-3y"> 12m&ndash;3y (Toddler)</label>
+                <label><input type="checkbox" value="3-5y"> 3&ndash;5y (Pre-Primary)</label>
+                <label><input type="checkbox" value="5-8y"> 5&ndash;8y (Primary)</label>
+                <label><input type="checkbox" value="8-12y"> 8&ndash;12y (Middle)</label>
+                <label><input type="checkbox" value="12-16y"> 12&ndash;16y (Teen)</label>
+                <label><input type="checkbox" value="16+"> 16y+ (College &amp; Adult)</label>
+              </div>
+            </details>
+
+            <details class="dir-filter-group">
+              <summary>Education Stream</summary>
+              <div class="dir-check-list" id="cat-filter-streams">
+                <label><input type="checkbox" value="science"> Science</label>
+                <label><input type="checkbox" value="commerce"> Commerce</label>
+                <label><input type="checkbox" value="arts"> Arts &amp; Humanities</label>
+                <label><input type="checkbox" value="stem"> STEM &amp; Coding</label>
+                <label><input type="checkbox" value="languages"> Languages &amp; Skills</label>
+                <label><input type="checkbox" value="competitive"> Competitive Exams</label>
+              </div>
+            </details>
+
+            <details class="dir-filter-group">
+              <summary>Language</summary>
+              <div class="dir-check-list" id="cat-filter-languages">
+                <label><input type="checkbox" value="english"> English</label>
+                <label><input type="checkbox" value="gujarati"> Gujarati</label>
+                <label><input type="checkbox" value="hindi"> Hindi</label>
+                <label><input type="checkbox" value="bilingual"> Bilingual (EN / Gujarati)</label>
+              </div>
+            </details>
+
+            <details class="dir-filter-group">
+              <summary>Learning Mode</summary>
+              <div class="dir-check-list" id="cat-filter-modes">
+                <label><input type="checkbox" value="offline"> Offline / In-Person</label>
+                <label><input type="checkbox" value="online"> Online</label>
+                <label><input type="checkbox" value="hybrid"> Hybrid</label>
+              </div>
+            </details>
+          </aside>
+
+          <!-- Results Area -->
+          <div class="dir-main">
+            <div class="dir-toolbar">
+              <div class="dir-toolbar__left">
+                <button type="button" class="dir-mobile-filter-btn" id="cat-mobile-filter-open">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                  Filters
+                </button>
+                <div class="dir-active-chips" id="cat-active-chips" aria-live="polite"></div>
+              </div>
+
+              <div class="dir-toolbar__right">
+                <select id="cat-sort-select" class="dir-sort-select" aria-label="Sort results">
+                  <option value="featured">Sort: Featured</option>
+                  <option value="price_asc">Fee: Low to High</option>
+                  <option value="price_desc">Fee: High to Low</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="newest">Newest Added</option>
+                </select>
+                <div class="dir-view-toggle" role="group" aria-label="View mode">
+                  <button type="button" class="dir-view-btn is-active" data-view="grid" aria-pressed="true">Grid</button>
+                  <button type="button" class="dir-view-btn" data-view="list" aria-pressed="false">List</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="dir-grid" id="cat-listings-grid" aria-live="polite"></div>
+
+            <div id="cat-error" class="dir-state-box" hidden>
+              <h3>Could not load listings</h3>
+              <p>There was a temporary issue connecting to the ONBOARDS directory.</p>
+              <button type="button" class="dir-btn-primary" id="cat-retry-btn">Try Again</button>
+            </div>
+
+            <div id="cat-empty" class="dir-state-box" hidden>
+              <h3>No matching listings found</h3>
+              <p>Try removing an active filter chip or switching to another Ahmedabad locality.</p>
+              <button type="button" class="dir-btn-primary" id="cat-reset-btn">Reset All Filters</button>
+            </div>
+
+            <nav class="dir-pagination" id="cat-pagination" aria-label="Listings pagination"></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dir-footer">
+    <div class="dir-wrap dir-footer__inner">
+      <span>&copy; 2026 ONBOARDS Ahmedabad &mdash; Hyper-Local Education &amp; Events</span>
+      <div class="dir-footer__links">
+        <a href="index.html">Home</a>
+        <a href="category.html?category=education">Education</a>
+        <a href="institutes.html">Institutes</a>
+        <a href="category.html?category=events">Events</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="js/api.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/directory-enhancements.js"></script>
+  <script defer src="js/category.js"></script>
+  <script defer src="js/chatbot.js"></script>
+  <script defer src="js/privacy-analytics.js"></script>
+  <script src="/js/onboards-ui-polish.js" defer></script>
 </body>
 </html>

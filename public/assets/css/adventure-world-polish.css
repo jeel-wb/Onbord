@@ -1,0 +1,800 @@
+/* ==========================================================================
+   ONBOARDS KIDS — TARGETED UI & 3D MOTION POLISH LAYER
+   Covers:
+   1. Individual per-character hover/tap/selected micro-animations (6 age cards)
+   2. Custom accessible Search + Dropdown Filter Command Bar + Toggle Switches
+   3. Bespoke Branded Birthday Ready Chip (custom SVG cake + hover sparkle)
+   4. Dimensional Interactive World Explorer (scroll depth, focus glow, dots)
+   5. Distinctive Playzone Safety & Operator Pavilion (custom dimensional SVGs)
+   ========================================================================== */
+
+/* ---------- 1. Individual Age Group Character Animations ---------- */
+.aw-age-card {
+  position: relative;
+  overflow: visible;
+  outline: none;
+}
+
+.aw-age-card:focus-visible {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--aw-forest-950);
+}
+
+.aw-age-card .aw-age-avatar {
+  position: relative;
+  overflow: visible;
+  background: transparent;
+}
+
+.aw-age-avatar__frame {
+  width: 82px;
+  height: 82px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #eef5f0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.38s var(--aw-spring), box-shadow 0.3s ease;
+  box-shadow: 0 8px 18px rgba(7, 34, 30, 0.08);
+}
+
+.aw-age-avatar__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.aw-age-accent {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.28s ease, transform 0.38s var(--aw-spring);
+}
+
+.aw-age-card:hover .aw-age-accent,
+.aw-age-card.active .aw-age-accent,
+.aw-age-card:focus-visible .aw-age-accent {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Confirmation pop on selected checkmark */
+.aw-age-card.active::after {
+  animation: awCheckPop 0.36s var(--aw-spring);
+}
+
+@keyframes awCheckPop {
+  0% { transform: scale(0.4) rotate(-25deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* (a) All Ages: subtle 3D badge rotation + expanding ring */
+.aw-age-card[data-age-chip=""] .aw-age-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 26px;
+  border: 2px solid var(--aw-mint);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aw-age-card[data-age-chip=""]:hover .aw-age-avatar__frame,
+.aw-age-card[data-age-chip=""].active .aw-age-avatar__frame {
+  transform: perspective(400px) rotateY(-14deg) rotateX(8deg) scale(1.06);
+}
+
+.aw-age-card[data-age-chip=""]:hover .aw-age-ring,
+.aw-age-card[data-age-chip=""].active .aw-age-ring {
+  animation: awRingExpand 1.9s ease-out infinite;
+}
+
+@keyframes awRingExpand {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+/* (b) Toddler Safe (12m-3y): gentle playful bounce & sway */
+.aw-age-card[data-age-chip="12m-3y"]:hover .aw-age-avatar__frame,
+.aw-age-card[data-age-chip="12m-3y"].active .aw-age-avatar__frame {
+  animation: awToddlerSway 1.5s ease-in-out infinite;
+}
+
+@keyframes awToddlerSway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-4deg); }
+  75% { transform: translateY(-3px) rotate(4deg); }
+}
+
+/* (c) Play & Learn (3-5y): bouncing/rotating pastel toy-block accent */
+.aw-age-card[data-age-chip="3-5y"] .aw-age-accent--block {
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+}
+
+.aw-age-card[data-age-chip="3-5y"]:hover .aw-age-accent--block,
+.aw-age-card[data-age-chip="3-5y"].active .aw-age-accent--block {
+  animation: awBlockSpin 2.2s ease-in-out infinite;
+}
+
+@keyframes awBlockSpin {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(22deg); }
+}
+
+/* (d) Curious Minds (5-8y): magnifier glint + curious tilt */
+.aw-age-card[data-age-chip="5-8y"] .aw-age-accent--glint {
+  top: -6px;
+  right: -10px;
+  width: 26px;
+  height: 26px;
+}
+
+.aw-age-card[data-age-chip="5-8y"]:hover .aw-age-avatar__frame,
+.aw-age-card[data-age-chip="5-8y"].active .aw-age-avatar__frame {
+  transform: rotate(-4deg) translateY(-4px) scale(1.04);
+}
+
+.aw-age-card[data-age-chip="5-8y"]:hover .aw-age-accent--glint {
+  animation: awGlintPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes awGlintPulse {
+  0%, 100% { transform: scale(0.95) rotate(-8deg); opacity: 0.85; }
+  50% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+}
+
+/* (e) Skill Builder (8-12y): spinning robotics gear accent */
+.aw-age-card[data-age-chip="8-12y"] .aw-age-accent--gear {
+  bottom: -6px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+}
+
+.aw-age-card[data-age-chip="8-12y"]:hover .aw-age-accent--gear,
+.aw-age-card[data-age-chip="8-12y"].active .aw-age-accent--gear {
+  animation: awGearTurn 3.4s linear infinite;
+}
+
+@keyframes awGearTurn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* (f) Teen Experiences (12-16y): silent music-wave pulse rings */
+.aw-age-card[data-age-chip="12-16y"] .aw-age-accent--wave {
+  top: -6px;
+  right: -6px;
+  width: 26px;
+  height: 26px;
+}
+
+.aw-age-card[data-age-chip="12-16y"]:hover .aw-age-wave-bar {
+  animation: awWaveBar 0.9s ease-in-out infinite alternate;
+}
+.aw-age-card[data-age-chip="12-16y"]:hover .aw-age-wave-bar:nth-child(2) { animation-delay: 0.18s; }
+.aw-age-card[data-age-chip="12-16y"]:hover .aw-age-wave-bar:nth-child(3) { animation-delay: 0.36s; }
+
+@keyframes awWaveBar {
+  from { transform: scaleY(0.45); transform-origin: bottom; }
+  to { transform: scaleY(1.15); transform-origin: bottom; }
+}
+
+/* ---------- 2. Custom Accessible Search & Filter Command Bar ---------- */
+.aw-cmd-bar {
+  position: relative;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(12, 38, 35, 0.11);
+  border-radius: 22px;
+  padding: 12px 14px;
+  box-shadow: 0 10px 30px rgba(7, 34, 30, 0.06);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow: visible;
+}
+
+.aw-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  min-width: 185px;
+  display: flex;
+  align-items: center;
+}
+
+.aw-search-icon {
+  position: absolute;
+  left: 13px;
+  width: 17px;
+  height: 17px;
+  color: var(--aw-muted);
+  pointer-events: none;
+}
+
+.aw-search-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 36px 0 38px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(12, 38, 35, 0.12);
+  background: #f8fbf9;
+  color: var(--aw-forest-950);
+  font-family: inherit;
+  font-size: 0.87rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aw-search-input:focus {
+  background: #fff;
+  border-color: var(--aw-forest-700);
+  box-shadow: 0 0 0 3px rgba(82, 229, 168, 0.26);
+}
+
+.aw-search-clear {
+  position: absolute;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(12, 38, 35, 0.09);
+  color: var(--aw-forest-950);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: none;
+  place-items: center;
+}
+
+.aw-search-clear.is-visible { display: grid; }
+.aw-search-clear:hover { background: var(--aw-forest-950); color: #fff; }
+
+/* Custom Accessible Dropdown */
+.aw-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.aw-dd {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.aw-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 13px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(12, 38, 35, 0.12);
+  background: #f8fbf9;
+  color: var(--aw-forest-950);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 215px;
+  transition: all 0.2s ease;
+}
+
+.aw-dd-btn:hover {
+  background: #fff;
+  border-color: rgba(35, 83, 71, 0.34);
+}
+
+.aw-dd.is-open .aw-dd-btn,
+.aw-dd.has-value .aw-dd-btn {
+  background: var(--aw-mint-pale);
+  border-color: var(--aw-forest-700);
+}
+
+.aw-dd-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.aw-dd-chev {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--aw-muted);
+  transition: transform 0.22s var(--aw-ease);
+}
+
+.aw-dd.is-open .aw-dd-chev {
+  transform: rotate(180deg);
+  color: var(--aw-forest-950);
+}
+
+.aw-dd-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 245px;
+  max-width: min(320px, 86vw);
+  background: #fff;
+  border: 1px solid rgba(12, 38, 35, 0.13);
+  border-radius: 18px;
+  box-shadow: 0 22px 54px rgba(5, 31, 32, 0.18);
+  padding: 8px;
+  z-index: 90;
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.24s var(--aw-spring);
+}
+
+.aw-dd.is-open .aw-dd-menu {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.aw-dd-search {
+  width: 100%;
+  height: 36px;
+  margin-bottom: 6px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(12, 38, 35, 0.14);
+  background: #f6faf7;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.aw-dd-search:focus {
+  border-color: var(--aw-forest-700);
+  background: #fff;
+}
+
+.aw-dd-list {
+  max-height: 256px;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+  scrollbar-width: thin;
+}
+
+.aw-dd-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 0;
+  background: transparent;
+  color: var(--aw-forest-950);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s ease;
+}
+
+.aw-dd-opt:hover,
+.aw-dd-opt:focus-visible {
+  background: var(--aw-mint-pale);
+  outline: none;
+}
+
+.aw-dd-opt.is-selected {
+  background: var(--aw-mint-soft);
+  color: var(--aw-forest-950);
+  font-weight: 800;
+}
+
+.aw-dd-opt__check {
+  color: var(--aw-forest-800);
+  font-weight: 900;
+  font-size: 0.8rem;
+}
+
+/* Inline Switch Toggle Chips (Weekend / Free) */
+.aw-switch-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(12, 38, 35, 0.12);
+  background: #f8fbf9;
+  color: var(--aw-forest-900);
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+  transition: all 0.2s var(--aw-ease);
+}
+
+.aw-switch-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.aw-switch-track {
+  width: 28px;
+  height: 17px;
+  border-radius: 999px;
+  background: rgba(12, 38, 35, 0.18);
+  position: relative;
+  transition: background 0.22s ease;
+}
+
+.aw-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s var(--aw-spring);
+}
+
+.aw-switch-chip:has(input:checked) {
+  background: var(--aw-forest-950);
+  border-color: var(--aw-forest-950);
+  color: #fff;
+}
+
+.aw-switch-chip:has(input:checked) .aw-switch-track {
+  background: var(--aw-mint);
+}
+
+.aw-switch-chip:has(input:checked) .aw-switch-track::after {
+  transform: translateX(11px);
+}
+
+.aw-switch-chip:focus-within {
+  box-shadow: 0 0 0 3px rgba(82, 229, 168, 0.35);
+}
+
+/* Active Filters Bar */
+.aw-active-filters {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  min-height: 30px;
+}
+
+.aw-active-filters.has-items {
+  display: flex;
+}
+
+.aw-active-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--aw-mint-soft);
+  border: 1px solid rgba(35, 83, 71, 0.2);
+  color: var(--aw-forest-950);
+  font-size: 0.77rem;
+  font-weight: 750;
+}
+
+.aw-active-tag button {
+  border: 0;
+  background: transparent;
+  color: var(--aw-forest-800);
+  font-weight: 900;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.aw-clear-all-link {
+  border: 0;
+  background: transparent;
+  color: var(--aw-forest-800);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 6px;
+}
+
+/* ---------- 3. Bespoke Branded Birthday Ready Chip ---------- */
+.aw-bday-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(254, 245, 220, 0.96) 0%, rgba(232, 248, 240, 0.96) 100%);
+  border: 1px solid rgba(182, 141, 64, 0.36);
+  color: #16332c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(18, 42, 36, 0.12);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  transition: transform 0.25s var(--aw-spring), box-shadow 0.25s ease;
+}
+
+.aw-bday-chip::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.aw-card:hover .aw-bday-chip::after,
+.aw-bday-chip:hover::after {
+  left: 160%;
+}
+
+.aw-bday-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(182, 141, 64, 0.22);
+}
+
+.aw-bday-chip svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ---------- 4. Dimensional Interactive World Explorer ---------- */
+.aw-explorer {
+  position: relative;
+}
+
+.aw-explorer-track {
+  touch-action: pan-y;
+  cursor: grab;
+  padding: 12px 4px 18px;
+}
+
+.aw-explorer-track.is-dragging {
+  cursor: grabbing;
+  transition: none !important;
+}
+
+.aw-zone-card {
+  position: relative;
+  transform-origin: center center;
+  transition: transform 0.42s var(--aw-spring), border-color 0.28s ease, box-shadow 0.35s ease, background 0.28s ease, opacity 0.35s ease;
+  opacity: 0.88;
+}
+
+.aw-zone-card.is-focused {
+  opacity: 1;
+  transform: translateY(-6px) scale(1.025);
+  border-color: rgba(82, 229, 168, 0.8);
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.34), 0 0 0 1px rgba(82, 229, 168, 0.35);
+}
+
+.aw-zone-card__media {
+  position: relative;
+  overflow: hidden;
+  height: 170px;
+}
+
+.aw-zone-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--aw-ease);
+}
+
+.aw-zone-card:hover .aw-zone-card__media img,
+.aw-zone-card.is-focused .aw-zone-card__media img {
+  transform: scale(1.07);
+}
+
+.aw-explorer-dots {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.aw-exp-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.28);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.28s var(--aw-spring);
+}
+
+.aw-exp-dot.is-active {
+  width: 28px;
+  background: var(--aw-mint);
+}
+
+/* ---------- 5. Distinctive Playzone Safety & Operator Pavilion ---------- */
+.aw-safety-shell {
+  padding: 34px 30px;
+  border-radius: 32px;
+  background: linear-gradient(145deg, #06211e 0%, #0d362f 65%, #12443a 100%);
+  border: 1px solid rgba(82, 229, 168, 0.16);
+  box-shadow: 0 24px 56px rgba(5, 31, 32, 0.16);
+  color: #fff;
+}
+
+.aw-safety-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.aw-safety-head h2 {
+  margin: 4px 0 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  color: #fff;
+}
+
+.aw-safety-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.aw-safety-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 18px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  transition: transform 0.32s var(--aw-spring), border-color 0.24s ease, background 0.24s ease;
+}
+
+.aw-safety-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--aw-mint), transparent);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.aw-safety-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(82, 229, 168, 0.48);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.06) 100%);
+}
+
+.aw-safety-card:hover::before {
+  opacity: 1;
+}
+
+.aw-safety-medallion {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(82, 229, 168, 0.24), rgba(247, 220, 160, 0.14));
+  border: 1px solid rgba(82, 229, 168, 0.34);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+  transition: transform 0.35s var(--aw-spring);
+}
+
+.aw-safety-card:hover .aw-safety-medallion {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.aw-safety-card h3 {
+  margin: 0 0 7px;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.aw-safety-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.5;
+}
+
+.aw-safety-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  color: var(--aw-mint);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.aw-safety-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Responsive Polish ---------- */
+@media (max-width: 1180px) {
+  .aw-cmd-bar {
+    flex-wrap: wrap;
+  }
+  .aw-search-wrap {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 960px) {
+  .aw-safety-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .aw-safety-shell { padding: 24px 18px; }
+  .aw-safety-grid { grid-template-columns: 1fr; }
+  .aw-dd { flex: 1 1 calc(50% - 4px); }
+  .aw-dd-btn { width: 100%; justify-content: space-between; max-width: none; }
+  .aw-switch-chip { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  .aw-dd-menu { left: 0; right: auto; min-width: min(290px, calc(100vw - 44px)); }
+}
+
+/* ---------- Reduced Motion Safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .aw-age-card *,
+  .aw-age-card::after,
+  .aw-bday-chip::after,
+  .aw-safety-card,
+  .aw-safety-medallion,
+  .aw-zone-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
