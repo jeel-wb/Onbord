@@ -32,7 +32,7 @@ function convertSqlForPg(sql) {
   let out = sql.replace(/\?/g, () => `$${++idx}`);
   out = out.replace(/datetime\('now'\)/gi, 'CURRENT_TIMESTAMP');
   out = out.replace(/INSERT OR IGNORE INTO/gi, 'INSERT INTO');
-  if (/INSERT INTO/i.test(sql) && /INSERT OR IGNORE/i.test(sql) && !/ON CONFLICT/i.test(out)) {
+  if (/INSERT OR IGNORE INTO/i.test(sql) && !/ON CONFLICT/i.test(out)) {
     out = out.replace(/;?\s*$/, ' ON CONFLICT DO NOTHING');
   }
   return out;
