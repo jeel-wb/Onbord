@@ -18,8 +18,8 @@ async function attachSession(req, _res, next) {
        FROM sessions s
        JOIN users u ON u.id = s.user_id
        JOIN roles r ON r.id = u.role_id
-       WHERE s.id = ? AND s.expires_at > datetime('now')`,
-      [sid]
+       WHERE s.id = ? AND s.expires_at > ?`,
+       [sid, new Date().toISOString().replace('T', ' ').slice(0, 19)]
     );
     if (!row || !row.is_active) {
       req.user = null;
