@@ -799,22 +799,23 @@ router.get('/charts', async (req, res) => {
      ORDER BY count DESC
      LIMIT 8`
   );
-  const bookingsTrend = await all(
-    `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS count
-     FROM bookings
-     GROUP BY substr(created_at, 1, 10)
-     ORDER BY day DESC
-     LIMIT ?`,
-    [days]
-  );
-  const usersTrend = await all(
-    `SELECT substr(created_at, 1, 10) AS day, COUNT(*) AS count
-     FROM users
-     GROUP BY substr(created_at, 1, 10)
-     ORDER BY day DESC
-     LIMIT ?`,
-    [days]
-  );
+const bookingsTrend = await all(
+  `SELECT substr(CAST(created_at AS TEXT), 1, 10) AS day, COUNT(*) AS count
+   FROM bookings
+   GROUP BY substr(CAST(created_at AS TEXT), 1, 10)
+   ORDER BY day DESC
+   LIMIT ?`,
+  [days]
+);
+
+const usersTrend = await all(
+  `SELECT substr(CAST(created_at AS TEXT), 1, 10) AS day, COUNT(*) AS count
+   FROM users
+   GROUP BY substr(CAST(created_at AS TEXT), 1, 10)
+   ORDER BY day DESC
+   LIMIT ?`,
+  [days]
+);
   const financeRows = await all(
     `SELECT b.status, COUNT(*) AS bookings_count, COALESCE(SUM(l.price_inr), 0) AS total_inr
      FROM bookings b
